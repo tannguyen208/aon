@@ -1,0 +1,12 @@
+events: @table(1000) seq=seq(0,1),kind,userAgent,amount,tags,meta
+view,safari,795,~,~
+purchase,safari,~,~,~
+purchase,~,640,["c"],~
+purchase,~,759,~,~
+error,chrome,~,["c"],~
+purchase,firefox,~,~,~
+view,~,~,~,~
+error,~,491,["c"],~
+purchase,~,~,["a"],~
+click,~,~,~,~
+view,firefox,345,~,~

@@ -1,0 +1,12 @@
+rows: @table(1000) a=seq(0,1),b,c,d
+8051,x,true
+4775,z,true
+3782,y,true
+4736,x,false
+4089,y,true
+1019,y,false
+1032,x,true
+4854,z,false
+4605,z,true
+6920,x,false
+5309,z,true

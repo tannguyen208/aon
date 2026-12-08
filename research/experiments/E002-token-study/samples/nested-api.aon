@@ -1,0 +1,12 @@
+repos: @table(1000) id=seq(100000,1),name=fmt("repo-{}",seq(0,1)),owner{login,type},stats{stars,forks,openIssues},topics,license
+user30,User,4994,421,101,["ai","web","data"],null
+user37,Organization,3572,232,43,[],{"key":"apache-2.0"}
+user2,User,2253,775,109,["cli"],{"key":"gpl-3.0"}
+user49,User,4213,408,55,["cli","cli"],null
+user46,Organization,1322,87,47,["cli","web"],{"key":"gpl-3.0"}
+user41,User,1942,12,97,[],null
+user24,User,3927,784,53,["infra","data"],null
+user32,User,3909,91,38,["web","web","ai"],{"key":"apache-2.0"}
+user45,Organization,399,466,66,["infra","web","cli"],{"key":"apache-2.0"}
+user10,Organization,712,289,38,["data","data","infra"],null
+user8,User,4175,168,113,["web"],null

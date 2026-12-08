@@ -1,0 +1,12 @@
+products: @table(1000) sku=fmt("P{:06}",seq(1,1)),title,category,price:decimal,currency=USD,inStock,rating,updatedAt prefix="2026-"
+Eco Lamp,electronics,3070.80,true,3.3,05-22T02:22:32Z
+Pro Monitor,electronics,1442.59,true,1.4,07-28T09:38:27Z
+Pro Keyboard,office,60.78,true,3.9,02-23T21:09:23Z
+Ergonomic Chair,furniture,4326.83,true,2.6,09-14T21:19:40Z
+Pro Desk,furniture,4108.10,true,1,02-26T06:47:31Z
+Smart Monitor,office,4130.17,true,4.3,05-17T21:58:34Z
+Pro Desk,office,1943.36,false,3.1,03-14T00:39:11Z
+Pro Keyboard,office,1969.59,true,4.7,02-14T23:33:58Z
+Ergonomic Chair,office,3386.89,true,2.3,03-19T16:05:02Z
+Pro Desk,furniture,3453.23,true,1.9,11-06T05:53:17Z
+Eco Keyboard,office,994.28,false,2.2,11-30T15:03:11Z

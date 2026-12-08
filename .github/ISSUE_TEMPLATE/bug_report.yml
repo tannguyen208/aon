@@ -1,0 +1,27 @@
+name: Bug report
+description: Wrong output, failed round-trip, crash, or unexpected error
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Security issues: please use private vulnerability reporting (see SECURITY.md), not a public issue."
+  - type: textarea
+    id: input
+    attributes:
+      label: Input
+      description: Minimal JSON value or AON document that reproduces the problem
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "@aon-format/aon version and runtime (e.g. 0.1.0-alpha.0, Node 22)"
+    validations:
+      required: true

@@ -1,0 +1,12 @@
+projects: @table(100) @:P,id:uuid,name prefix="Project "
+P1,09618c06-7ad0-4eb7-807f-b537ed242a87,A
+P2,81158f5f-8bf2-47ec-9574-ee516434ec41,B
+P3,94db7409-16f0-444b-b166-90e4f1da0d0d,C
+P4,83df7a29-1d70-4aa9-b7ea-e93fc2f13d97,D
+P5,84e21027-56ad-49a8-9cba-6fcd476f05a8,E
+P6,fd41ff39-cd57-408b-8e63-712ead74c58b,F
+P7,f40c09f3-4940-492f-8d56-7ba5940c1d64,G
+P8,1eeba7ce-a770-4114-966b-227782355233,H
+P9,d58f1cb1-f0f2-4d1f-8605-f6b261b5fad9,I
+P10,2850484d-ae4e-4a1e-8155-4a24fed2591e,J
+P11,c9c9dc43-4565-4ee8-ae37-ceae1ee69cc8,K

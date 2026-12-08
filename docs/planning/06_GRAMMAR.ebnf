@@ -1,0 +1,119 @@
+(* AON Text Grammar — Draft 0.1 (ISO 14977-style EBNF)
+   Standalone: this grammar plus 05_FORMAT_SPECIFICATION.md define AON Text completely.
+   Line structure: the lexer turns the document into logical lines carrying a DEPTH (leading spaces / 2).
+   Below, "line(d, X)" means a line at depth d whose content matches X. Comment lines (first non-space "#")
+   and, outside rows and inline lists, blank lines are removed by the lexer.
+   Grammar validity is separate from semantic validity: counts, references, types and limits are checked
+   in a separate pass (05 §7 step 4). Counts written in angle brackets <N> are semantic constraints. *)
+
+document      = [ header-line ], { refs-block }, root ;
+header-line   = line(0, "@aon", SP, version, { SP, header-param }) ;
+version       = digits, ".", digits ;
+header-param  = "profile=", ( "text" | "context" )
+              | "codecs=", noncore-codec, { ",", noncore-codec }
+              | "registry=", registry-id
+              | "rhash=", 16 * hexdig
+              | "delim=", ( "comma" | "tab" ) ;
+noncore-codec = "dict" | "rle" | "sparse" | "delta" | "uuid58" | "hex64" | "rows" | ext-name ;
+ext-name      = "x-", lower, { lower | digit | "-" } ;
+registry-id   = idchar, { idchar } ;                                (* ≤ 64 chars *)
+idchar        = letter | digit | "-" | "_" | "." | ":" ;
+
+refs-block    = line(0, "@refs", SP, prefix, "(", count, ")", SP, type),
+                <N> * line(0, alias, DELIM, cell) ;
+
+root          = object-body(0)
+              | line(0, table-head), <N> * row(0)
+              | line(0, list-head), list-tail(0)
+              | line(0, "@value", SP, scalar)
+              | line(0, json-escape) ;
+
+(* ---------- objects ---------- *)
+object-body(d) = entry(d), { entry(d) } ;
+entry(d)      = line(d, key, ":", SP, scalar)
+              | line(d, key, ":"), object-body(d+1)                (* non-empty nested object *)
+              | line(d, key, ":", SP, "{}")
+              | line(d, key, ":", SP, table-head), <N> * row(d)    (* rows at the SAME depth *)
+              | line(d, key, ":", SP, list-head), list-tail(d)
+              | line(d, key, ":", SP, json-escape) ;                (* ADR-012 *)
+json-escape   = "@json", SP, json-text ;                             (* RFC 8259 JSON text on one line *)
+
+(* ---------- lists ---------- *)
+list-head     = "@list(", count, ")" ;
+list-tail(d)  = SP, cell, { DELIM, cell }                          (* inline: <N> primitives on the same line *)
+              | { item(d+1) } ;                                     (* block: exactly <N> items *)
+item(d)       = line(d, "- ", scalar)
+              | line(d, "- ", key, ":", SP, scalar), [ object-body(d+1) ]
+              | line(d, "- ", key, ":"), object-body(d+2), [ object-body(d+1) ]
+              | line(d, "- ", table-head), <N> * row(d+1)
+              | line(d, "- ", list-head), list-tail(d+1)
+              | line(d, "- {}") ;
+(* An item that is an object: its first entry sits on the "- " line; its later entries sit at depth d+1. *)
+
+(* ---------- tables ---------- *)
+table-head    = "@table(", count, ")", [ SP, spec, { ",", spec } ] ;
+spec          = alias-label | "@key", [ col-tail ]                 (* keyed table: first spec only *)
+              | key, "{", key, { ",", key }, "}"                    (* column group *)
+              | key, col-tail ;
+col-tail      = [ ":", type ], [ "=", codec ], [ SP, "prefix=", quoted ] ;
+alias-label   = [ key ], "@:", prefix, [ "=rows" ] ;               (* "=rows": implicit labels, aon-max only *)                            (* no key: synthetic label; key: field resolved via registry *)
+row(d)        = line(d, cell, { DELIM, cell }) ;                    (* cell count = cell-bearing specs *)
+
+type          = "int" | "float" | "f64" | "bigint" | "decimal" | "uuid" | "datetime" | "date"
+              | "duration" | "binary" | "string" | "bool"
+              | "uuid58" | "hex64"                                   (* aon-max profile only *)
+              | "ref(", prefix, ")"
+              | "dict(", dict-entry, { ",", dict-entry }, ")" ;
+dict-entry    = bare-cell | quoted ;
+
+codec         = scalar                                               (* constant *)
+              | "seq(", number, ",", number, [ ",", pos-int ], ")"
+              | "seq(", datetime-lit, ",", digits, ( "s" | "ms" ), [ ",", pos-int ], ")"     (* type datetime *)
+              | "cycle(", scalar-cell, { ",", scalar-cell }, ")"
+              | "fmt(", quoted, ",", "seq(", int, ",", int, [ ",", pos-int ], "))"
+              | "rle(", scalar, "*", count, { ",", scalar, "*", count }, ")"
+              | "sparse(", scalar, ";", [ count, ":", scalar, { ",", count, ":", scalar } ], ")"
+              | "delta(", number, ";", [ int, { ",", int } ], ";", number, ")" ;
+
+(* ---------- scalars and cells ---------- *)
+scalar        = "null" | "true" | "false" | number | quoted | typed-literal | bare-value ;
+cell          = "~" | alias | json-cell | scalar-cell ;             (* "~" = absent; alias only in ref/label columns *)
+json-cell     = ( "[" | "{" ), (* bracket-balanced, string-aware RFC 8259 JSON value *) ;
+scalar-cell   = "null" | "true" | "false" | number | quoted | typed-literal | bare-cell ;
+typed-literal = "%", lit-tag, "(", { payload-char }, ")" ;
+lit-tag       = "uuid" | "dec" | "big" | "f64" | "dt" | "date" | "dur" | "bin" ;
+alias         = prefix, pos-int ;
+prefix        = upper, [ upper, [ upper ] ] ;                       (* 1–3 uppercase ASCII letters *)
+
+key           = bare-key | quoted ;
+bare-key      = ( letter | "_" ), { letter | digit | "_" | "." | "-" } ;
+quoted        = '"', { qchar | escape }, '"' ;
+escape        = "\", ( '"' | "\" | "/" | "b" | "f" | "n" | "r" | "t" | "u", 4 * hexdig-any ) ;
+bare-value    = (* rest of line; see 05 §3 for the strings that MUST be quoted *) ;
+bare-cell     = (* up to the next unquoted DELIM or end of line; see 05 §3 *) ;
+
+number        = [ "-" ], ( "0" | nzdigit, { digit } ), [ ".", digit, { digit } ], [ ( "e" | "E" ), [ "+" | "-" ], digit, { digit } ] ;
+int           = [ "-" ], ( "0" | nzdigit, { digit } ) ;
+count         = "0" | nzdigit, { digit } ;                          (* must also be ≤ 2^53−1 lexically *)
+pos-int       = nzdigit, { digit } ;
+digits        = digit, { digit } ;
+
+(* ---------- type-specific lexical grammars (semantic pass) ---------- *)
+uuid-lit      = 8 * hexdig, "-", 4 * hexdig, "-", 4 * hexdig, "-", 4 * hexdig, "-", 12 * hexdig ;  (* lowercase *)
+decimal-lit   = [ "-" ], ( "0" | nzdigit, { digit } ), [ ".", digit, { digit } ] ;                  (* scale preserved *)
+bigint-lit    = int ;
+f64-lit       = number | "NaN" | "Inf" | "-Inf" ;
+datetime-lit  = (* RFC 3339 date-time; 0–9 fractional digits; offset required *) ;
+date-lit      = 4 * digit, "-", 2 * digit, "-", 2 * digit ;
+duration-lit  = (* ISO 8601 duration, e.g. P1DT2H *) ;
+binary-lit    = { letter | digit | "-" | "_" } ;                    (* base64url, unpadded *)
+
+DELIM         = "," | TAB ;                                         (* only the active delimiter *)
+SP            = " " ;
+hexdig        = digit | "a" | "b" | "c" | "d" | "e" | "f" ;
+hexdig-any    = hexdig | "A" | "B" | "C" | "D" | "E" | "F" ;
+digit         = "0" | nzdigit ;
+nzdigit       = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+upper         = "A" | "B" | (* … *) "Z" ;
+lower         = "a" | "b" | (* … *) "z" ;
+letter        = upper | lower ;

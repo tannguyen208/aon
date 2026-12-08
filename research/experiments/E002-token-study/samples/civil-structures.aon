@@ -1,0 +1,12 @@
+project: Bridge B-12
+stations: @table(1000) station=seq(0,1),distance=seq(0,20),type=pier,elevation:decimal,material=C40,inspected=true
+99.00
+99.89
+101.04
+103.03
+96.22
+98.15
+99.94
+95.23
+96.86
+97.43

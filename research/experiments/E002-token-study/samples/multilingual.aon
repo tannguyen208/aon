@@ -1,0 +1,12 @@
+tasks: @table(1000) id=seq(1,1),vi,ja,en,owner
+Kiểm tra định kỳ,橋梁の補修工事,Bridge repair work,Liam Tran
+Kiểm tra định kỳ,橋梁の補修工事,Bridge repair work,Linh Hoang
+Cầu vượt sông Hồng,定期点検,Routine inspection,An Pham
+Bảo trì hệ thống thoát nước,排水設備の保守,Drainage maintenance,Binh Dang
+Bảo trì hệ thống thoát nước,排水設備の保守,Drainage maintenance,Yuki Brown
+Bảo trì hệ thống thoát nước,排水設備の保守,Drainage maintenance,Thao Hoang
+Đánh giá chất lượng bê tông,コンクリート品質評価,Concrete quality review,Olivia Suzuki
+Đánh giá chất lượng bê tông,コンクリート品質評価,Concrete quality review,Noah Brown
+Cầu vượt sông Hồng,定期点検,Routine inspection,Sakura Bui
+Bảo trì hệ thống thoát nước,排水設備の保守,Drainage maintenance,Khanh Tran
+Đánh giá chất lượng bê tông,コンクリート品質評価,Concrete quality review,Chi Tanaka

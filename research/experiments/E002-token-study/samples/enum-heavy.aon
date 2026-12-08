@@ -1,0 +1,12 @@
+tickets: @table(1000) id=seq(1,1),status,priority,category,region
+InProgress,Medium,InfrastructureProvisioning,ap-southeast-1
+Open,High,BillingDiscrepancy,ap-northeast-1
+Closed,Critical,AccessManagement,ap-southeast-1
+Resolved,Medium,InfrastructureProvisioning,ap-southeast-1
+Resolved,Medium,AccessManagement,ap-southeast-1
+Closed,Low,InfrastructureProvisioning,ap-southeast-1
+Blocked,Low,InfrastructureProvisioning,ap-southeast-1
+Closed,High,FeatureRequest,ap-southeast-1
+Closed,Critical,AccessManagement,us-east-1
+Resolved,Low,AccessManagement,ap-northeast-1
+Resolved,Low,AccessManagement,ap-southeast-1

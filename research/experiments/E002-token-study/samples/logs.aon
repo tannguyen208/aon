@@ -1,0 +1,12 @@
+logs: @table(1000) ts prefix="2026-01-01T00:",level,service,msg,latencyMs
+00:00.727Z,INFO,worker,handled request f74d3b,704
+00:01.509Z,INFO,worker,handled request 0cd396,800
+00:02.021Z,WARN,worker,handled request b0dc35,219
+00:03.748Z,INFO,auth,handled request c31e2b,612
+00:05.274Z,INFO,api,handled request f60d3f,502
+00:06.887Z,INFO,auth,handled request 833657,410
+00:07.789Z,WARN,worker,handled request 7afb43,262
+00:08.452Z,INFO,auth,handled request 5e5534,290
+00:08.515Z,INFO,worker,handled request 500d90,753
+00:09.900Z,INFO,worker,handled request c18c2b,593
+00:10.375Z,INFO,worker,handled request 979962,896

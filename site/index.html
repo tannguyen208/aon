@@ -1,0 +1,525 @@
+<title>AON — Adaptive Object Notation</title>
+<meta name="claude:viewport-fit-sides" content="cover" />
+<meta name="description" content="AON is a token-efficient, lossless text format for sending structured data to LLMs. Install it and encode your first data in minutes." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  /* Layout: neubrutalist product page — sticker hero with a live converter, proof strip, numbered setup tutorial, syntax cheat sheet. */
+  :root {
+    --bg: #fdf0b8;
+    --surface: #ffffff;
+    --code: #fffdf5;
+    --ink: #111111;
+    --line: #111111;
+    --muted: #4a4a4a;
+    --on-color: #111111;
+    --pink: #ff8fd6;
+    --blue: #86a8ff;
+    --lime: #b9f25c;
+    --orange: #ffa95e;
+    --red: #ff6b6b;
+    --purple: #b89cff;
+    --teal: #5fe0c6;
+    --dot: rgba(17, 17, 17, 0.13);
+    --shadow: 5px 5px 0 var(--line);
+    --shadow-sm: 3px 3px 0 var(--line);
+    --border: 3px solid var(--line);
+    --font-display: "Archivo Black", "Arial Black", Impact, sans-serif;
+    --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17171c;
+      --surface: #22222a;
+      --code: #1b1b21;
+      --ink: #f4f1e8;
+      --line: #f4f1e8;
+      --muted: #c3bfb4;
+      --dot: rgba(244, 241, 232, 0.1);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17171c;
+    --surface: #22222a;
+    --code: #1b1b21;
+    --ink: #f4f1e8;
+    --line: #f4f1e8;
+    --muted: #c3bfb4;
+    --dot: rgba(244, 241, 232, 0.1);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font: 15px/1.6 var(--font-sans);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 18px 56px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 56px; }
+  a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, textarea:focus-visible, pre:focus-visible { outline: 3px dashed var(--line); outline-offset: 3px; }
+  code, pre, kbd { font-family: var(--font-mono); }
+  :not(pre) > code { font-size: 0.88em; background: var(--surface); border: 2px solid var(--line); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+
+  /* nav */
+  nav.top { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+  .logo { font: 400 22px/1 var(--font-display); background: var(--pink); color: var(--on-color); border: var(--border); box-shadow: var(--shadow-sm); padding: 7px 12px 5px; text-decoration: none; }
+  .navlinks { display: flex; gap: 8px; flex-wrap: wrap; }
+  .navlinks a { font-weight: 700; font-size: 14px; text-decoration: none; padding: 7px 12px; border: var(--border); border-radius: 6px; background: var(--surface); box-shadow: var(--shadow-sm); }
+  .navlinks a:hover { background: var(--lime); color: var(--on-color); }
+
+  /* buttons */
+  .btn { display: inline-flex; align-items: center; gap: 8px; font: 700 15px/1 var(--font-sans); text-decoration: none; padding: 13px 18px; border: var(--border); border-radius: 8px; box-shadow: var(--shadow); background: var(--surface); color: var(--ink); transition: transform 0.08s, box-shadow 0.08s; cursor: pointer; }
+  .btn:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--line); }
+  .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--line); }
+  .btn.pink { background: var(--pink); color: var(--on-color); }
+  .btn.lime { background: var(--lime); color: var(--on-color); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px; align-items: center; }
+  .hero > * { min-width: 0; }
+  .eyebrow { display: inline-block; font: 700 12px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; background: var(--lime); color: var(--on-color); border: var(--border); padding: 7px 10px; box-shadow: var(--shadow-sm); transform: rotate(-2deg); }
+  h1 { font: 400 clamp(36px, 5.4vw, 62px)/1.02 var(--font-display); margin: 18px 0 14px; letter-spacing: -0.01em; text-wrap: balance; }
+  h1 mark { background: var(--blue); color: var(--on-color); padding: 0 8px; border: var(--border); box-shadow: var(--shadow-sm); display: inline-block; transform: rotate(1deg); }
+  .lede { font-size: 17px; max-width: 54ch; margin: 0 0 22px; font-weight: 500; }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .status-note { margin-top: 18px; font-size: 13px; color: var(--muted); max-width: 56ch; }
+
+  .demo { background: var(--surface); border: var(--border); border-radius: 10px; box-shadow: 8px 8px 0 var(--line); overflow: hidden; }
+  .demo-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: var(--border); background: var(--orange); color: var(--on-color); font: 700 13px/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; flex-wrap: wrap; }
+  .demo-head span { background: #ffffff; color: #111111; border: 2px solid #111111; padding: 4px 7px; border-radius: 4px; letter-spacing: 0; text-transform: none; }
+  .demo textarea, .demo pre { display: block; width: 100%; margin: 0; border: 0; padding: 12px 14px; background: var(--code); color: var(--ink); font: 12.5px/1.6 var(--font-mono); white-space: pre; overflow: auto; tab-size: 2; }
+  .demo textarea { height: 210px; resize: vertical; border-bottom: var(--border); }
+  .demo pre { min-height: 120px; }
+  .demo-foot { display: flex; justify-content: space-between; gap: 8px; padding: 9px 14px; border-top: var(--border); font: 700 12px/1.3 var(--font-mono); flex-wrap: wrap; }
+  .demo-foot .ok { background: var(--lime); color: var(--on-color); border: 2px solid var(--line); border-radius: 999px; padding: 3px 8px; }
+  .demo-foot .err { background: var(--red); color: var(--on-color); border: 2px solid var(--line); border-radius: 999px; padding: 3px 8px; }
+
+  /* section titles */
+  .section-head { display: grid; gap: 10px; margin-bottom: 22px; }
+  .section-head h2 { margin: 0; font: 400 clamp(26px, 3.4vw, 36px)/1.05 var(--font-display); text-transform: uppercase; }
+  .section-head h2 span { background: var(--pink); color: var(--on-color); border: var(--border); box-shadow: var(--shadow-sm); padding: 4px 10px 2px; display: inline-block; transform: rotate(-1deg); }
+  .section-head p { margin: 0; max-width: 64ch; font-size: 16px; font-weight: 500; }
+
+  /* proof */
+  .proof { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .card { background: var(--surface); border: var(--border); border-radius: 10px; box-shadow: var(--shadow); padding: 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+  .card h3 { margin: 0; font-size: 17px; font-weight: 700; }
+  .card p { margin: 0; font-size: 14px; }
+  .card .big { font: 400 34px/1 var(--font-display); }
+  .card .tag { justify-self: start; font: 700 11px/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; border: 2px solid var(--line); border-radius: 4px; padding: 4px 6px; color: var(--on-color); }
+  .card:nth-child(1) .tag { background: var(--blue); }
+  .card:nth-child(2) .tag { background: var(--lime); }
+  .card:nth-child(3) .tag { background: var(--orange); }
+  .card:nth-child(4) .tag { background: var(--purple); }
+  .fine { font-size: 13px; color: var(--muted); margin: 14px 0 0; max-width: 90ch; }
+
+  /* tutorial */
+  .steps { display: grid; gap: 26px; counter-reset: step; }
+  .step { display: grid; grid-template-columns: 64px 1fr; gap: 18px; align-items: start; }
+  .step::before { counter-increment: step; content: counter(step); font: 400 30px/1 var(--font-display); display: grid; place-items: center; width: 56px; height: 56px; border: var(--border); border-radius: 50%; background: var(--lime); color: var(--on-color); box-shadow: var(--shadow-sm); }
+  .step:nth-child(3n + 2)::before { background: var(--blue); }
+  .step:nth-child(3n)::before { background: var(--pink); }
+  .step-body { min-width: 0; background: var(--surface); border: var(--border); border-radius: 10px; box-shadow: var(--shadow); padding: 18px 20px; display: grid; gap: 12px; }
+  .step-body h3 { margin: 0; font-size: 20px; font-weight: 700; }
+  .step-body p, .step-body li { margin: 0; max-width: 72ch; }
+  .step-body ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+
+  .code { position: relative; border: var(--border); border-radius: 8px; overflow: hidden; background: var(--code); }
+  .code .label { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; border-bottom: var(--border); background: var(--surface); font: 700 12px/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; }
+  .code pre { margin: 0; padding: 12px 14px; font-size: 13px; line-height: 1.6; overflow-x: auto; tab-size: 2; }
+  .copy { font: 700 12px/1 var(--font-mono); padding: 6px 9px; border: 2px solid var(--line); border-radius: 5px; background: var(--lime); color: var(--on-color); cursor: pointer; box-shadow: 2px 2px 0 var(--line); }
+  .copy:active { transform: translate(2px, 2px); box-shadow: none; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pair > * { min-width: 0; }
+  .code.out .label { background: var(--pink); color: var(--on-color); }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 0; border: var(--border); border-radius: 8px 8px 0 0; overflow: hidden; border-bottom: 0; width: fit-content; max-width: 100%; }
+  .tabs button { font: 700 13px/1 var(--font-mono); padding: 9px 12px; border: 0; border-right: var(--border); background: var(--surface); color: var(--ink); cursor: pointer; }
+  .tabs button:last-child { border-right: 0; }
+  .tabs button[aria-selected="true"] { background: var(--orange); color: var(--on-color); }
+  .tabs + .code { border-top-left-radius: 0; }
+
+  .callout { border: var(--border); border-radius: 8px; padding: 10px 14px; font-size: 14px; background: var(--surface); display: flex; gap: 10px; align-items: baseline; }
+  .callout b { font: 700 11px/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 6px; border: 2px solid var(--line); border-radius: 4px; color: var(--on-color); background: var(--orange); white-space: nowrap; }
+  .callout.info b { background: var(--blue); }
+  .callout.warn b { background: var(--red); }
+
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .table-wrap { overflow-x: auto; border: var(--border); border-radius: 8px; box-shadow: var(--shadow); background: var(--surface); }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 2px solid var(--line); vertical-align: top; }
+  th { font: 700 12px/1.2 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; background: var(--blue); color: var(--on-color); }
+  tr:last-child td { border-bottom: 0; }
+  td code { white-space: pre; }
+
+  .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .faq .card h3 { font-size: 16px; }
+
+  footer { border-top: var(--border); padding-top: 20px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; font-weight: 500; }
+
+  @media (max-width: 900px) {
+    .hero, .pair, .faq { grid-template-columns: 1fr; }
+    .proof { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .proof { grid-template-columns: 1fr; }
+    .step { grid-template-columns: 1fr; gap: 10px; }
+    .step::before { width: 44px; height: 44px; font-size: 22px; }
+    h1 mark, .eyebrow, .section-head h2 span { transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover, .btn:active { transform: none; } }
+</style>
+
+<div class="wrap">
+  <nav class="top" aria-label="Main">
+    <a class="logo" href="#top" id="top">@AON</a>
+    <div class="navlinks">
+      <a href="#start">Get started</a>
+      <a href="#syntax">Syntax</a>
+      <a href="#faq">FAQ</a>
+      <a href="./playground/">Playground</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="eyebrow">Adaptive Object Notation · alpha</span>
+      <h1>Send <mark>fewer tokens</mark> to your model. Get every value back.</h1>
+      <p class="lede">AON turns JSON-shaped data into compact text tables for LLM prompts. Constant columns, sequences and repeated IDs collapse automatically, and <code>decode()</code> always returns your exact input.</p>
+      <div class="cta">
+        <a class="btn pink" href="#start">Get started</a>
+        <a class="btn lime" href="./playground/">Open the playground</a>
+      </div>
+      <p class="status-note">Format 0.1, library 0.1.0-alpha. Token savings are measured; how accurately models read AON is still being evaluated. Keep JSON for model output.</p>
+    </div>
+
+    <div class="demo" aria-label="Live converter">
+      <div class="demo-head">Try it: edit the JSON <span id="demo-chars">–</span></div>
+      <textarea id="demo-in" spellcheck="false" aria-label="JSON input">{
+  "users": [
+    { "id": 1, "name": "An", "role": "engineer", "active": true },
+    { "id": 2, "name": "Binh", "role": "inspector", "active": true },
+    { "id": 3, "name": "Chi", "role": "engineer", "active": true }
+  ]
+}</textarea>
+      <pre id="demo-out" tabindex="0" aria-label="AON output" aria-live="polite">users: @table(3) id=seq(1,1),name,role,active=true
+An,engineer
+Binh,inspector
+Chi,engineer</pre>
+      <div class="demo-foot"><span id="demo-status" class="ok">ROUND-TRIP EXACT</span><span>AON output</span></div>
+    </div>
+  </header>
+
+  <section aria-labelledby="why">
+    <div class="section-head">
+      <h2 id="why"><span>Why AON</span></h2>
+      <p>Built for the place where structured data meets a context window: tool results, retrieved records and reports you paste into prompts.</p>
+    </div>
+    <div class="proof">
+      <article class="card">
+        <span class="tag">Tokens</span>
+        <div class="big">0.64–0.68×</div>
+        <p>the tokens of the better of compact JSON and CSV, geometric mean over 24 datasets. Wins on 23 of them.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Lossless</span>
+        <h3>Exact round-trip</h3>
+        <p>Codecs apply only after every value is verified. Decimal scale, <code>-0</code>, <code>NaN</code> and key order survive.</p>
+      </article>
+      <article class="card">
+        <span class="tag">References</span>
+        <h3>Short, reversible IDs</h3>
+        <p>Repeated UUID foreign keys become aliases like <code>C17</code> that decode back to the full ID.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Safe</span>
+        <h3>Strict decoding</h3>
+        <p>Declared row counts, size limits checked before allocation, stable error codes, no code execution.</p>
+      </article>
+    </div>
+    <p class="fine">Token figures: synthetic datasets at 1,000 records, counted with six tokenizers (OpenAI o200k/cl100k, Llama 3, Qwen2.5, Mistral-Nemo, DeepSeek-V3). Claude and Gemini tokenizers were not measured. Compare your own data, including against TOON, in the playground.</p>
+  </section>
+
+  <section id="start" aria-labelledby="start-title">
+    <div class="section-head">
+      <h2 id="start-title"><span>Get started</span></h2>
+      <p>From install to your first prompt in about five minutes.</p>
+    </div>
+
+    <ol class="steps" role="list" style="list-style: none; padding: 0; margin: 0">
+      <li class="step">
+        <div class="step-body">
+          <h3>Check your setup</h3>
+          <ul>
+            <li><strong>Node.js 20 or newer</strong>, or any modern browser, Deno or Bun. AON is ESM-only and has zero runtime dependencies.</li>
+            <li>TypeScript users get types out of the box. No <code>@types</code> package needed.</li>
+          </ul>
+          <div class="code"><div class="label">Terminal <button class="copy" type="button">Copy</button></div><pre><code>node --version   # v20.0.0 or newer</code></pre></div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="step-body">
+          <h3>Install the package</h3>
+          <div class="callout info"><b>Status</b><span>The first release, <code>0.1.0-alpha.0</code>, is being prepared for npm. Until it is published, build it from source (last tab).</span></div>
+          <div>
+            <div class="tabs" role="tablist" aria-label="Package manager" id="install-tabs">
+              <button type="button" role="tab" aria-selected="true" data-cmd="npm install @aon-format/aon">npm</button>
+              <button type="button" role="tab" aria-selected="false" data-cmd="pnpm add @aon-format/aon">pnpm</button>
+              <button type="button" role="tab" aria-selected="false" data-cmd="yarn add @aon-format/aon">yarn</button>
+              <button type="button" role="tab" aria-selected="false" data-cmd="bun add @aon-format/aon">bun</button>
+              <button type="button" role="tab" aria-selected="false" data-cmd='import { encode } from "npm:@aon-format/aon";'>deno</button>
+              <button type="button" role="tab" aria-selected="false" data-cmd='&lt;script type="module"&gt;
+  import { encode, decode } from "https://cdn.jsdelivr.net/npm/@aon-format/aon@0.1.0-alpha.0/+esm";
+&lt;/script&gt;'>browser</button>
+              <button type="button" role="tab" aria-selected="false" data-cmd="git clone https://github.com/tannguyen208/aon.git
+cd aon
+npm install          # Node 22+ for development tools
+npm run build        # builds packages/aon/dist
+npm test             # optional: 145 tests">from source</button>
+            </div>
+            <div class="code"><div class="label"><span id="install-label">Terminal</span> <button class="copy" type="button">Copy</button></div><pre><code id="install-cmd">npm install @aon-format/aon</code></pre></div>
+          </div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="step-body">
+          <h3>Encode your first data</h3>
+          <p><code>encode()</code> takes any JSON-compatible value. Uniform arrays become tables; columns with one value or a verified sequence take no cells.</p>
+          <div class="pair">
+            <div class="code"><div class="label">encode.ts <button class="copy" type="button">Copy</button></div><pre><code>import { encode, decode } from "@aon-format/aon";
+
+const data = {
+  project: "Bridge B-12",
+  stations: [
+    { station: 0, distance: 0,  type: "pier", elevation: "100.25" },
+    { station: 1, distance: 20, type: "pier", elevation: "98.40" },
+    { station: 2, distance: 40, type: "pier", elevation: "101.10" },
+    { station: 3, distance: 60, type: "pier", elevation: "99.75" },
+  ],
+};
+
+const text = encode(data);
+console.log(text);
+
+decode(text); // deep-equal to data, key order included</code></pre></div>
+            <div class="code out"><div class="label">Output <button class="copy" type="button">Copy</button></div><pre><code>project: Bridge B-12
+stations: @table(4) station=seq(0,1),distance=seq(0,20),type=pier,elevation:decimal
+100.25
+98.40
+101.10
+99.75</code></pre></div>
+          </div>
+          <p><code>station</code> and <code>distance</code> are verified sequences, <code>type</code> is constant, and <code>elevation:decimal</code> keeps <code>98.40</code> as written instead of turning it into <code>98.4</code>.</p>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="step-body">
+          <h3>Decode and handle errors</h3>
+          <p>Decoding is strict. Wrong row counts, unknown codecs, bad types and limit violations throw an <code>AONError</code> with a stable <code>code</code>. Use <code>validate()</code> when you only need a yes or no.</p>
+          <div class="pair">
+            <div class="code"><div class="label">decode.ts <button class="copy" type="button">Copy</button></div><pre><code>import { decode, validate, AONError } from "@aon-format/aon";
+
+try {
+  decode("stations: @table(3) elevation\n100.25\n98.40");
+} catch (e) {
+  if (e instanceof AONError) console.log(e.code, e.line);
+}
+
+const r = validate("a: 1\na: 2");
+if (!r.ok) console.log(r.error.code);</code></pre></div>
+            <div class="code out"><div class="label">Output</div><pre><code>AON_E_COUNT_MISMATCH 1
+AON_E_DUPLICATE_KEY</code></pre></div>
+          </div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="step-body">
+          <h3>Put it in a prompt</h3>
+          <p>Wrap the AON text in a fenced block and tell the model how to answer. A one-line note about the notation helps when your data uses codecs. Ask for JSON back: models write JSON more reliably than any compact notation.</p>
+          <div class="code"><div class="label">prompt.ts <button class="copy" type="button">Copy</button></div><pre><code>import { encode } from "@aon-format/aon";
+
+const prompt = [
+  "Data (AON: `key: @table(N) cols` is a table of N rows; `col=v` means every row has v;",
+  "`seq(a,d)` means row i has a + i*d):",
+  "```",
+  encode(data),
+  "```",
+  'Question: which station has the highest elevation? Reply as JSON: {"answer": ...}',
+].join("\n");
+
+// Send `prompt` with your LLM client of choice.</code></pre></div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="step-body">
+          <h3>Tune the output</h3>
+          <p>Every feature is on by default. The default <code>target: "llm"</code> avoids codecs that need arithmetic to read.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>target</code></td><td><code>"llm"</code></td><td><code>"machine"</code> adds delta, base58 UUIDs, hex→base64 and implicit alias labels. Smaller output, harder for models to read.</td></tr>
+              <tr><td><code>codecs</code></td><td><code>true</code></td><td>Constant, <code>seq</code>, datetime <code>seq</code>, <code>cycle</code>, <code>fmt</code> and <code>prefix</code> columns.</td></tr>
+              <tr><td><code>types</code></td><td><code>true</code></td><td><code>:uuid</code> and <code>:decimal</code> column types for string columns that match exactly.</td></tr>
+              <tr><td><code>refs</code></td><td><code>true</code></td><td>Turns repeated foreign-key UUIDs into aliases like <code>C2</code>.</td></tr>
+              <tr><td><code>jsonFallback</code></td><td><code>true</code></td><td>Writes a subtree as <code>@json …</code> when that is shorter.</td></tr>
+            </tbody>
+          </table></div>
+          <div class="code"><div class="label">options.ts <button class="copy" type="button">Copy</button></div><pre><code>encode(data, { target: "machine" });            // maximum compression
+encode(data, { codecs: false, refs: false });   // plain tables only</code></pre></div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="step-body">
+          <h3>Shorten IDs with references</h3>
+          <p>When one table's UUIDs appear in another, AON labels the owner rows and writes the short alias instead. With <code>encodeContext()</code> the IDs leave the payload entirely and live in a registry you keep on your server.</p>
+          <div class="pair">
+            <div class="code"><div class="label">refs.ts <button class="copy" type="button">Copy</button></div><pre><code>import { encode, encodeContext, decodeContext } from "@aon-format/aon";
+
+encode({ customers, orders });
+
+const { payload, registry } =
+  encodeContext({ customers, orders }, { scope: { tenant: "acme" } });
+
+decodeContext(payload, { registry, scope: { tenant: "acme" } });</code></pre></div>
+            <div class="code out"><div class="label">encode() output</div><pre><code>customers: @table(2) @:C,id:uuid,name
+C1,6f1e2d3c-0000-4000-8000-000000000001,An
+C2,6f1e2d3c-0000-4000-8000-000000000002,Binh
+orders: @table(3) order=seq(1001,1),customerId:ref(C),total:decimal
+C2,10.50
+C1,7.25
+C2,1.75</code></pre></div>
+          </div>
+          <div class="callout warn"><b>Note</b><span>A registry pins documents to one tenant and snapshot, and decoding with the wrong one fails. It is not an access control: authorize the entities your app resolves.</span></div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="step-body">
+          <h3>Decode untrusted input safely</h3>
+          <p>Limits are on by default and checked before memory is allocated. Lower them for user-supplied documents.</p>
+          <div class="code"><div class="label">limits.ts <button class="copy" type="button">Copy</button></div><pre><code>import { decode, DEFAULT_LIMITS } from "@aon-format/aon";
+
+decode(untrustedText, {
+  limits: { maxDocumentLength: 1_000_000, maxArrayLength: 10_000, maxDepth: 32 },
+});
+// DEFAULT_LIMITS: 16 MiB document, 1M rows per table, 10M values, depth 64</code></pre></div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="syntax" aria-labelledby="syntax-title">
+    <div class="section-head">
+      <h2 id="syntax-title"><span>Syntax at a glance</span></h2>
+      <p>Everything else is <code>key: value</code> with two-space indentation.</p>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Write</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>users: @table(3) id,name</code></td><td>A table of exactly 3 rows. Rows follow unindented, cells separated by commas.</td></tr>
+        <tr><td><code>active=true</code></td><td>Every row has this value; the column has no cells.</td></tr>
+        <tr><td><code>id=seq(1,1)</code> · <code>seq(a,d,k)</code></td><td>Row i has a + ⌊i/k⌋·d. Only used when every value matches.</td></tr>
+        <tr><td><code>ts:datetime=seq(2026-01-05T08:00:00Z,5s)</code></td><td>Timestamps at a fixed step.</td></tr>
+        <tr><td><code>sensor=cycle(S-01,S-02)</code></td><td>Values repeat in this order.</td></tr>
+        <tr><td><code>email=fmt("user{}@x.com",seq(1,1))</code></td><td>A template filled with a sequence.</td></tr>
+        <tr><td><code>ts prefix="2026-01-05T"</code></td><td>Cells hold the rest of a shared prefix.</td></tr>
+        <tr><td><code>amount:decimal</code> · <code>id:uuid</code></td><td>Typed columns. Decimals keep their exact digits.</td></tr>
+        <tr><td><code>owner{login,type}</code></td><td>A nested object spread over several cells.</td></tr>
+        <tr><td><code>@:C</code> · <code>customer:ref(C)</code></td><td>Row labels C1, C2… and cells that point to them.</td></tr>
+        <tr><td><code>~</code></td><td>The field is absent in this row (different from <code>null</code>).</td></tr>
+        <tr><td><code>key: @json {…}</code></td><td>Plain JSON for irregular data, used when it is shorter.</td></tr>
+        <tr><td><code>tags: @list(3) a,b,c</code></td><td>A list with its length declared.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="section-head">
+      <h2 id="faq-title"><span>Good to know</span></h2>
+    </div>
+    <div class="faq">
+      <article class="card"><h3>Should models write AON?</h3><p>No. Use AON for what you send in, and ask for JSON (ideally schema-validated) for what comes back.</p></article>
+      <article class="card"><h3>Do models understand it?</h3><p>Token savings are measured; comprehension accuracy is the next study. Until then, test it on your own tasks before relying on it.</p></article>
+      <article class="card"><h3>What data is supported?</h3><p>JSON values plus <code>-0</code>, <code>NaN</code> and <code>±Infinity</code>. <code>Date</code>, <code>Map</code>, <code>BigInt</code> and class instances are rejected; convert them to plain data first.</p></article>
+      <article class="card"><h3>Does it beat everything?</h3><p>No format wins on every input. AON shines on tables, sequences and repeated values, and falls back to JSON parity on irregular data. Deeply nested documents save less.</p></article>
+    </div>
+  </section>
+
+  <footer>
+    <span>AON · MIT License · format 0.1 · @aon-format/aon 0.1.0-alpha</span>
+    <span><a href="./playground/">Playground</a> · <a href="#start">Get started</a> · <a href="#syntax">Syntax</a></span>
+  </footer>
+</div>
+
+<script type="module">
+  import { encode, decode } from "./playground/aon.js";
+
+  // Live converter in the hero
+  const input = document.getElementById("demo-in");
+  const out = document.getElementById("demo-out");
+  const status = document.getElementById("demo-status");
+  const chars = document.getElementById("demo-chars");
+  let t = 0;
+  function convert() {
+    try {
+      const data = JSON.parse(input.value);
+      const text = encode(data);
+      out.textContent = text;
+      const exact = JSON.stringify(decode(text)) === JSON.stringify(data);
+      status.className = exact ? "ok" : "err";
+      status.textContent = exact ? "ROUND-TRIP EXACT" : "ROUND-TRIP FAILED";
+      const json = JSON.stringify(data).length;
+      chars.textContent = `${text.length} vs ${json} chars (compact JSON)`;
+    } catch (e) {
+      status.className = "err";
+      status.textContent = e && e.code ? e.code : "INVALID JSON";
+    }
+  }
+  input.addEventListener("input", () => { clearTimeout(t); t = setTimeout(convert, 120); });
+  convert();
+
+  // Install tabs
+  const tabs = document.querySelectorAll("#install-tabs button");
+  const cmd = document.getElementById("install-cmd");
+  const label = document.getElementById("install-label");
+  tabs.forEach((b) =>
+    b.addEventListener("click", () => {
+      tabs.forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+      cmd.textContent = b.dataset.cmd;
+      label.textContent = ["deno", "browser"].includes(b.textContent) ? (b.textContent === "deno" ? "main.ts" : "index.html") : "Terminal";
+    }),
+  );
+
+  // Copy buttons
+  document.querySelectorAll(".copy").forEach((btn) =>
+    btn.addEventListener("click", async () => {
+      const pre = btn.closest(".code").querySelector("pre");
+      try {
+        await navigator.clipboard.writeText(pre.innerText);
+        btn.textContent = "Copied";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        const sel = getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        btn.textContent = "Selected";
+      }
+      setTimeout(() => (btn.textContent = "Copy"), 1500);
+    }),
+  );
+</script>

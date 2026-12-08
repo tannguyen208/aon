@@ -1,0 +1,282 @@
+// AON Text encoder (doc 05). Produces canonical, deterministic output for a given (input, options).
+import { AONError } from "../errors.ts";
+import type { AONObject, AONValue, ContextEncodeOptions, ContextEncodeResult, EncodeOptions } from "../types.ts";
+import { formatKey, formatScalar, isPlainObject, isPrimitive, own } from "../shared/text.ts";
+import { createRegistry } from "../registry.ts";
+import { analyzeColumn } from "./columns.ts";
+import { emptyPlan, planRefs, type RefPlan } from "./refs.ts";
+
+interface Settings {
+  profile: "text" | "context";
+  codecs: boolean;
+  types: boolean;
+  refs: boolean;
+  jsonFallback: boolean;
+  machine: boolean;
+}
+interface State {
+  s: Settings;
+  plan: RefPlan;
+  registry: Record<string, string[]>;
+  nonCore: Set<string>;
+}
+
+const indent = (d: number) => "  ".repeat(Math.max(0, d));
+
+/** Rejects values outside the AON data model before any output is produced. */
+function validateInput(v: unknown, maxDepth: number): void {
+  const seen = new WeakSet<object>();
+  const walk = (x: unknown, depth: number, path: string): void => {
+    if (depth > maxDepth) throw new AONError("AON_E_LIMIT_DEPTH", `input nesting exceeds ${maxDepth}`, { path });
+    if (x === null || typeof x === "boolean" || typeof x === "number" || typeof x === "string") return;
+    if (typeof x !== "object") throw new AONError("AON_E_UNSUPPORTED_VALUE", `unsupported value of type ${typeof x}`, { path });
+    if (seen.has(x)) throw new AONError("AON_E_CYCLE", "circular reference", { path });
+    seen.add(x);
+    if (Array.isArray(x)) {
+      for (let i = 0; i < x.length; i++) {
+        if (!(i in x)) throw new AONError("AON_E_UNSUPPORTED_VALUE", "sparse array hole", { path: `${path}/${i}` });
+        walk(x[i], depth + 1, `${path}/${i}`);
+      }
+    } else if (isPlainObject(x)) {
+      for (const [k, val] of Object.entries(x)) {
+        if (val === undefined)
+          throw new AONError("AON_E_UNSUPPORTED_VALUE", "undefined value (omit the key instead)", { path: `${path}/${k}` });
+        walk(val, depth + 1, `${path}/${k}`);
+      }
+    } else {
+      throw new AONError(
+        "AON_E_UNSUPPORTED_VALUE",
+        `unsupported object (${Object.prototype.toString.call(x)}); convert it to plain data first`,
+        { path },
+      );
+    }
+    seen.delete(x);
+  };
+  walk(v, 0, "");
+}
+
+/** Table-eligible: non-empty objects, consistent key order, not too sparse. */
+function tableColumns(rows: readonly AONValue[]): string[] | null {
+  if (rows.length === 0 || !rows.every((r) => isPlainObject(r) && Object.keys(r).length > 0)) return null;
+  const objs = rows as AONObject[];
+  const order: string[] = [];
+  const pos = new Map<string, number>();
+  for (const r of objs)
+    for (const k of Object.keys(r))
+      if (!pos.has(k)) {
+        pos.set(k, order.length);
+        order.push(k);
+      }
+  for (const r of objs) {
+    let last = -1;
+    for (const k of Object.keys(r)) {
+      const i = pos.get(k)!;
+      if (i < last) return null;
+      last = i;
+    }
+  }
+  const present = objs.reduce((a, r) => a + Object.keys(r).length, 0);
+  if (present < 0.3 * objs.length * order.length) return null;
+  // JSON cells use the JSON value model: a nested value holding −0/NaN/±Infinity cannot go into one.
+  for (const c of order) {
+    const vals = objs.map((r) => own(r, c));
+    if (
+      vals.some((v) => v !== undefined && !isPrimitive(v)) &&
+      !groupKeys(vals) &&
+      vals.some((v) => v !== undefined && !isPrimitive(v) && containsSpecialNumbers(v))
+    )
+      return null;
+  }
+  return order;
+}
+
+/** Sub-keys when every value is a non-empty flat object with identical key order (column group), else null. */
+function groupKeys(vals: readonly (AONValue | undefined)[]): string[] | null {
+  const first = vals[0];
+  const sub = isPlainObject(first) ? Object.keys(first) : [];
+  const sig = sub.join("\u0000");
+  const ok =
+    sub.length > 0 &&
+    vals.every((v) => isPlainObject(v) && Object.keys(v).join("\u0000") === sig && Object.values(v).every((x) => isPrimitive(x)));
+  return ok ? sub : null;
+}
+
+function emitTable(rows: AONObject[], cols: string[], head: string, rowDepth: number, st: State, tablePath: string, out: string[]): void {
+  const { s, plan } = st;
+  const owner = s.refs && rows.length > 0 ? plan.owners.get(tablePath) : undefined;
+  const fks = s.refs ? plan.fk.get(tablePath) : undefined;
+  const specs: string[] = [];
+  const cells: ((r: AONObject, i: number) => string)[] = [];
+
+  if (owner && s.profile === "text") {
+    if (s.machine) {
+      specs.push(`@:${owner.prefix}=rows`);
+      st.nonCore.add("rows");
+    } else {
+      specs.push(`@:${owner.prefix}`);
+      cells.push((_, i) => `${owner.prefix}${i + 1}`);
+    }
+  }
+  if (owner && s.profile === "context") st.registry[owner.prefix] = rows.map((r) => own(r, owner.idKey) as string);
+
+  for (const c of cols) {
+    const vals = rows.map((r) => own(r, c));
+    if (owner && s.profile === "context" && c === owner.idKey) {
+      specs.push(`${formatKey(c)}@:${owner.prefix}`);
+      cells.push((_, i) => `${owner.prefix}${i + 1}`);
+      continue;
+    }
+    const fk = fks?.get(c);
+    if (fk) {
+      specs.push(`${formatKey(c)}:ref(${fk.prefix})`);
+      cells.push((r) => (own(r, c) === undefined ? "~" : own(r, c) === null ? "null" : `${fk.prefix}${fk.index.get(own(r, c) as string)}`));
+      continue;
+    }
+    if (vals.some((v) => v !== undefined && !isPrimitive(v))) {
+      const sub = groupKeys(vals);
+      if (sub) {
+        specs.push(`${formatKey(c)}{${sub.map(formatKey).join(",")}}`);
+        for (const k of sub) cells.push((r) => formatScalar((own(r, c) as AONObject)[k]!, "cell"));
+      } else {
+        specs.push(formatKey(c));
+        cells.push((r) =>
+          own(r, c) === undefined ? "~" : isPrimitive(own(r, c)) ? formatScalar(own(r, c)!, "cell") : JSON.stringify(own(r, c)),
+        );
+      }
+      continue;
+    }
+    const col = analyzeColumn(c, vals, {
+      codecs: s.codecs,
+      types: s.types,
+      machine: s.machine,
+      isOwnerId: !!owner && s.profile === "text" && c === owner.idKey,
+    });
+    if (col.nonCore) st.nonCore.add(col.nonCore);
+    specs.push(col.spec);
+    if (col.cell) {
+      const f = col.cell;
+      cells.push((r) => (own(r, c) === undefined ? "~" : f(own(r, c)!)));
+    }
+  }
+  out.push(`${head}@table(${rows.length})${specs.length ? " " + specs.join(",") : ""}`);
+  if (cells.length) for (let i = 0; i < rows.length; i++) out.push(indent(rowDepth) + cells.map((f) => f(rows[i]!, i)).join(","));
+}
+
+function emitArray(arr: AONValue[], head: string, depth: number, st: State, path: string, out: string[], rowDepth: number): void {
+  const cols = tableColumns(arr);
+  if (cols) return emitTable(arr as AONObject[], cols, head, rowDepth, st, path, out);
+  if (arr.every((v) => isPrimitive(v))) {
+    out.push(`${head}@list(${arr.length})${arr.length ? " " + arr.map((v) => formatScalar(v, "cell")).join(",") : ""}`);
+    return;
+  }
+  out.push(`${head}@list(${arr.length})`);
+  for (const item of arr) emitItem(item, depth + 1, st, out);
+}
+
+function emitItem(v: AONValue, d: number, st: State, out: string[]): void {
+  const dash = indent(d) + "- ";
+  if (isPrimitive(v)) return void out.push(dash + formatScalar(v, "item"));
+  if (Array.isArray(v)) return emitArray(v, dash, d, st, "", out, d + 1);
+  if (Object.keys(v).length === 0) return void out.push(dash + "{}");
+  const sub: string[] = [];
+  emitEntries(v as AONObject, d + 1, st, "", sub);
+  sub[0] = dash + sub[0]!.slice((d + 1) * 2);
+  out.push(...sub);
+}
+
+function emitEntries(o: AONObject, d: number, st: State, parentPath: string, out: string[]): void {
+  for (const [k, v] of Object.entries(o)) {
+    const head = `${indent(d)}${formatKey(k)}: `;
+    const path = d === 0 && parentPath === "" ? k : `${parentPath}.${k}`;
+    if (isPrimitive(v)) {
+      out.push(head + formatScalar(v, "value"));
+      continue;
+    }
+    if (!Array.isArray(v) && Object.keys(v).length === 0) {
+      out.push(head + "{}");
+      continue;
+    }
+    const lines: string[] = [];
+    const keyedCols = !Array.isArray(v) && Object.keys(v).length >= 2 ? tableColumns(Object.values(v)) : null;
+    if (keyedCols && !keyedCols.includes("@key")) {
+      const rows = Object.entries(v as AONObject).map(([kk, r]) => ({ "@key": kk, ...(r as AONObject) }));
+      emitTable(rows, ["@key", ...keyedCols], head, d, st, path, lines);
+      lines[0] = lines[0]!.replace(/ "@key"(?=[,:= ]|$)/, " @key");
+    } else if (Array.isArray(v)) {
+      emitArray(v, head, d, st, path, lines, d);
+    } else {
+      lines.push(`${indent(d)}${formatKey(k)}:`);
+      emitEntries(v as AONObject, d + 1, st, path, lines);
+    }
+    const carriesRefs = st.s.refs && (st.plan.owners.has(path) || st.plan.fk.has(path));
+    if (st.s.jsonFallback && !carriesRefs && !containsSpecialNumbers(v)) {
+      const alt = head + "@json " + JSON.stringify(v);
+      if (alt.length + 1 < lines.reduce((a, l) => a + l.length + 1, 0)) {
+        out.push(alt);
+        continue;
+      }
+    }
+    out.push(...lines);
+  }
+}
+
+/** −0, NaN and ±Infinity cannot be represented inside `@json` (JSON value model). */
+function containsSpecialNumbers(v: AONValue): boolean {
+  if (typeof v === "number") return !Number.isFinite(v) || Object.is(v, -0);
+  if (Array.isArray(v)) return v.some(containsSpecialNumbers);
+  if (v && typeof v === "object") return Object.values(v).some(containsSpecialNumbers);
+  return false;
+}
+
+function run(value: AONValue, s: Settings, maxDepth: number): { body: string[]; st: State } {
+  validateInput(value, maxDepth);
+  const st: State = { s, plan: s.refs ? planRefs(value, s.profile) : emptyPlan(), registry: {}, nonCore: new Set() };
+  const body: string[] = [];
+  if (isPlainObject(value) && Object.keys(value).length > 0) emitEntries(value as AONObject, 0, st, "", body);
+  else if (Array.isArray(value)) emitArray(value, "", -1, st, "", body, 0);
+  else body.push("@value " + (isPlainObject(value) ? "{}" : formatScalar(value, "value")));
+  return { body, st };
+}
+
+const settingsFrom = (o: EncodeOptions, profile: "text" | "context", refs: boolean): Settings => ({
+  profile,
+  codecs: o.codecs ?? true,
+  types: o.types ?? true,
+  refs,
+  jsonFallback: o.jsonFallback ?? true,
+  machine: o.target === "machine",
+});
+
+const header = (nonCore: Set<string>, extra: string[] = []): string[] => {
+  const params = [...extra];
+  if (nonCore.size) params.push(`codecs=${[...nonCore].sort().join(",")}`);
+  return params.length || nonCore.size ? [`@aon 0.1${params.length ? " " + params.join(" ") : ""}`] : [];
+};
+
+/**
+ * Encodes a value as AON Text (self-contained, text profile).
+ *
+ * @example
+ * encode({ users: [{ id: 1, name: "An", active: true }, { id: 2, name: "Binh", active: true }] })
+ * // users: @table(2) id=seq(1,1),name,active=true
+ * // An
+ * // Binh
+ */
+export function encode(value: AONValue, options: EncodeOptions = {}): string {
+  const { body, st } = run(value, settingsFrom(options, "text", options.refs ?? true), options.maxDepth ?? 64);
+  return [...header(st.nonCore), ...body].join("\n");
+}
+
+/**
+ * Encodes with the context profile: owned uuid id columns move into a registry snapshot, the payload keeps
+ * only aliases. Decoding requires the same registry (and scope) — without it the data is unrecoverable by design.
+ */
+export function encodeContext(value: AONValue, options: ContextEncodeOptions): ContextEncodeResult {
+  if (!options?.scope?.tenant) throw new TypeError("encodeContext: options.scope.tenant is required");
+  const { body, st } = run(value, settingsFrom(options, "context", true), options.maxDepth ?? 64);
+  const registry = createRegistry(st.registry, options.scope, options.registryId);
+  const head = Object.keys(st.registry).length
+    ? header(st.nonCore, ["profile=context", `registry=${registry.id}`, `rhash=${registry.hash}`])
+    : header(st.nonCore);
+  return { payload: [...head, ...body].join("\n"), registry };
+}

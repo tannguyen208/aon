@@ -1,0 +1,40 @@
+{
+  "name": "@aon-format/monorepo",
+  "private": true,
+  "type": "module",
+  "description": "AON — Adaptive Object Notation: token-efficient, lossless, reference-aware serialization for AI systems",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/*",
+    "bench"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @aon-format/aon",
+    "test": "npm run test --workspace @aon-format/aon",
+    "test:bench": "npm test --workspace @aon-format/bench",
+    "test:types": "tsc --noEmit -p packages/aon",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:package": "npm run build && publint packages/aon && attw --pack packages/aon --profile esm-only",
+    "check:deps": "node scripts/check-no-runtime-deps.mjs"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@types/node": "26.6.11",
+    "eslint": "10.16.0",
+    "fast-check": "4.11.0",
+    "prettier": "3.10.2",
+    "publint": "0.3.25",
+    "tsdown": "0.23.8",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,12 @@
+flags: @table(1000) id=seq(0,1),a,b,c=true,d,e=false,f
+false,true,false,true
+true,true,false,false
+true,true,false,true
+false,true,true,true
+true,true,false,true
+false,true,false,false
+true,true,false,true
+false,true,false,true
+true,true,false,false
+true,false,false,false
+false,true,false,true

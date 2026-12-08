@@ -1,0 +1,158 @@
+{
+ "uuid_v4_tokens_per_id_and_chars": {
+  "canonical": {
+   "chars": 36,
+   "o200k": 23.75,
+   "cl100k": 23.77
+  },
+  "hex32": {
+   "chars": 32,
+   "o200k": 19.45,
+   "cl100k": 19.4
+  },
+  "base64url": {
+   "chars": 22,
+   "o200k": 16.11,
+   "cl100k": 16.88
+  },
+  "base58": {
+   "chars": 22,
+   "o200k": 16.11,
+   "cl100k": 16.93
+  },
+  "base85": {
+   "chars": 20,
+   "o200k": 15.73,
+   "cl100k": 16.13
+  },
+  "alias_U": {
+   "chars": 2,
+   "o200k": 3,
+   "cl100k": 3
+  }
+ },
+ "uuid_v7_tokens_per_id_and_chars": {
+  "canonical": {
+   "chars": 36,
+   "o200k": 21.58,
+   "cl100k": 21.63
+  },
+  "hex32": {
+   "chars": 32,
+   "o200k": 18,
+   "cl100k": 17.97
+  },
+  "base64url": {
+   "chars": 22,
+   "o200k": 14.91,
+   "cl100k": 15.7
+  },
+  "base58": {
+   "chars": 21,
+   "o200k": 14.6,
+   "cl100k": 15.29
+  },
+  "base85": {
+   "chars": 20,
+   "o200k": 16.07,
+   "cl100k": 16.41
+  },
+  "alias_U": {
+   "chars": 2,
+   "o200k": 3,
+   "cl100k": 3
+  }
+ },
+ "users_1000": {
+  "json_pretty": {
+   "o200k": 61143,
+   "cl100k": 61151
+  },
+  "json_compact": {
+   "o200k": 43143,
+   "cl100k": 43151
+  },
+  "csv": {
+   "o200k": 31149,
+   "cl100k": 31157
+  },
+  "aon_table_raw": {
+   "o200k": 31157,
+   "cl100k": 31165
+  },
+  "aon_table_const": {
+   "o200k": 30160,
+   "cl100k": 30168
+  },
+  "aon_table_const_dict": {
+   "o200k": 29798,
+   "cl100k": 29806
+  },
+  "aon_context_ids_in_registry": {
+   "o200k": 9397,
+   "cl100k": 9397
+  },
+  "json_compact_ids_removed": {
+   "o200k": 17379,
+   "cl100k": 17379
+  }
+ },
+ "relational": {
+  "json_compact": {
+   "o200k": 68775,
+   "cl100k": 67818
+  },
+  "csv_two_tables": {
+   "o200k": 58443,
+   "cl100k": 58494
+  },
+  "json_fk_aliases_selfcontained": {
+   "o200k": 48917,
+   "cl100k": 47945
+  },
+  "csv_fk_aliases_selfcontained": {
+   "o200k": 37351,
+   "cl100k": 37381
+  },
+  "aon_raw": {
+   "o200k": 58458,
+   "cl100k": 58509
+  },
+  "aon_refs_selfcontained": {
+   "o200k": 37378,
+   "cl100k": 37408
+  },
+  "aon_context_all_ids_in_registry": {
+   "o200k": 11907,
+   "cl100k": 11907
+  }
+ },
+ "stations_101": {
+  "json_compact": {
+   "o200k": 1369,
+   "cl100k": 1469
+  },
+  "csv": {
+   "o200k": 661,
+   "cl100k": 661
+  },
+  "aon_table_raw": {
+   "o200k": 668,
+   "cl100k": 668
+  },
+  "aon_seq_const": {
+   "o200k": 222,
+   "cl100k": 222
+  }
+ },
+ "coords_500": {
+  "raw_list": {
+   "o200k": 2500,
+   "cl100k": 2500
+  },
+  "delta": {
+   "o200k": 1011,
+   "cl100k": 1011
+  }
+ }
+}

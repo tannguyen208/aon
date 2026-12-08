@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+package-lock.json
+research
+docs
+bench/results
+bench/datasets/out
+bench/tokenizers/vendor
+spec/fixtures
+*.md
+playground/index.html
+site/index.html
+site/dist

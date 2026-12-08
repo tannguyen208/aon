@@ -1,0 +1,12 @@
+users: @table(1000) id:uuid,name,email=fmt("user{}@example.com",seq(1,1)),department,role,active=true,score,joinedAt prefix="2026-"
+019af232-b226-7406-bdff-667807f231ca,Liam Suzuki,Support,tester,84,10-25T22:51:22Z
+019af232-b255-7209-b617-ad0759d1b3bd,Emma Pham,Sales,developer,84,03-25T00:21:41Z
+019af232-b25f-754f-a6e4-86262988ecba,An Smith,Engineering,developer,84,10-09T11:28:35Z
+019af232-b284-7b9e-86ed-682e96c7d8bf,Sakura Bui,QualityAssurance,manager,88,04-08T18:00:48Z
+019af232-b299-7aea-88ed-7799b8fe958f,Haruto Pham,Engineering,tester,66,08-22T02:25:12Z
+019af232-b2b3-7058-89a2-e16b2928131a,Yuki Tanaka,Sales,manager,100,08-05T09:26:12Z
+019af232-b2d0-7ed4-a738-2a39e13231d6,Vy Le,Sales,analyst,67,07-09T09:40:07Z
+019af232-b2e1-7efb-9bcd-06c43cb6ece5,Vy Sato,Sales,designer,45,08-22T08:52:59Z
+019af232-b30e-71c1-b2c6-447609040542,Sakura Pham,Sales,designer,4,09-03T10:14:06Z
+019af232-b316-71d9-a17f-9d1224b3dd6b,Noah Hoang,Engineering,tester,13,04-05T10:07:23Z
+019af232-b341-7768-b3ce-210a864b996d,Nam Hoang,Sales,designer,98,03-14T23:15:24Z

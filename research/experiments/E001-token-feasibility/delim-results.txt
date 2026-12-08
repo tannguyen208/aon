@@ -1,0 +1,16 @@
+with uuid
+   indent2 + |        32321 32431
+   indent2 + ,        31321 31431
+   indent0 + |        30706 30808
+   indent0 + ,        29706 29808
+   indent0 + tab      29706 29808
+   indent0 + ' | '    31706 31808
+   indent0 + ', '     31706 31808
+no uuid
+   indent2 + |        8388 8388
+   indent2 + ,        8388 8388
+   indent0 + |        7388 7388
+   indent0 + ,        7388 7388
+   indent0 + tab      7388 7388
+   indent0 + ' | '    8388 8388
+   indent0 + ', '     8388 8388

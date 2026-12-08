@@ -1,0 +1,8 @@
+{
+  "name": "aon-e001-token-feasibility",
+  "private": true,
+  "description": "DISPOSABLE research experiment. Not production code. Do not import from packages/.",
+  "type": "module",
+  "scripts": { "start": "node exp.mjs > results.json" },
+  "dependencies": { "js-tiktoken": "1.0.21" }
+}

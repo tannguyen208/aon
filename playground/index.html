@@ -1,0 +1,756 @@
+<title>AON Playground</title>
+<meta name="claude:viewport-fit-sides" content="cover" />
+<meta name="description" content="Convert JSON or YAML to AON (Adaptive Object Notation) in real time and compare token counts." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  /* Layout: neubrutalist workbench — sticker hero, chunky control bar, two framed panes, block-bar token chart. */
+  :root {
+    --bg: #fdf0b8;
+    --surface: #ffffff;
+    --code: #fffdf5;
+    --ink: #111111;
+    --line: #111111;
+    --muted: #4a4a4a;
+    --on-color: #111111;
+    --pink: #ff8fd6;
+    --blue: #86a8ff;
+    --lime: #b9f25c;
+    --orange: #ffa95e;
+    --red: #ff6b6b;
+    --purple: #b89cff;
+    --teal: #5fe0c6;
+    --track: #f1ead0;
+    --dot: rgba(17, 17, 17, 0.13);
+    --shadow: 5px 5px 0 var(--line);
+    --shadow-sm: 3px 3px 0 var(--line);
+    --border: 3px solid var(--line);
+    --font-display: "Archivo Black", "Arial Black", Impact, sans-serif;
+    --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17171c;
+      --surface: #22222a;
+      --code: #1b1b21;
+      --ink: #f4f1e8;
+      --line: #f4f1e8;
+      --muted: #c3bfb4;
+      --track: #2c2c35;
+      --dot: rgba(244, 241, 232, 0.1);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17171c;
+    --surface: #22222a;
+    --code: #1b1b21;
+    --ink: #f4f1e8;
+    --line: #f4f1e8;
+    --muted: #c3bfb4;
+    --track: #2c2c35;
+    --dot: rgba(244, 241, 232, 0.1);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font: 15px/1.5 var(--font-sans);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 24px 48px;
+  }
+  .wrap { max-width: 1320px; margin: 0 auto; display: grid; gap: 22px; }
+
+  /* hero */
+  header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; }
+  .brand { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; min-width: 0; }
+  .wordmark {
+    margin: 0; font: 400 clamp(30px, 5.4vw, 50px)/0.95 var(--font-display); letter-spacing: -0.01em;
+    background: var(--pink); color: var(--on-color); border: var(--border); box-shadow: var(--shadow);
+    padding: 10px 18px 8px; transform: rotate(-1.5deg);
+  }
+  .wordmark b { font-weight: 400; }
+  .wordmark span { display: block; font: 700 13px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 6px; font-size: 12px; }
+  .brand p { margin: 0; max-width: 52ch; font-size: 15.5px; font-weight: 500; }
+  .home-link { font: 700 14px/1 var(--font-sans); color: var(--ink); text-decoration: none; background: var(--surface); border: var(--border); border-radius: 6px; box-shadow: var(--shadow-sm); padding: 9px 12px; }
+  .home-link:hover { background: var(--blue); color: var(--on-color); }
+  .badge {
+    font: 700 12px/1 var(--font-mono); color: var(--on-color); background: var(--lime);
+    border: var(--border); box-shadow: var(--shadow-sm); padding: 9px 12px; white-space: nowrap; transform: rotate(2deg);
+  }
+
+  /* controls */
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: end;
+    background: var(--surface); border: var(--border); box-shadow: var(--shadow); padding: 16px 18px; border-radius: 6px;
+  }
+  .field { display: grid; gap: 6px; }
+  .field > span, .label { font: 700 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+  select, button, .seg label { font: 600 14px/1 var(--font-sans); }
+  select {
+    appearance: none; color: var(--on-color);
+    background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 10px center;
+    border: var(--border); border-radius: 6px; box-shadow: var(--shadow-sm); padding: 8px 32px 8px 10px; min-height: 40px; cursor: pointer;
+  }
+  .seg { display: inline-flex; border: var(--border); border-radius: 6px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow-sm); }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label { padding: 10px 13px; cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; white-space: nowrap; color: var(--ink); }
+  .seg input + label ~ label { border-left: var(--border); }
+  .seg input:checked + label { background: var(--orange); color: var(--on-color); }
+  .seg input:focus-visible + label { outline: 3px dashed var(--line); outline-offset: -6px; }
+  .toggles { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toggles label {
+    display: inline-flex; gap: 8px; align-items: center; font-weight: 600; font-size: 13px; cursor: pointer; white-space: nowrap;
+    border: var(--border); border-radius: 999px; padding: 6px 12px 6px 8px; background: var(--surface); color: var(--ink);
+  }
+  .toggles label:has(input:checked) { background: var(--lime); color: var(--on-color); }
+  .toggles input { appearance: none; width: 18px; height: 18px; border: 3px solid currentColor; border-radius: 50%; background: transparent; margin: 0; display: grid; place-content: center; }
+  .toggles input:checked { background: var(--on-color); border-color: var(--on-color); }
+  .toggles input:checked::after { content: ""; width: 6px; height: 6px; background: var(--lime); border-radius: 50%; }
+  .toggles input:focus-visible { outline: 3px dashed var(--line); outline-offset: 2px; }
+  .spacer { flex: 1 1 0; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  button {
+    background: var(--surface); color: var(--ink); border: var(--border); border-radius: 6px; box-shadow: var(--shadow-sm);
+    padding: 10px 16px; min-height: 42px; cursor: pointer; transition: transform 0.08s, box-shadow 0.08s;
+  }
+  button:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--line); }
+  button:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--line); }
+  button.primary { background: var(--pink); color: var(--on-color); }
+  button:focus-visible, select:focus-visible, textarea:focus-visible, .out:focus-visible { outline: 3px dashed var(--line); outline-offset: 3px; }
+
+  /* panes */
+  .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .pane { min-width: 0; background: var(--surface); border: var(--border); border-radius: 8px; box-shadow: var(--shadow); display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
+  .pane-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 12px; padding: 12px 16px; border-bottom: var(--border); background: var(--blue); color: var(--on-color); flex-wrap: wrap; }
+  .pane.out-pane .pane-head { background: var(--pink); }
+  .pane-head h2 { margin: 0; font: 400 18px/1 var(--font-display); letter-spacing: 0.01em; text-transform: uppercase; }
+  .metrics { display: flex; gap: 8px; font: 700 12px/1 var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .metrics > span { background: #ffffff; color: #111111; border: 2px solid #111111; border-radius: 4px; padding: 5px 8px; }
+  .metrics strong { font-weight: 700; }
+  textarea, .out {
+    width: 100%; min-height: 440px; height: 56vh; max-height: 720px; margin: 0; border: 0; resize: vertical;
+    padding: 14px 16px; background: var(--code); color: var(--ink);
+    font: 12.5px/1.6 var(--font-mono); tab-size: 2; white-space: pre; overflow: auto;
+  }
+  .out { resize: none; }
+  .status { display: flex; gap: 12px; align-items: center; padding: 10px 16px; border-top: var(--border); font-size: 13px; min-height: 46px; background: var(--surface); }
+  .pill { font: 700 11px/1 var(--font-mono); letter-spacing: 0.04em; padding: 6px 10px; border: 2px solid var(--line); border-radius: 999px; white-space: nowrap; color: var(--on-color); box-shadow: 2px 2px 0 var(--line); }
+  .pill.ok { background: var(--lime); }
+  .pill.err { background: var(--red); }
+  .pill.info { background: var(--blue); }
+  .status .msg { min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
+
+  /* AON syntax colors */
+  .kw { font-weight: 700; background: var(--orange); color: var(--on-color); padding: 0 3px; border-radius: 3px; }
+  .key { font-weight: 700; }
+  .codec { font-weight: 700; text-decoration: underline wavy var(--lime); text-underline-offset: 3px; }
+  .type { color: var(--muted); font-style: italic; }
+  .absent { color: var(--muted); }
+
+  /* comparison */
+  .compare { background: var(--surface); border: var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 18px; display: grid; gap: 16px; }
+  .compare-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 18px; }
+  .compare-head h2 { margin: 0; font: 400 21px/1 var(--font-display); text-transform: uppercase; background: var(--lime); color: var(--on-color); border: var(--border); padding: 8px 12px 6px; box-shadow: var(--shadow-sm); transform: rotate(-1deg); }
+  .compare-head p { margin: 0; font-size: 13px; font-weight: 500; max-width: 70ch; }
+  .bars { display: grid; gap: 10px; }
+  .bar-row { display: grid; grid-template-columns: 180px 1fr 150px; gap: 14px; align-items: center; font-size: 14px; }
+  .bar-row .name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-row .name small { font: 700 12px/1 var(--font-mono); color: var(--muted); }
+  .track { height: 26px; background: var(--track); border: var(--border); border-radius: 4px; overflow: hidden; }
+  .bar-row { --c: var(--surface); }
+  .bar-row.f-json-pretty, .bar-row.f-json { --c: var(--blue); }
+  .bar-row.f-yaml { --c: var(--orange); }
+  .bar-row.f-csv { --c: var(--lime); }
+  .bar-row.f-toon { --c: var(--purple); }
+  .bar-row.f-aon { --c: var(--pink); }
+  .bar-row.f-aon-alt { --c: var(--teal); }
+  .bar-row .name::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; background: var(--c); border: 2px solid var(--line); border-radius: 2px; }
+  .fill { height: 100%; border-right: var(--border); background: var(--c); transition: width 0.3s cubic-bezier(0.3, 1.4, 0.6, 1); }
+  .bar-row.f-json-pretty .fill { background: repeating-linear-gradient(-45deg, var(--c) 0 7px, var(--surface) 7px 11px); }
+  .bar-row.aon .track { box-shadow: var(--shadow-sm); }
+  .bar-row.aon .name { text-decoration: underline 3px var(--pink); text-underline-offset: 4px; }
+  .bar-row.best .name::after {
+    content: "smallest"; margin-left: 8px; font: 700 10px/1 var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase;
+    background: var(--lime); color: var(--on-color); border: 2px solid var(--line); padding: 3px 5px; border-radius: 3px; vertical-align: 2px;
+  }
+  .num { font: 700 13px/1 var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .num .delta { display: inline-block; margin-left: 6px; padding: 3px 5px; border: 2px solid var(--line); border-radius: 3px; color: var(--on-color); font-size: 11px; }
+  .num .delta.down { background: var(--lime); }
+  .num .delta.up { background: var(--red); }
+  .na { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+  .foot { font-size: 13px; display: grid; gap: 6px; font-weight: 500; }
+  .foot code { font: 700 12px var(--font-mono); background: var(--surface); border: 2px solid var(--line); border-radius: 3px; padding: 1px 5px; }
+
+  @media (max-width: 860px) {
+    .panes { grid-template-columns: 1fr; }
+    textarea, .out { height: 42vh; min-height: 260px; }
+    .bar-row { grid-template-columns: 104px 1fr 118px; gap: 8px; font-size: 13px; }
+    .wordmark, .badge, .compare-head h2 { transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fill, button { transition: none; }
+    button:hover, button:active { transform: none; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1 class="wordmark"><b>@</b>AON<span>playground</span></h1>
+      <p>Drop in JSON or YAML, get AON back as you type, and see how many tokens it saves. Every result is decoded again and checked for an exact round-trip.</p>
+    </div>
+    <div class="actions"><a class="home-link" id="home-link" href="../" hidden>← Home</a><span class="badge">v0.1.0-alpha · format 0.1</span></div>
+  </header>
+
+  <section class="controls" aria-label="Options">
+    <label class="field" for="example">
+      <span>Example</span>
+      <select id="example">
+        <optgroup label="Tables">
+          <option value="stations">Bridge survey stations</option>
+          <option value="orders">Customers and orders (UUID keys)</option>
+          <option value="logs">Service logs</option>
+          <option value="sensors">IoT sensor readings</option>
+          <option value="ledger">Ledger with exact decimals</option>
+        </optgroup>
+        <optgroup label="Nested">
+          <option value="orders_nested">Order documents (address, line items, payment)</option>
+          <option value="org_chart">Org chart (divisions → teams → members → projects)</option>
+          <option value="geojson">GeoJSON bridge inventory</option>
+          <option value="manifests">Deployment manifests (Kubernetes-style)</option>
+          <option value="repos">Repository API response</option>
+          <option value="inventory">Inventory map (keyed)</option>
+        </optgroup>
+      </select>
+    </label>
+    <label class="field" for="rows">
+      <span>Rows</span>
+      <select id="rows">
+        <option value="10">10</option>
+        <option value="40" selected>40</option>
+        <option value="200">200</option>
+      </select>
+    </label>
+    <div class="field">
+      <span>Direction</span>
+      <div class="seg" role="radiogroup" aria-label="Direction">
+        <input type="radio" name="mode" id="mode-enc" value="encode" checked /><label for="mode-enc">JSON → AON</label>
+        <input type="radio" name="mode" id="mode-dec" value="decode" /><label for="mode-dec">AON → JSON</label>
+      </div>
+    </div>
+    <div class="field" id="input-format-field">
+      <span>Input</span>
+      <div class="seg" role="radiogroup" aria-label="Input format">
+        <input type="radio" name="infmt" id="in-json" value="json" checked /><label for="in-json">JSON</label>
+        <input type="radio" name="infmt" id="in-yaml" value="yaml" /><label for="in-yaml">YAML</label>
+      </div>
+    </div>
+    <div class="field" id="target-field">
+      <span>Target</span>
+      <div class="seg" role="radiogroup" aria-label="Target">
+        <input type="radio" name="target" id="t-llm" value="llm" checked /><label for="t-llm" title="Readable by models: no arithmetic-heavy codecs">LLM</label>
+        <input type="radio" name="target" id="t-machine" value="machine" /><label for="t-machine" title="Maximum compression: delta, base58 UUIDs, implicit labels">Machine</label>
+      </div>
+    </div>
+    <div class="field" id="toggles-field">
+      <span>Features</span>
+      <div class="toggles">
+        <label for="opt-codecs"><input type="checkbox" id="opt-codecs" checked />Column codecs</label>
+        <label for="opt-types"><input type="checkbox" id="opt-types" checked />Typed columns</label>
+        <label for="opt-refs"><input type="checkbox" id="opt-refs" checked />References</label>
+        <label for="opt-json"><input type="checkbox" id="opt-json" checked />@json fallback</label>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="actions">
+      <button type="button" id="copy">Copy output</button>
+      <button type="button" id="share" class="primary" hidden>Copy share link</button>
+    </div>
+  </section>
+
+  <section class="panes">
+    <div class="pane">
+      <div class="pane-head">
+        <h2 id="in-title">JSON input</h2>
+        <div class="metrics"><span><strong id="in-tok">–</strong> tokens</span><span><strong id="in-chr">0</strong> chars</span></div>
+      </div>
+      <textarea id="input" spellcheck="false" aria-labelledby="in-title"></textarea>
+      <div class="status"><span class="pill info" id="in-pill">EDITABLE</span><span class="msg" id="in-msg">Paste your own data or pick an example.</span></div>
+    </div>
+    <div class="pane out-pane">
+      <div class="pane-head">
+        <h2 id="out-title">AON output</h2>
+        <div class="metrics"><span><strong id="out-tok">–</strong> tokens</span><span><strong id="out-chr">0</strong> chars</span></div>
+      </div>
+      <pre class="out" id="output" tabindex="0" aria-labelledby="out-title"></pre>
+      <div class="status"><span class="pill" id="out-pill">…</span><span class="msg" id="out-msg"></span></div>
+    </div>
+  </section>
+
+  <section class="compare" id="compare-section">
+    <div class="compare-head">
+      <h2>Tokens by format</h2>
+      <p id="tok-note">Loading the o200k_base tokenizer…</p>
+    </div>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <footer class="foot">
+    <span>Token counts use OpenAI's <code>o200k_base</code> tokenizer. Other tokenizers count differently; Claude's typically produces more tokens for the same text. Percentages are relative to compact JSON. TOON output comes from <code>@toon-format/toon</code> 4.4.0, loaded from jsDelivr for comparison only.</span>
+    <span>Everything runs in your browser. Your input is kept only in this browser's local storage.</span>
+  </footer>
+</div>
+
+<script type="module">
+  import * as AON from "./aon.js";
+
+  const $ = (id) => document.getElementById(id);
+  // Back link only when the playground is served inside the website (…/playground/).
+  if (/\/playground\/?$/.test(location.pathname)) $("home-link").hidden = false;
+  const els = {
+    input: $("input"), output: $("output"), example: $("example"), rows: $("rows"),
+    inTok: $("in-tok"), inChr: $("in-chr"), outTok: $("out-tok"), outChr: $("out-chr"),
+    inTitle: $("in-title"), outTitle: $("out-title"), inPill: $("in-pill"), inMsg: $("in-msg"),
+    outPill: $("out-pill"), outMsg: $("out-msg"), bars: $("bars"), tokNote: $("tok-note"),
+    copy: $("copy"), share: $("share"),
+  };
+
+  // ── tokenizer (lazy, from jsDelivr; the page still works without it) ──
+  let enc = null;
+  const count = (s) => (enc ? enc.encode(s).length : null);
+  (async () => {
+    try {
+      const [{ Tiktoken }, ranks] = await Promise.all([
+        import("https://cdn.jsdelivr.net/npm/js-tiktoken@1.0.21/lite/+esm"),
+        import("https://cdn.jsdelivr.net/npm/js-tiktoken@1.0.21/dist/ranks/o200k_base.js"),
+      ]);
+      enc = new Tiktoken(ranks.default);
+      els.tokNote.textContent = "o200k_base tokens for the same data in each format. The underlined row is AON with your current settings.";
+      render();
+    } catch {
+      els.tokNote.textContent = "The tokenizer could not be loaded (offline or blocked). Character counts are still shown.";
+    }
+  })();
+
+  let YAML = null;
+  const loadYaml = () =>
+    YAML
+      ? Promise.resolve(YAML)
+      : import("https://cdn.jsdelivr.net/npm/yaml@2.9.1/+esm").then((m) => {
+          YAML = m.default ?? m;
+          return YAML;
+        });
+  loadYaml().then(render).catch(() => {});
+
+  // TOON is loaded only to compare token counts; the AON library does not use it.
+  let TOON = null;
+  let toonFailed = false;
+  import("https://cdn.jsdelivr.net/npm/@toon-format/toon@4.4.0/+esm")
+    .then((m) => { TOON = m; render(); })
+    .catch(() => { toonFailed = true; render(); });
+  const toonText = (data) => { try { return TOON.encode(data); } catch { return null; } };
+
+  // ── seeded example data ──
+  function rng(seed) {
+    let s = seed >>> 0;
+    const next = () => {
+      s = (s + 0x6d2b79f5) | 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const int = (a, b) => a + Math.floor(next() * (b - a + 1));
+    const pick = (arr) => arr[Math.floor(next() * arr.length)];
+    const hex = (n) => Array.from({ length: n }, () => Math.floor(next() * 16).toString(16)).join("");
+    const uuid = () => { const h = hex(32); return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-${"89ab"[int(0, 3)]}${h.slice(17, 20)}-${h.slice(20)}`; };
+    return { next, int, pick, hex, uuid };
+  }
+  const fixed = (minor, scale) => { const neg = minor < 0, a = String(Math.abs(minor)).padStart(scale + 1, "0"); return (neg ? "-" : "") + a.slice(0, -scale) + "." + a.slice(-scale); };
+  const T0 = Date.UTC(2026, 0, 5, 8, 0, 0);
+  const NAMES = ["An Nguyen", "Binh Tran", "Chi Le", "Dung Pham", "Hoa Vu", "Khanh Dang", "Linh Bui", "Minh Hoang", "Yuki Sato", "Emma Smith"];
+
+  const EXAMPLES = {
+    stations: (n, r) => ({
+      project: "Bridge B-12",
+      stations: Array.from({ length: n }, (_, i) => ({ station: i, distance: i * 20, type: "pier", elevation: fixed(10000 + r.int(-500, 500), 2), inspected: true })),
+    }),
+    orders: (n, r) => {
+      const customers = Array.from({ length: Math.max(2, Math.ceil(n / 5)) }, () => ({ id: r.uuid(), name: r.pick(NAMES), tier: r.pick(["free", "pro", "enterprise"]) }));
+      const orders = Array.from({ length: n }, (_, i) => ({ id: i + 1001, customerId: r.pick(customers).id, status: r.pick(["done", "done", "pending", "error"]), total: fixed(r.int(500, 99999), 2) }));
+      return { customers, orders };
+    },
+    logs: (n, r) => {
+      let t = T0;
+      return { logs: Array.from({ length: n }, () => { t += r.int(5, 1500); const level = r.pick(["INFO", "INFO", "INFO", "WARN", "ERROR"]); return { ts: new Date(t).toISOString(), level, service: r.pick(["api", "worker", "auth"]), msg: level === "ERROR" ? "upstream timeout" : "request handled", latencyMs: r.int(2, 900) }; }) };
+    },
+    sensors: (n, r) => ({
+      site: "Pier 7",
+      readings: Array.from({ length: n }, (_, i) => ({ sensor: `S-${String((i % 4) + 1).padStart(2, "0")}`, ts: new Date(T0 + Math.floor(i / 4) * 5000).toISOString().replace(".000Z", "Z"), tempC: fixed(2000 + r.int(-150, 150), 2), strainMicro: r.int(80, 140), status: "ok" })),
+    }),
+    repos: (n, r) => ({
+      total: n,
+      repos: Array.from({ length: n }, (_, i) => ({ id: 100000 + i, name: `repo-${i}`, owner: { login: `user${r.int(1, 30)}`, type: r.pick(["User", "Organization"]) }, stats: { stars: r.int(0, 5000), forks: r.int(0, 800) }, topics: Array.from({ length: r.int(0, 2) }, () => r.pick(["ai", "web", "cli", "data"])), archived: false })),
+    }),
+    inventory: (n, r) => ({ warehouse: "HCM-02", items: Object.fromEntries(Array.from({ length: n }, (_, i) => [`SKU-${String(i + 1).padStart(4, "0")}`, { qty: r.int(0, 400), bin: r.pick(["A1", "A2", "B1", "C4"]), reorder: r.next() < 0.2 }])) }),
+    ledger: (n, r) => ({ currency: "VND", ledger: Array.from({ length: n }, (_, i) => ({ entry: i + 1, date: new Date(T0 + Math.floor(i / 5) * 86400000).toISOString().slice(0, 10), account: r.pick(["1100-Cash", "1200-AR", "2100-AP", "4000-Revenue"]), amount: fixed(r.int(-5000000, 5000000), 4) })) }),
+    orders_nested: (n, r) => {
+      const streets = ["Le Loi", "Nguyen Hue", "Hai Ba Trung", "Vo Van Kiet", "Dien Bien Phu"];
+      const cities = ["Ho Chi Minh City", "Ha Noi", "Da Nang", "Can Tho"];
+      const products = ["Steel anchor bolt", "Bearing pad", "Expansion joint", "Rebar coupler", "Drainage grate"];
+      return {
+        orders: Array.from({ length: n }, (_, i) => ({
+          id: `ORD-${10001 + i}`,
+          placedAt: new Date(T0 + i * 3600000 + r.int(0, 3599) * 1000).toISOString().replace(".000Z", "Z"),
+          customer: { id: r.uuid(), name: r.pick(NAMES), tier: r.pick(["retail", "contractor", "enterprise"]) },
+          shipping: {
+            method: r.pick(["standard", "express"]),
+            address: { line1: `${r.int(1, 200)} ${r.pick(streets)}`, city: r.pick(cities), country: "VN" },
+          },
+          items: Array.from({ length: r.int(1, 3) }, () => ({
+            sku: `SKU-${String(r.int(1, 60)).padStart(4, "0")}`,
+            name: r.pick(products),
+            qty: r.int(1, 5),
+            unitPrice: fixed(r.int(5000, 250000), 2),
+            attrs: { finish: r.pick(["galvanized", "stainless", "painted"]), grade: r.pick(["A", "B"]) },
+          })),
+          discounts: r.next() < 0.3 ? [{ code: "TET2026", amount: fixed(r.int(1000, 20000), 2) }] : [],
+          payment: { method: r.pick(["card", "bank", "cod"]), status: r.pick(["paid", "paid", "pending"]) },
+          note: r.next() < 0.15 ? "Deliver to site gate B" : null,
+        })),
+      };
+    },
+    org_chart: (n, r) => {
+      const roles = ["engineer", "senior engineer", "inspector", "drafter", "surveyor"];
+      const skills = ["AutoCAD", "Revit", "SAP2000", "MIDAS", "Python", "GIS", "BIM"];
+      let left = n;
+      const depts = [];
+      for (let d = 0; left > 0; d++) {
+        const teams = [];
+        for (let t = 0; t < 2 && left > 0; t++) {
+          const size = Math.min(left, r.int(3, 6));
+          left -= size;
+          teams.push({
+            name: `${["Design", "Inspection", "Survey", "Maintenance"][(d + t) % 4]} ${d + 1}.${t + 1}`,
+            lead: r.pick(NAMES),
+            members: Array.from({ length: size }, () => ({
+              name: r.pick(NAMES),
+              role: r.pick(roles),
+              skills: Array.from({ length: r.int(1, 3) }, () => r.pick(skills)),
+              ...(r.next() < 0.4 ? { certifications: [{ name: "PE License", expires: `202${r.int(7, 9)}-0${r.int(1, 9)}-01` }] } : {}),
+            })),
+            projects: Array.from({ length: r.int(1, 2) }, (_, p) => ({
+              code: `BR-${100 + d * 10 + t * 2 + p}`,
+              status: r.pick(["active", "on-hold", "done"]),
+              milestones: [
+                { name: "Design review", due: "2026-03-15", done: r.next() < 0.7 },
+                { name: "Load test", due: "2026-06-30", done: r.next() < 0.3 },
+              ],
+            })),
+          });
+        }
+        depts.push({ name: `Division ${d + 1}`, head: { name: r.pick(NAMES), office: r.pick(["HCM", "HN", "DN"]) }, budget: fixed(r.int(50000000, 900000000), 2), teams });
+      }
+      return { company: "Delta Bridges JSC", fiscalYear: 2026, departments: depts };
+    },
+    geojson: (n, r) => {
+      const coord = () => [Number((106.6 + r.int(0, 199999) / 1e6).toFixed(6)), Number((10.7 + r.int(0, 199999) / 1e6).toFixed(6))];
+      return {
+        type: "FeatureCollection",
+        name: "Bridge B-12 inventory",
+        features: Array.from({ length: n }, (_, i) => {
+          const line = r.next() < 0.3;
+          return {
+            type: "Feature",
+            id: `F-${String(i + 1).padStart(3, "0")}`,
+            geometry: line ? { type: "LineString", coordinates: Array.from({ length: r.int(2, 4) }, coord) } : { type: "Point", coordinates: coord() },
+            properties: {
+              name: line ? `Girder line ${i + 1}` : `Pier ${i + 1}`,
+              kind: line ? "girder" : r.pick(["pier", "abutment", "bearing"]),
+              elevation: Number((10 + r.int(-200, 900) / 100).toFixed(2)),
+              inspected: r.next() < 0.8,
+              tags: r.next() < 0.5 ? ["load-rated"] : [],
+            },
+          };
+        }),
+      };
+    },
+    manifests: (n, r) => {
+      const apps = ["api", "worker", "scheduler", "gateway", "inspector-ui", "report", "auth", "billing"];
+      return {
+        items: Array.from({ length: Math.max(2, Math.ceil(n / 4)) }, (_, i) => {
+          const app = `${apps[i % apps.length]}${i >= apps.length ? `-${Math.floor(i / apps.length) + 1}` : ""}`;
+          return {
+            apiVersion: "apps/v1",
+            kind: "Deployment",
+            metadata: { name: app, namespace: "bridge-monitoring", labels: { app, tier: r.pick(["backend", "frontend"]) } },
+            spec: {
+              replicas: r.int(1, 4),
+              selector: { matchLabels: { app } },
+              template: {
+                metadata: { labels: { app } },
+                spec: {
+                  containers: [
+                    {
+                      name: app,
+                      image: `registry.example.com/${app}:1.${r.int(0, 9)}.${r.int(0, 20)}`,
+                      ports: [{ containerPort: 8080 }],
+                      env: [
+                        { name: "LOG_LEVEL", value: r.pick(["info", "debug"]) },
+                        { name: "REGION", value: "ap-southeast-1" },
+                      ],
+                      resources: { requests: { cpu: "250m", memory: "256Mi" }, limits: { cpu: "1", memory: `${r.pick([512, 1024])}Mi` } },
+                    },
+                  ],
+                },
+              },
+            },
+          };
+        }),
+      };
+    },
+  };
+
+  // ── baselines ──
+  const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+  const csvCell = (v) => { if (v === undefined || v === null) return ""; const s = String(v); return /[",\n\r]|^\s|\s$/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  function toCSV(data) {
+    if (!isObj(data)) return null;
+    const blocks = [];
+    for (const [k, v] of Object.entries(data)) {
+      if (v === null || typeof v !== "object") { blocks.push(`${k}\n${csvCell(v)}`); continue; }
+      if (!Array.isArray(v) || v.length === 0 || !v.every((r) => isObj(r) && Object.values(r).every((x) => x === null || typeof x !== "object"))) return null;
+      const cols = [];
+      for (const r of v) for (const c of Object.keys(r)) if (!cols.includes(c)) cols.push(c);
+      blocks.push([k, cols.join(","), ...v.map((r) => cols.map((c) => csvCell(r[c])).join(","))].join("\n"));
+    }
+    return blocks.join("\n\n");
+  }
+
+  // ── state ──
+  const state = { mode: "encode", infmt: "json", target: "llm", codecs: true, types: true, refs: true, json: true };
+  const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+
+  function readControls() {
+    state.mode = document.querySelector('input[name="mode"]:checked').value;
+    state.infmt = document.querySelector('input[name="infmt"]:checked').value;
+    state.target = document.querySelector('input[name="target"]:checked').value;
+    state.codecs = $("opt-codecs").checked;
+    state.types = $("opt-types").checked;
+    state.refs = $("opt-refs").checked;
+    state.json = $("opt-json").checked;
+    const enc = state.mode === "encode";
+    $("input-format-field").hidden = !enc;
+    $("target-field").hidden = !enc;
+    $("toggles-field").hidden = !enc;
+    $("compare-section").hidden = !enc;
+    els.inTitle.textContent = enc ? (state.infmt === "yaml" ? "YAML input" : "JSON input") : "AON input";
+    els.outTitle.textContent = enc ? "AON output" : "JSON output (decoded)";
+  }
+
+  const opts = (target = state.target) => ({ target, codecs: state.codecs, types: state.types, refs: state.refs, jsonFallback: state.json });
+
+  // ── AON syntax highlighting (display only) ──
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  function highlight(text) {
+    return text
+      .split("\n")
+      .map((line) => {
+        const m = /^(\s*(?:- )?)((?:"(?:[^"\\]|\\.)*"|[A-Za-z_][\w.-]*):)( .*)?$/.exec(line);
+        let head = "", key = "", rest = line;
+        if (m) { head = m[1]; key = m[2]; rest = m[3] ?? ""; }
+        let h = esc(rest);
+        if (/@(table|list|refs|aon|json|value)\b/.test(rest)) {
+          h = h.replace(/(@(?:table|list|refs)\(\d+\)|@aon|@json|@value)/, '<span class="kw">$1</span>');
+          if (/@table\(/.test(rest)) h = h.replace(/(=(?:seq|cycle|fmt|delta|rle|sparse)\((?:[^()]|\([^()]*\))*\)|=(?:true|false|null|-?\d[\w.]*|[A-Za-z][\w-]*))/g, '<span class="codec">$1</span>').replace(/(:(?:uuid58|uuid|decimal|datetime|hex64|ref\([A-Z]+\)|f64))/g, '<span class="type">$1</span>').replace(/(@:[A-Z]+(?:=rows)?|@key)/g, '<span class="kw">$1</span>');
+        } else {
+          h = h.replace(/(^|,)(~)(?=,|$)/g, '$1<span class="absent">$2</span>');
+        }
+        return esc(head) + (key ? `<span class="key">${esc(key)}</span>` : "") + h;
+      })
+      .join("\n");
+  }
+
+  const fmtNum = (n) => (n === null || n === undefined ? "–" : n.toLocaleString("en-US"));
+
+  // ── main render ──
+  let lastOutput = "";
+  async function render() {
+    readControls();
+    const src = els.input.value;
+    els.inChr.textContent = fmtNum(src.length);
+    els.inTok.textContent = fmtNum(count(src));
+
+    if (state.mode === "decode") {
+      try {
+        const value = AON.decode(src);
+        const out = JSON.stringify(value, null, 2);
+        lastOutput = out;
+        els.output.textContent = out;
+        setOut(out, "ok", "VALID", "Decoded successfully. The JSON shown is the exact value.");
+      } catch (e) {
+        lastOutput = "";
+        els.output.textContent = "";
+        setOut("", "err", e.code ?? "ERROR", e.message);
+      }
+      els.inPill.className = "pill info"; els.inPill.textContent = "AON"; els.inMsg.textContent = "Paste an AON document to decode it.";
+      return;
+    }
+
+    let data;
+    try {
+      if (state.infmt === "yaml") {
+        const Y = await loadYaml();
+        data = Y.parse(src);
+      } else data = JSON.parse(src);
+      els.inPill.className = "pill ok"; els.inPill.textContent = state.infmt.toUpperCase(); els.inMsg.textContent = "Valid input.";
+    } catch (e) {
+      els.inPill.className = "pill err"; els.inPill.textContent = "INVALID"; els.inMsg.textContent = String(e.message ?? e).slice(0, 160);
+      return;
+    }
+
+    let aon;
+    try {
+      aon = AON.encode(data, opts());
+    } catch (e) {
+      lastOutput = "";
+      els.output.textContent = "";
+      setOut("", "err", e.code ?? "ERROR", e.message);
+      renderBars(data, null);
+      return;
+    }
+    lastOutput = aon;
+    els.output.innerHTML = highlight(aon);
+    let exact = false;
+    try { exact = JSON.stringify(AON.decode(aon)) === JSON.stringify(data); } catch {}
+    setOut(aon, exact ? "ok" : "err", exact ? "ROUND-TRIP EXACT" : "ROUND-TRIP FAILED", exact ? "decode(output) returns your input exactly, key order included." : "Please report this input: decoding did not reproduce it.");
+    renderBars(data, aon);
+    store.set("aon-playground", JSON.stringify({ input: src, state }));
+  }
+
+  function setOut(text, kind, pill, msg) {
+    els.outChr.textContent = fmtNum(text.length);
+    els.outTok.textContent = fmtNum(text ? count(text) : 0);
+    els.outPill.className = `pill ${kind}`;
+    els.outPill.textContent = pill;
+    els.outMsg.textContent = msg;
+  }
+
+  function renderBars(data, aon) {
+    const other = state.target === "llm" ? "machine" : "llm";
+    let aonOther = null;
+    try { aonOther = AON.encode(data, opts(other)); } catch {}
+    const rows = [
+      { name: "JSON", sub: "pretty", text: JSON.stringify(data, null, 2), cls: "f-json-pretty" },
+      { name: "JSON", sub: "compact", text: JSON.stringify(data), base: true, cls: "f-json" },
+      { name: "YAML", sub: "", text: YAML ? YAML.stringify(data) : null, pending: !YAML, cls: "f-yaml" },
+      { name: "CSV", sub: "", text: toCSV(data), naReason: "nested data", cls: "f-csv" },
+      { name: "TOON", sub: "4.4", text: TOON ? toonText(data) : null, pending: !TOON && !toonFailed, naReason: toonFailed ? "could not load" : "error", cls: "f-toon" },
+      { name: "AON", sub: state.target, text: aon, aon: true, cls: "f-aon" },
+      { name: "AON", sub: other, text: aonOther, cls: "f-aon-alt" },
+    ];
+    const measure = (t) => (t == null ? null : enc ? count(t) : null);
+    for (const r of rows) r.tok = measure(r.text);
+    const base = rows.find((r) => r.base).tok;
+    const vals = rows.map((r) => r.tok).filter((v) => v != null);
+    const max = Math.max(1, ...vals);
+    const min = Math.min(...vals);
+    els.bars.innerHTML = rows
+      .map((r) => {
+        const label = `${r.name}${r.sub ? ` <small>${r.sub}</small>` : ""}`;
+        if (r.text == null) return `<div class="bar-row ${r.cls}"><span class="name">${label}</span><span class="na">${r.pending ? "loading…" : `not applicable (${r.naReason ?? "error"})`}</span><span></span></div>`;
+        if (r.tok == null) return `<div class="bar-row ${r.cls}"><span class="name">${label}</span><span class="na">${fmtNum(r.text.length)} chars</span><span></span></div>`;
+        const pct = base ? Math.round(((r.tok - base) / base) * 100) : 0;
+        const delta = r.base ? "" : ` <span class="delta ${pct < 0 ? "down" : "up"}">${pct > 0 ? "+" : ""}${pct}%</span>`;
+        return `<div class="bar-row ${r.cls}${r.aon ? " aon" : ""}${r.tok === min ? " best" : ""}"><span class="name">${label}</span><div class="track" role="img" aria-label="${r.tok} tokens"><div class="fill" style="width:${((r.tok / max) * 100).toFixed(1)}%"></div></div><span class="num">${fmtNum(r.tok)}${delta}</span></div>`;
+      })
+      .join("");
+  }
+
+  // ── wiring ──
+  function loadExample() {
+    const fn = EXAMPLES[els.example.value];
+    const data = fn(Number(els.rows.value), rng(42));
+    document.getElementById("mode-enc").checked = true;
+    if (state.infmt === "yaml" && YAML) els.input.value = YAML.stringify(data);
+    else { document.getElementById("in-json").checked = true; els.input.value = JSON.stringify(data, null, 2); }
+    render();
+  }
+
+  let timer = 0;
+  els.input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(render, 150); });
+  els.example.addEventListener("change", loadExample);
+  els.rows.addEventListener("change", loadExample);
+  document.querySelectorAll('input[name="target"], #opt-codecs, #opt-types, #opt-refs, #opt-json').forEach((el) => el.addEventListener("change", render));
+
+  document.querySelectorAll('input[name="infmt"]').forEach((el) =>
+    el.addEventListener("change", async () => {
+      const to = el.value;
+      try {
+        const Y = await loadYaml();
+        const data = to === "yaml" ? JSON.parse(els.input.value) : Y.parse(els.input.value);
+        els.input.value = to === "yaml" ? Y.stringify(data) : JSON.stringify(data, null, 2);
+      } catch {}
+      render();
+    }),
+  );
+  document.querySelectorAll('input[name="mode"]').forEach((el) =>
+    el.addEventListener("change", () => {
+      // Carry the current result across: encode → decode puts the AON text in the input, and back.
+      if (el.value === "decode" && lastOutput) els.input.value = lastOutput;
+      else if (el.value === "encode" && lastOutput) els.input.value = lastOutput;
+      render();
+    }),
+  );
+
+  els.copy.addEventListener("click", async () => {
+    if (!lastOutput) return;
+    try { await navigator.clipboard.writeText(lastOutput); els.copy.textContent = "Copied"; }
+    catch { const r = document.createRange(); r.selectNodeContents(els.output); const s = getSelection(); s.removeAllRanges(); s.addRange(r); els.copy.textContent = "Selected — press Ctrl+C"; }
+    setTimeout(() => (els.copy.textContent = "Copy output"), 1600);
+  });
+
+  // Share links carry the input in the URL hash (compressed). Only shown when the page runs as a top-level site.
+  const b64u = { enc: (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""), dec: (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)) };
+  const canShare = window.top === window.self && typeof CompressionStream !== "undefined";
+  els.share.hidden = !canShare;
+  async function pack(text) { const s = new Blob([text]).stream().pipeThrough(new CompressionStream("deflate-raw")); return b64u.enc(new Uint8Array(await new Response(s).arrayBuffer())); }
+  async function unpack(s) { const st = new Blob([b64u.dec(s)]).stream().pipeThrough(new DecompressionStream("deflate-raw")); return new Response(st).text(); }
+  els.share.addEventListener("click", async () => {
+    const url = `${location.origin}${location.pathname}#s${await pack(JSON.stringify({ input: els.input.value, state }))}`;
+    try { await navigator.clipboard.writeText(url); els.share.textContent = "Link copied"; } catch { history.replaceState(null, "", url); els.share.textContent = "Link in address bar"; }
+    setTimeout(() => (els.share.textContent = "Copy share link"), 1800);
+  });
+
+  function applySaved(saved) {
+    if (!saved) return false;
+    try {
+      const { input, state: s } = typeof saved === "string" ? JSON.parse(saved) : saved;
+      if (typeof input !== "string") return false;
+      els.input.value = input;
+      if (s) {
+        document.getElementById(s.mode === "decode" ? "mode-dec" : "mode-enc").checked = true;
+        document.getElementById(s.infmt === "yaml" ? "in-yaml" : "in-json").checked = true;
+        document.getElementById(s.target === "machine" ? "t-machine" : "t-llm").checked = true;
+        for (const [id, k] of [["opt-codecs", "codecs"], ["opt-types", "types"], ["opt-refs", "refs"], ["opt-json", "json"]]) if (typeof s[k] === "boolean") $(id).checked = s[k];
+      }
+      return true;
+    } catch { return false; }
+  }
+
+  (async () => {
+    let restored = false;
+    if (canShare && location.hash.startsWith("#s")) { try { restored = applySaved(await unpack(location.hash.slice(2))); } catch {} }
+    if (!restored) restored = applySaved(store.get("aon-playground"));
+    if (restored) render();
+    else loadExample();
+  })();
+</script>

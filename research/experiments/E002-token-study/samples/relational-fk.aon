@@ -1,0 +1,12 @@
+customers: @table(200) @:C,id:uuid,name,tier
+C1,6996caa1-693d-4019-942d-ac3adc6a513f,Liam Johnson,pro
+C2,f9f8ddab-68cc-4f81-b8c2-a6b62ff72b8e,Hoa Suzuki,free
+C3,9b9eb14b-23fb-4e0c-a059-b4bffea9f95d,Tan Bui,enterprise
+C4,4a420676-26aa-47a0-9973-3c49800e50aa,Yuki Tanaka,enterprise
+C5,4dcaa05e-4e5a-4e91-be6f-4fe3155d2d75,Yuki Nguyen,pro
+C6,ba661dab-1a54-4281-b589-e608e836967e,Binh Pham,enterprise
+C7,62478585-ad28-404e-ba00-927e4d0c7c22,Olivia Nguyen,free
+C8,da6a605e-a676-4aef-ac8a-907bfa2d4c7d,Haruto Tanaka,pro
+C9,25dec77c-9a38-4f13-b720-82a6b0079d6b,Haruto Bui,pro
+C10,d7bb35a3-bb53-49f8-a468-6aca7f0fc521,Linh Le,enterprise
+C11,65dbd72b-dee4-4a40-9087-905cfbcf6a56,Giang Smith,free

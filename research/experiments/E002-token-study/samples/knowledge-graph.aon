@@ -1,0 +1,12 @@
+nodes: @table(334) @:N,id:uuid,label=fmt("Entity{}",seq(1,1)),type
+N1,e795f094-e024-40e4-929a-5ee3b6cd0d5c,Person
+N2,43d86c28-5d3b-463e-a994-333529ecbde0,Project
+N3,0581c7f1-5dc4-47e0-a368-481c6c467e14,Person
+N4,baa012d4-272e-405d-b3e2-161f6dd6fd2f,Place
+N5,17e82413-e23b-4782-ac6c-b52bafc2ff1d,Org
+N6,c98f6e2f-34cb-4599-83de-12a57ba6e5f9,Place
+N7,08ffc5ef-3e1c-43eb-aae4-761042dee6e2,Person
+N8,6dc21242-4380-48cf-9d75-320932ff2350,Project
+N9,9688f7c4-b041-4273-92b0-f5b91fe1576f,Org
+N10,3d5ed0a2-22fb-4f06-8c85-af53c48568af,Place
+N11,d8b4cc77-7289-4127-afee-4d4f001269b5,Place

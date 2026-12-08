@@ -1,0 +1,25 @@
+# dependencies & build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.tgz
+
+# environment & secrets
+.env
+.env.*
+!.env.example
+
+# benchmark artifacts (regenerable / large / third-party)
+bench/datasets/out/
+bench/tokenizers/vendor/
+bench/results/raw/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+
+# built website
+site/dist/

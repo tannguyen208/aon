@@ -1,0 +1,51 @@
+{
+  "name": "@aon-format/aon",
+  "version": "0.1.0-alpha.0",
+  "description": "AON (Adaptive Object Notation): token-efficient, lossless, reference-aware text serialization for LLM inputs",
+  "license": "MIT",
+  "type": "module",
+  "author": "AON contributors",
+  "homepage": "https://tannguyen208.github.io/aon/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tannguyen208/aon.git",
+    "directory": "packages/aon"
+  },
+  "bugs": {
+    "url": "https://github.com/tannguyen208/aon/issues"
+  },
+  "keywords": [
+    "aon",
+    "serialization",
+    "llm",
+    "token-efficiency",
+    "data-format",
+    "lossless",
+    "json"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build && npm test"
+  }
+}

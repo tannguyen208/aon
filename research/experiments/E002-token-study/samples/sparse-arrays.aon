@@ -1,0 +1,12 @@
+cells: @table(1000) idx=seq(0,1),value,flag
+0,false
+0,false
+0,false
+0,false
+0,false
+0,false
+0,false
+0,false
+0,false
+0,false
+0,false

@@ -1,0 +1,12 @@
+readings: @table(1000) sensor=cycle(S-01,S-02,S-03,S-04,S-05,S-06,S-07,S-08,S-09,S-10),ts:datetime=seq(2026-01-01T00:00:00Z,5s,10),tempC:decimal,humidity,battery=seq(100,-1,500),status
+20.45,58,ok
+19.82,47,ok
+18.60,40,ok
+19.32,59,ok
+21.46,65,ok
+20.96,33,fault
+21.46,41,ok
+20.38,61,ok
+20.62,45,ok
+18.98,45,ok
+20.57,45,ok

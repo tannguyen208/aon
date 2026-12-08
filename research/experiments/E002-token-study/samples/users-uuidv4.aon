@@ -1,0 +1,12 @@
+users: @table(1000) id:uuid,name,email=fmt("user{}@example.com",seq(1,1)),department,role,active=true,score,joinedAt prefix="2026-"
+c51f6773-69aa-4914-b28e-0ee9be5738a3,Thao Tran,Engineering,tester,49,01-17T19:29:38Z
+2a02a07a-f0bc-432f-af44-8cbdafaed6f1,Noah Vu,Support,analyst,60,04-02T00:19:07Z
+6f6ae314-22f4-46b4-9562-2ad5ebf6b9e8,Minh Vu,Engineering,manager,18,09-26T04:32:25Z
+f9cf3809-5865-4719-9974-7157326d9504,Phuong Tran,Management,tester,78,04-11T00:52:26Z
+8c491de7-6e05-4398-9735-40ae032a00a7,Khanh Smith,Sales,tester,53,10-23T12:41:08Z
+208a8ce1-9b72-4264-88da-c61e9da11ebd,Liam Sato,Engineering,analyst,40,01-15T09:12:51Z
+c34e009a-d99a-42b5-985a-19ed4f4b1a65,Chi Sato,QualityAssurance,analyst,88,03-26T22:06:09Z
+cd5f38ed-7c57-4a5f-b737-85e7a5f25ac3,Dung Le,QualityAssurance,developer,85,09-07T23:25:00Z
+d84f819c-af09-45a7-9c95-46ca0f97aec9,Trong Sato,QualityAssurance,designer,5,10-20T00:33:49Z
+7ce1c905-3065-4fd7-97a3-714ded3a8217,Linh Bui,Engineering,tester,59,04-01T14:52:06Z
+6f90c0c6-a1b1-4fb2-a759-9b0044c7368d,Tan Suzuki,Sales,manager,100,08-09T11:09:47Z
