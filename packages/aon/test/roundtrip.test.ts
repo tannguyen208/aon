@@ -77,12 +77,29 @@ const value = fc.letrec((tie) => ({
     fc.dictionary(key, tie("v"), { maxKeys: 5 }),
     tie("table"),
     tie("nestedTable"),
+    tie("subTable"),
   ),
   table: fc
     .integer({ min: 1, max: 6 })
     .chain((n) =>
       fc.array(fc.dictionary(fc.constantFrom("a", "b", "c", "d"), leaf, { minKeys: 1, maxKeys: 4 }), { minLength: n, maxLength: n }),
     ),
+  // Tables with an array-of-objects column (exercises sub-tables, including empty arrays, null and absent cells).
+  subTable: fc.integer({ min: 1, max: 5 }).chain((n) =>
+    fc.array(
+      fc.record(
+        {
+          id: leaf,
+          items: fc.oneof(
+            fc.constant(null),
+            fc.array(fc.dictionary(fc.constantFrom("a", "b", "c"), fc.oneof(leaf, tricky), { minKeys: 1, maxKeys: 3 }), { maxLength: 4 }),
+          ),
+        },
+        { requiredKeys: ["id"] },
+      ),
+      { minLength: n, maxLength: n },
+    ),
+  ),
   // Tables whose rows share a nested object shape (exercises nested column groups and their leaf codecs).
   nestedTable: fc.integer({ min: 1, max: 6 }).chain((n) =>
     fc.array(fc.record({ id: leaf, g: fc.record({ x: leaf, inner: fc.record({ y: leaf, z: fc.constantFrom("const", "k") }) }) }), {

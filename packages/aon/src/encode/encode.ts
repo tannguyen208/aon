@@ -147,6 +147,94 @@ function emitGroup(
   return { spec: `${formatKey(name)}{${parts.join(",")}}`, cells };
 }
 
+// ── sub-tables: arrays of objects inside a table cell (ADR-015) ──
+type SubField =
+  | { key: string; kind: "leaf"; typed: ((v: AONValue) => string) | null }
+  | { key: string; kind: "group"; shape: GroupShape }
+  | { key: string; kind: "sub"; sub: SubShape }
+  | { key: string; kind: "json" };
+type SubShape = SubField[];
+const MAX_SUB_DEPTH = 6;
+
+/**
+ * Sub-table shape when every present value is an array of non-empty plain objects with a consistent key
+ * order (the same eligibility as a top-level table). null and absent cells are allowed; empty arrays too.
+ */
+function subtableShape(vals: readonly (AONValue | undefined)[], st: State, depth = 0): { spec: string; shape: SubShape } | null {
+  if (depth >= MAX_SUB_DEPTH) return null;
+  const present = vals.filter((v) => v !== undefined && v !== null);
+  if (present.length === 0 || !present.every((v) => Array.isArray(v))) return null;
+  const elems = (present as AONValue[][]).flat();
+  if (elems.length === 0) return null;
+  const order = tableColumns(elems);
+  if (!order) return null;
+  const objs = elems as AONObject[];
+  const shape: SubShape = [];
+  const parts: string[] = [];
+  for (const k of order) {
+    const fv = objs.map((o) => own(o, k));
+    if (fv.every((v) => isPrimitive(v))) {
+      // Types only (uuid/decimal; uuid58/hex64 for machine): value codecs need a row index, which sub-rows lack.
+      const col = analyzeColumn(k, fv, { codecs: false, types: st.s.types, machine: st.s.machine, isOwnerId: false });
+      if (col.nonCore) st.nonCore.add(col.nonCore);
+      const typed = col.spec !== formatKey(k) && col.cell ? col.cell : null;
+      shape.push({ key: k, kind: "leaf", typed });
+      parts.push(col.spec);
+      continue;
+    }
+    const g = fv.every((v) => v !== undefined) ? groupShape(fv) : null;
+    if (g) {
+      shape.push({ key: k, kind: "group", shape: g });
+      parts.push(groupSpecPlain(k, g));
+      continue;
+    }
+    const sub = subtableShape(fv, st, depth + 1);
+    if (sub) {
+      shape.push({ key: k, kind: "sub", sub: sub.shape });
+      parts.push(formatKey(k) + sub.spec);
+      continue;
+    }
+    shape.push({ key: k, kind: "json" });
+    parts.push(formatKey(k));
+  }
+  return { spec: `[]{${parts.join(",")}}`, shape }; // caller prepends the column key
+}
+
+/** Group spec without leaf codecs (used inside sub-tables). */
+function groupSpecPlain(name: string, shape: GroupShape): string {
+  return `${formatKey(name)}{${shape.map((e) => (e.sub ? groupSpecPlain(e.key, e.sub) : formatKey(e.key))).join(",")}}`;
+}
+
+function groupCellsPlain(v: AONObject, shape: GroupShape, out: string[]): void {
+  for (const e of shape) {
+    const x = own(v, e.key)!;
+    if (e.sub) groupCellsPlain(x as AONObject, e.sub, out);
+    else out.push(formatScalar(x, "sub"));
+  }
+}
+
+/** One sub-table cell: `[f1,f2|f1,f2]`, `[]`, `null` or `~`. */
+function subtableCell(v: AONValue | undefined, shape: SubShape): string {
+  if (v === undefined) return "~";
+  if (v === null) return "null";
+  const rows = (v as AONObject[]).map((o) => {
+    const cells: string[] = [];
+    for (const f of shape) {
+      const x = own(o, f.key);
+      if (f.kind === "group") {
+        groupCellsPlain(x as AONObject, f.shape, cells);
+        continue;
+      }
+      if (x === undefined) cells.push("~");
+      else if (f.kind === "sub") cells.push(subtableCell(x, f.sub));
+      else if (f.kind === "leaf") cells.push(f.typed && typeof x === "string" ? f.typed(x) : formatScalar(x, "sub"));
+      else cells.push(isPrimitive(x) ? formatScalar(x, "sub") : JSON.stringify(x));
+    }
+    return cells.join(",");
+  });
+  return `[${rows.join("|")}]`;
+}
+
 function emitTable(rows: AONObject[], cols: string[], head: string, rowDepth: number, st: State, tablePath: string, out: string[]): void {
   const { s, plan } = st;
   const owner = s.refs && rows.length > 0 ? plan.owners.get(tablePath) : undefined;
@@ -179,6 +267,12 @@ function emitTable(rows: AONObject[], cols: string[], head: string, rowDepth: nu
       continue;
     }
     if (vals.some((v) => v !== undefined && !isPrimitive(v))) {
+      const sub = subtableShape(vals, st);
+      if (sub) {
+        specs.push(formatKey(c) + sub.spec);
+        cells.push((r) => subtableCell(own(r, c), sub.shape));
+        continue;
+      }
       const shape = groupShape(vals);
       if (shape) {
         const g = emitGroup(c, vals as AONValue[], shape, st);

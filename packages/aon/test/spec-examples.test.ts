@@ -182,6 +182,9 @@ const invalid: [string, string, AONErrorCode][] = [
   ["CR line endings", "a: 1\r\nb: 2", "AON_E_SYNTAX_LINE_END"],
   ["E44 reference inside a column group", "t: @table(1) g{owner:ref(U)}\nU1", "AON_E_SYNTAX_HEADER"],
   ["E45 nested group cell count", "t: @table(1) g{a,b{c,d}}\n1,2", "AON_E_SYNTAX_CELL_COUNT"],
+  ["E48 value codec inside a sub-table", "t: @table(1) x[]{a=1}\n[]", "AON_E_SYNTAX_HEADER"],
+  ["E49 sub-table row cell count", "t: @table(1) x[]{a,b}\n[1,2|3]", "AON_E_SYNTAX_CELL_COUNT"],
+  ["E50 sub-table cell that is not a list", "t: @table(1) x[]{a}\nhello", "AON_E_TYPE"],
   ["trailing space", "a: 1 ", "AON_E_SYNTAX_TRAILING_SPACE"],
 ];
 
@@ -203,6 +206,36 @@ describe("spec examples — valid", () => {
       orders: [
         { id: 1, shipping: { method: "express", address: { city: "Hanoi", country: "VN" } } },
         { id: 2, shipping: { method: "standard", address: { city: "Hue", country: "VN" } } },
+      ],
+    });
+  });
+
+  it("E46 sub-table cells, including an empty array (ADR-015)", () => {
+    expect(decode("orders: @table(2) id,items[]{sku,qty,price:decimal}\n1,[A1,2,10.50|B2,1,3.00]\n2,[]")).toEqual({
+      orders: [
+        {
+          id: 1,
+          items: [
+            { sku: "A1", qty: 2, price: "10.50" },
+            { sku: "B2", qty: 1, price: "3.00" },
+          ],
+        },
+        { id: 2, items: [] },
+      ],
+    });
+  });
+
+  it("E47 nested sub-tables with absent and null cells", () => {
+    expect(decode('teams: @table(2) name,members[]{name,skills,certs[]{name}}\nDesign,[An,["CAD"],[PE]|Binh,[],~]\nSurvey,null')).toEqual({
+      teams: [
+        {
+          name: "Design",
+          members: [
+            { name: "An", skills: ["CAD"], certs: [{ name: "PE" }] },
+            { name: "Binh", skills: [] },
+          ],
+        },
+        { name: "Survey", members: null },
       ],
     });
   });

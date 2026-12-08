@@ -28,7 +28,17 @@ type Spec =
   | { kind: "gen"; key: string; gen: (i: number) => AONValue }
   | { kind: "ref"; key: string; prefix: string }
   | { kind: "group"; key: string; sub: Spec[] }
+  | { kind: "subtable"; key: string; sub: Spec[] }
   | { kind: "cell"; key: string; type?: string; pre?: string; dict?: AONValue[]; keyed?: true };
+
+/** Cells a spec list consumes per row: codec leaves and implicit labels take none, groups flatten, sub-tables take one. */
+function countCells(list: Spec[]): number {
+  return list.reduce(
+    (a, s) => a + (s.kind === "gen" || (s.kind === "label" && s.implicit) ? 0 : s.kind === "group" ? countCells(s.sub) : 1),
+    0,
+  );
+}
+const MAX_SUB_DEPTH = 8;
 
 interface PendingRef {
   target: Record<string, unknown>;
@@ -351,6 +361,24 @@ class Decoder {
       key = km[1]!;
       rest = km[2]!;
     }
+    const tm0 = /^\[\]\{(.*)\}$/.exec(rest);
+    if (tm0) {
+      // Sub-table column (ADR-015): fields are typed leaves, plain groups or nested sub-tables. No codecs inside.
+      const sub = this.splitTop(tm0[1]!, ",").map((x) => this.spec(x, n, line));
+      const check = (list: Spec[]): void => {
+        for (const c of list) {
+          if (c.kind === "gen") this.fail("AON_E_SYNTAX_HEADER", "value codecs are not allowed inside a sub-table", line);
+          if (c.kind === "label" || c.kind === "labelfield" || c.kind === "ref")
+            this.fail("AON_E_SYNTAX_HEADER", "labels and references are not allowed inside a sub-table", line);
+          if (c.kind === "cell" && (c.keyed || c.pre !== undefined))
+            this.fail("AON_E_SYNTAX_HEADER", "@key and prefix= are not allowed inside a sub-table", line);
+          if (c.kind === "group") check(c.sub);
+        }
+      };
+      check(sub);
+      if (sub.length === 0) this.fail("AON_E_SYNTAX_HEADER", "a sub-table needs at least one field", line);
+      return { kind: "subtable", key, sub };
+    }
     const gm = /^\{(.*)\}$/.exec(rest);
     if (gm) {
       // Column group (ADR-014): sub-specs are leaves (with optional type/codec/prefix) or nested groups.
@@ -538,11 +566,6 @@ class Decoder {
         this.fail("AON_E_SYNTAX_HEADER", "@: label and @key must be the first spec", line);
     });
     this.addValues(n * Math.max(1, specs.length), line);
-    const countCells = (list: Spec[]): number =>
-      list.reduce(
-        (a, s) => a + (s.kind === "gen" || (s.kind === "label" && s.implicit) ? 0 : s.kind === "group" ? countCells(s.sub) : 1),
-        0,
-      );
     const cellCount = countCells(specs);
     const rows: Record<string, unknown>[] = [];
     const rowKeys: string[] = [];
@@ -573,6 +596,12 @@ class Decoder {
         }
         if (s.kind === "group") {
           defineProp(o, s.key, this.group(s.sub, cells, cur, i, rowLine));
+          continue;
+        }
+        if (s.kind === "subtable") {
+          const c = cells[cur.i++]!;
+          if (c === "~") continue;
+          defineProp(o, s.key, c === "null" ? null : this.subtable(s.sub, c, rowLine, 1));
           continue;
         }
         const c = cells[cur.i++]!;
@@ -670,6 +699,61 @@ class Decoder {
       defineProp(g, s.key, this.typed(c, s.type, line));
     }
     return g;
+  }
+
+  /** Splits on `sep` outside quoted strings and outside [ ] / { } nesting (sub-table rows and cells). */
+  splitSub(s: string, sep: string, line: Line): string[] {
+    const out: string[] = [];
+    let depth = 0;
+    let start = 0;
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i];
+      if (c === '"') {
+        i++;
+        while (i < s.length && s[i] !== '"') i += s[i] === "\\" ? 2 : 1;
+        if (i >= s.length) this.fail("AON_E_SYNTAX_VALUE", "unterminated quoted string in sub-table", line);
+      } else if (c === "[" || c === "{") depth++;
+      else if (c === "]" || c === "}") depth--;
+      else if (c === sep && depth === 0) {
+        out.push(s.slice(start, i));
+        start = i + 1;
+      }
+    }
+    out.push(s.slice(start));
+    return out;
+  }
+
+  /** Decodes one sub-table cell `[a,b|c,d]` (ADR-015). */
+  subtable(sub: Spec[], c: string, line: Line, depth: number): AONValue[] {
+    if (depth > MAX_SUB_DEPTH) this.fail("AON_E_LIMIT_DEPTH", `sub-tables nested deeper than ${MAX_SUB_DEPTH}`, line);
+    if (!c.startsWith("[") || !c.endsWith("]")) this.fail("AON_E_TYPE", "a sub-table cell must be [..], [], null or ~", line);
+    const inner = c.slice(1, -1);
+    if (inner === "") return [];
+    const rows = this.splitSub(inner, "|", line);
+    this.addValues(rows.length * Math.max(1, sub.length), line);
+    const need = countCells(sub);
+    return rows.map((r) => {
+      const cells = this.splitSub(r, ",", line);
+      if (cells.length !== need)
+        this.fail("AON_E_SYNTAX_CELL_COUNT", `sub-table row has ${cells.length} cells, header needs ${need}`, line);
+      const o: Record<string, unknown> = {};
+      const cur = { i: 0 };
+      for (const s of sub) {
+        if (s.kind === "group") {
+          defineProp(o, s.key, this.group(s.sub, cells, cur, 0, line));
+          continue;
+        }
+        const cell = cells[cur.i++]!;
+        if (cell === "~") continue;
+        if (s.kind === "subtable") {
+          defineProp(o, s.key, cell === "null" ? null : this.subtable(s.sub, cell, line, depth + 1));
+          continue;
+        }
+        if (s.kind !== "cell") this.fail("AON_E_SYNTAX_HEADER", "invalid field inside a sub-table", line);
+        defineProp(o, s.key, this.typed(cell, s.type, line));
+      }
+      return o as AONObject;
+    });
   }
 
   contextIds(prefix: string, line: Line): readonly string[] {

@@ -54,6 +54,7 @@ item(d)       = line(d, "- ", scalar)
 table-head    = "@table(", count, ")", [ SP, spec, { ",", spec } ] ;
 spec          = alias-label | "@key", [ col-tail ]                 (* keyed table: first spec only *)
               | key, "{", spec, { ",", spec }, "}"                  (* column group; nested groups allowed (ADR-014), no labels/refs/@key inside *)
+              | key, "[]{", spec, { ",", spec }, "}"                (* sub-table (ADR-015); cell = "[" [ sub-row { "|" sub-row } ] "]" | "null" | "~" *)
               | key, col-tail ;
 col-tail      = [ ":", type ], [ "=", codec ], [ SP, "prefix=", quoted ] ;
 alias-label   = [ key ], "@:", prefix, [ "=rows" ] ;               (* "=rows": implicit labels, aon-max only *)                            (* no key: synthetic label; key: field resolved via registry *)

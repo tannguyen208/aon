@@ -1,6 +1,6 @@
 {
   "name": "@aon-format/aon",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "description": "AON (Adaptive Object Notation): token-efficient, lossless, reference-aware text serialization for LLM inputs",
   "license": "MIT",
   "type": "module",

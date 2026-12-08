@@ -37,7 +37,7 @@ decode(text); // deep-equal to `data`, key order included
   - templates `fmt("user{}@x.com",seq(1,1))`;
   - shared prefixes `prefix="…"`.
 - **Typed columns:** `:uuid` and `:decimal` (decimal scale preserved exactly). IEEE specials `-0`, `NaN` and `±Infinity` round-trip.
-- **Nested data:** column groups, nested to any depth (`shipping{method,address{city,country=VN}}`), JSON cells for non-uniform values, keyed tables (`@key`) for maps, and an `@json` escape hatch, so output never exceeds compact JSON by more than ~1%.
+- **Nested data:** column groups, nested to any depth (`shipping{method,address{city,country=VN}}`), sub-tables for arrays of objects (`items[]{sku,qty}` → `[S1,2|S2,1]`), JSON cells for non-uniform values, keyed tables (`@key`) for maps, and an `@json` escape hatch, so output never exceeds compact JSON by more than ~1%.
 - **Reversible references:** repeated foreign-key UUIDs become aliases (`C17`) that decode back to the exact ids. The **context profile** moves ids into a hash-pinned, tenant-scoped registry.
 - **Strict, bounded decoding:** stable error codes, resource limits checked before allocation, duplicate-key rejection, prototype-pollution-safe objects, no `eval`.
 - **Zero runtime dependencies.** ESM, with types bundled. Node ≥ 20, browsers, Deno, Bun.

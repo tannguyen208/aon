@@ -51,6 +51,48 @@ describe("encode", () => {
     expect(decode(out)).toEqual(data);
   });
 
+  it("writes arrays of objects as sub-tables (ADR-015)", () => {
+    const data = {
+      orders: [
+        {
+          id: "A-1",
+          items: [
+            { sku: "S1", qty: 2, price: "10.50" },
+            { sku: "S2", qty: 1, price: "3.00" },
+          ],
+        },
+        { id: "B-7", items: [] },
+        { id: "C-3", items: [{ sku: "S9", qty: 5, price: "1.25" }] },
+      ],
+    };
+    const out = encode(data);
+    expect(out).toContain("items[]{sku,qty,price:decimal}");
+    expect(out).toContain("[S1,2,10.50|S2,1,3.00]");
+    expect(out).not.toContain('"sku"');
+    expect(decode(out)).toEqual(data);
+  });
+
+  it("nests sub-tables and quotes structural characters inside them", () => {
+    const data = {
+      depts: ["Design", "Survey"].map((d, i) => ({
+        name: d,
+        teams: [
+          {
+            lead: "An | lead",
+            members: [
+              { name: "x,y", skills: ["CAD", "BIM"] },
+              { name: "[z]", skills: [] },
+            ],
+          },
+          { lead: `L${i}`, members: [] },
+        ],
+      })),
+    };
+    const out = encode(data);
+    expect(out).toContain("teams[]{lead,members[]{name,skills}}");
+    expect(decode(out)).toEqual(data);
+  });
+
   it("falls back to JSON cells when nested shapes differ between rows", () => {
     const data = { t: [{ g: { a: { b: 1 } } }, { g: { a: 2 } }, { g: { a: { b: 3 } } }] };
     const out = encode(data);

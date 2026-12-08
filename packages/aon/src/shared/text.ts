@@ -11,7 +11,8 @@ export const ISO_MS_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 export const ISO_S_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
 const CONTROL_RE = /[\u0000-\u001f\u007f]/;
 
-export type Position = "value" | "cell" | "item";
+/** "sub" = a cell inside a nested sub-table (ADR-015): `|`, brackets and braces are structural there too. */
+export type Position = "value" | "cell" | "item" | "sub";
 
 export const isPlainObject = (v: unknown): v is Record<string, AONValue> =>
   typeof v === "object" &&
@@ -38,6 +39,7 @@ export function formatString(s: string, pos: Position, delim = ","): string {
     s.startsWith("- ") ||
     CONTROL_RE.test(s) ||
     (pos === "cell" && s.includes(delim)) ||
+    (pos === "sub" && /[,|[\]{}"]/.test(s)) ||
     (pos === "item" && KEYENTRY_RE.test(s));
   return needsQuotes ? JSON.stringify(s) : s;
 }

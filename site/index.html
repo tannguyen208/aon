@@ -278,7 +278,7 @@ Chi,engineer</pre>
               <button type="button" role="tab" aria-selected="false" data-cmd="bun add @aon-format/aon">bun</button>
               <button type="button" role="tab" aria-selected="false" data-cmd='import { encode } from "npm:@aon-format/aon";'>deno</button>
               <button type="button" role="tab" aria-selected="false" data-cmd='&lt;script type="module"&gt;
-  import { encode, decode } from "https://cdn.jsdelivr.net/npm/@aon-format/aon@0.1.0-alpha.1/+esm";
+  import { encode, decode } from "https://cdn.jsdelivr.net/npm/@aon-format/aon@0.1.0-alpha.2/+esm";
 &lt;/script&gt;'>browser</button>
               <button type="button" role="tab" aria-selected="false" data-cmd="git clone https://github.com/tannguyen208/aon.git
 cd aon
@@ -438,7 +438,8 @@ decode(untrustedText, {
         <tr><td><code>email=fmt("user{}@x.com",seq(1,1))</code></td><td>A template filled with a sequence.</td></tr>
         <tr><td><code>ts prefix="2026-01-05T"</code></td><td>Cells hold the rest of a shared prefix.</td></tr>
         <tr><td><code>amount:decimal</code> · <code>id:uuid</code></td><td>Typed columns. Decimals keep their exact digits.</td></tr>
-        <tr><td><code>owner{login,type}</code></td><td>A nested object spread over several cells.</td></tr>
+        <tr><td><code>owner{login,type}</code></td><td>A nested object spread over several cells. Groups can nest.</td></tr>
+        <tr><td><code>items[]{sku,qty}</code> · <code>[S1,2|S2,1]</code></td><td>An array of objects as a sub-table: rows split by <code>|</code>.</td></tr>
         <tr><td><code>@:C</code> · <code>customer:ref(C)</code></td><td>Row labels C1, C2… and cells that point to them.</td></tr>
         <tr><td><code>~</code></td><td>The field is absent in this row (different from <code>null</code>).</td></tr>
         <tr><td><code>key: @json {…}</code></td><td>Plain JSON for irregular data, used when it is shorter.</td></tr>
