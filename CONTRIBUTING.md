@@ -23,4 +23,4 @@ npm run test:bench   # benchmark harness tests
 ## Releasing (maintainers)
 1. Bump `packages/aon/package.json` → `version` and commit it (`chore(release): v0.1.0-alpha.1`).
 2. Tag and push: `git tag v0.1.0-alpha.1 && git push --tags`.
-3. The `Release` workflow verifies everything, publishes to npm with provenance (pre-releases go to the `next` dist-tag), and creates the GitHub release.
+3. The `Release` workflow verifies everything, publishes to npm with provenance (0.x releases go to `latest`; from 1.0, pre-releases go to `next`), and creates the GitHub release.

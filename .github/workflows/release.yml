@@ -50,8 +50,10 @@ jobs:
 
       - name: Publish to npm
         run: |
+          # Before 1.0 every release (alphas included) is "latest", so `npm install @aon-format/aon` works.
+          # From 1.0 on, pre-releases (1.2.0-beta.1) go to "next" and never replace a stable "latest".
           TAG=latest
-          case "$GITHUB_REF_NAME" in *-*) TAG=next ;; esac   # pre-releases never take "latest"
+          case "$GITHUB_REF_NAME" in v0.*) ;; *-*) TAG=next ;; esac
           npm publish --workspace @aon-format/aon --access public --provenance --tag "$TAG"
 
       - name: GitHub release with changelog from Conventional Commits
