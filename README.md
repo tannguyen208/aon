@@ -2,7 +2,7 @@
 
 Token-efficient, lossless, reference-aware text serialization for AI systems.
 
-**[Website & get started](https://tannguyen208.github.io/aon/) · [Playground](https://tannguyen208.github.io/aon/playground/)**
+**[Website & get started](https://tannguyen208.github.io/aon/) · [Playground](https://tannguyen208.github.io/aon/playground/) · [npm](https://www.npmjs.com/package/@aon-format/aon)**
 
 > **Alpha.** Format 0.1, library `0.1.0-alpha`. Token savings are measured. Model comprehension accuracy is **not yet measured** (see [Roadmap](#roadmap)).
 
