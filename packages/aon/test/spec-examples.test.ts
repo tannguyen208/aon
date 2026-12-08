@@ -180,6 +180,8 @@ const invalid: [string, string, AONErrorCode][] = [
   ["E39 unknown keyword", "x: @matrix(2) a", "AON_E_UNKNOWN_DIRECTIVE"],
   ["E42 invalid JSON after @json", 'a: @json {"x":1,}', "AON_E_SYNTAX_VALUE"],
   ["CR line endings", "a: 1\r\nb: 2", "AON_E_SYNTAX_LINE_END"],
+  ["E44 reference inside a column group", "t: @table(1) g{owner:ref(U)}\nU1", "AON_E_SYNTAX_HEADER"],
+  ["E45 nested group cell count", "t: @table(1) g{a,b{c,d}}\n1,2", "AON_E_SYNTAX_CELL_COUNT"],
   ["trailing space", "a: 1 ", "AON_E_SYNTAX_TRAILING_SPACE"],
 ];
 
@@ -195,6 +197,15 @@ const codeOf = (fn: () => unknown): string => {
 
 describe("spec examples — valid", () => {
   for (const [name, text, expected] of valid) it(name, () => expect(decode(text)).toEqual(expected));
+
+  it("E43 nested column groups with a constant leaf (ADR-014)", () => {
+    expect(decode("orders: @table(2) id,shipping{method,address{city,country=VN}}\n1,express,Hanoi\n2,standard,Hue")).toEqual({
+      orders: [
+        { id: 1, shipping: { method: "express", address: { city: "Hanoi", country: "VN" } } },
+        { id: 2, shipping: { method: "standard", address: { city: "Hue", country: "VN" } } },
+      ],
+    });
+  });
 
   it("E12 IEEE specials keep -0 and NaN", () => {
     const v = decode("readings: @table(4) v:f64\n-0\nNaN\nInf\n1.5") as { readings: { v: number }[] };

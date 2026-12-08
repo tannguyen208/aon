@@ -29,8 +29,29 @@ describe("encode", () => {
   it("uses column groups for uniform nested objects and JSON cells otherwise", () => {
     const data = { repos: [0, 1, 2].map((i) => ({ id: i * 3, owner: { login: `u${i}`, type: "User" }, topics: i ? ["ai"] : [] })) };
     const out = encode(data);
-    expect(out).toContain("owner{login,type}");
+    expect(out).toContain("owner{login");
+    expect(out).toContain(",type=User}");
     expect(out).toContain('["ai"]');
+    expect(decode(out)).toEqual(data);
+  });
+
+  it("nests column groups through several object levels (ADR-014)", () => {
+    const data = {
+      orders: ["Hanoi", "Hue", "Da Nang"].map((city, i) => ({
+        id: `A${i * 7}x`,
+        shipping: { method: i ? "standard" : "express", address: { city, geo: { lat: 10 + i * 0.37, lng: 106 - i * 0.11 }, country: "VN" } },
+      })),
+    };
+    const out = encode(data);
+    expect(out).toContain("shipping{method,address{city,geo{lat,lng},country=VN}}");
+    expect(out).not.toContain('{"');
+    expect(decode(out)).toEqual(data);
+  });
+
+  it("falls back to JSON cells when nested shapes differ between rows", () => {
+    const data = { t: [{ g: { a: { b: 1 } } }, { g: { a: 2 } }, { g: { a: { b: 3 } } }] };
+    const out = encode(data);
+    expect(out).not.toContain("g{");
     expect(decode(out)).toEqual(data);
   });
 

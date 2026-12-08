@@ -27,7 +27,7 @@ type Spec =
   | { kind: "labelfield"; key: string; prefix: string }
   | { kind: "gen"; key: string; gen: (i: number) => AONValue }
   | { kind: "ref"; key: string; prefix: string }
-  | { kind: "group"; key: string; sub: string[] }
+  | { kind: "group"; key: string; sub: Spec[] }
   | { kind: "cell"; key: string; type?: string; pre?: string; dict?: AONValue[]; keyed?: true };
 
 interface PendingRef {
@@ -352,7 +352,16 @@ class Decoder {
       rest = km[2]!;
     }
     const gm = /^\{(.*)\}$/.exec(rest);
-    if (gm) return { kind: "group", key, sub: this.splitTop(gm[1]!, ",").map((x) => this.key(x, line)) };
+    if (gm) {
+      // Column group (ADR-014): sub-specs are leaves (with optional type/codec/prefix) or nested groups.
+      const sub = this.splitTop(gm[1]!, ",").map((x) => this.spec(x, n, line));
+      for (const c of sub)
+        if (c.kind !== "cell" && c.kind !== "gen" && c.kind !== "group")
+          this.fail("AON_E_SYNTAX_HEADER", "labels and references are not allowed inside a column group", line);
+        else if (c.kind === "cell" && c.keyed) this.fail("AON_E_SYNTAX_HEADER", "@key is not allowed inside a column group", line);
+      if (sub.length === 0) this.fail("AON_E_SYNTAX_HEADER", "a column group needs at least one field", line);
+      return { kind: "group", key, sub };
+    }
     let pre: string | undefined;
     const pm = /^(.*?) prefix=("(?:[^"\\]|\\.)*")$/.exec(rest);
     if (pm) {
@@ -529,10 +538,9 @@ class Decoder {
         this.fail("AON_E_SYNTAX_HEADER", "@: label and @key must be the first spec", line);
     });
     this.addValues(n * Math.max(1, specs.length), line);
-    const cellCount = specs.reduce(
-      (a, s) => a + (s.kind === "gen" || (s.kind === "label" && s.implicit) ? 0 : s.kind === "group" ? s.sub.length : 1),
-      0,
-    );
+    const countCells = (list: Spec[]): number =>
+      list.reduce((a, s) => a + (s.kind === "gen" || (s.kind === "label" && s.implicit) ? 0 : s.kind === "group" ? countCells(s.sub) : 1), 0);
+    const cellCount = countCells(specs);
     const rows: Record<string, unknown>[] = [];
     const rowKeys: string[] = [];
     const idxKeyedGen = keyedGen;
@@ -548,10 +556,10 @@ class Decoder {
         if (cells.length !== cellCount) this.fail("AON_E_SYNTAX_CELL_COUNT", `row has ${cells.length} cells, header needs ${cellCount}`, l);
       }
       const o: Record<string, unknown> = {};
-      let ci = 0;
+      const cur = { i: 0 };
       for (const s of specs) {
         if (s.kind === "label") {
-          if (!s.implicit && cells[ci++] !== `${s.prefix}${i + 1}`)
+          if (!s.implicit && cells[cur.i++] !== `${s.prefix}${i + 1}`)
             this.fail("AON_E_CODEC_INVALID", `label must be ${s.prefix}${i + 1}`, rowLine);
           continue;
         }
@@ -561,12 +569,10 @@ class Decoder {
           continue;
         }
         if (s.kind === "group") {
-          const g: Record<string, unknown> = {};
-          for (const k of s.sub) defineProp(g, k, this.scalar(cells[ci++]!, rowLine, "cell"));
-          defineProp(o, s.key, g);
+          defineProp(o, s.key, this.group(s.sub, cells, cur, i, rowLine));
           continue;
         }
-        const c = cells[ci++]!;
+        const c = cells[cur.i++]!;
         if (s.kind === "labelfield") {
           if (c !== `${s.prefix}${i + 1}`) this.fail("AON_E_CODEC_INVALID", `label must be ${s.prefix}${i + 1}`, rowLine);
           const ids = this.contextIds(s.prefix, rowLine);
@@ -629,6 +635,37 @@ class Decoder {
       return obj as AONObject;
     }
     return rows as AONObject[];
+  }
+
+  /** Builds one row's object for a (possibly nested) column group, consuming its cells in order. */
+  group(sub: Spec[], cells: string[], cur: { i: number }, row: number, line: Line): Record<string, unknown> {
+    const g: Record<string, unknown> = {};
+    for (const s of sub) {
+      if (s.kind === "gen") {
+        defineProp(g, s.key, s.gen(row));
+        continue;
+      }
+      if (s.kind === "group") {
+        defineProp(g, s.key, this.group(s.sub, cells, cur, row, line));
+        continue;
+      }
+      if (s.kind !== "cell") this.fail("AON_E_SYNTAX_HEADER", "invalid field inside a column group", line);
+      const c = cells[cur.i++]!;
+      if (c === "~") continue;
+      if (s.type === "dict") {
+        if (!INT_LIT.test(c) || Number(c) >= s.dict!.length) this.fail("AON_E_TYPE", "dict cell must be an index into the dictionary", line);
+        defineProp(g, s.key, s.dict![Number(c)]);
+        continue;
+      }
+      if (s.pre !== undefined) {
+        const rest = this.scalar(c, line, "cell");
+        if (typeof rest !== "string") this.fail("AON_E_TYPE", "prefix column cells must be strings", line);
+        defineProp(g, s.key, s.pre + rest);
+        continue;
+      }
+      defineProp(g, s.key, this.typed(c, s.type, line));
+    }
+    return g;
   }
 
   contextIds(prefix: string, line: Line): readonly string[] {

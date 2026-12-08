@@ -2,7 +2,11 @@
 
 Releases after `0.1.0-alpha.0` are documented in GitHub Releases, generated from Conventional Commit messages.
 
-## 0.1.0-alpha.0 — unreleased
+## 0.1.0-alpha.1
+- Nested column groups (`shipping{method,address{city,country=VN}}`) with codecs on leaf columns (ADR-014). Order-document example: −21% → −30% tokens vs compact JSON. Manifests: −9% → −18%.
+- First release published by GitHub Actions through npm Trusted Publishing (with provenance).
+
+## 0.1.0-alpha.0
 - First alpha of `@aon-format/aon`: `encode`, `decode`, `validate`, `encodeContext`, `decodeContext`, `createRegistry`, `verifyRegistry`.
 - Format 0.1:
   - tables with declared counts;

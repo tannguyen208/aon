@@ -113,7 +113,7 @@ Untyped cells follow §3.
 
 **Cell-bearing column modifiers and forms:**
 - `key prefix="P"`: each cell holds the remainder; value = P + cell. Every value must start with P.
-- `key{a,b,…}` (**column group**): the value is an object `{a,b,…}` in that key order. It takes one cell per sub-field (primitives only).
+- `key{a,b,…}` (**column group**): the value is an object `{a,b,…}` in that key order. Each field is a leaf spec (with optional type, codec or `prefix=`) or a nested group, e.g. `shipping{method,address{city,country=VN}}` (ADR-014). Cells are consumed depth-first; codec leaves take no cell. Labels, `ref(P)` and `@key` are not allowed inside a group.
 - **JSON cell:** a cell starting with `[` or `{` is a bracket-balanced JSON value (non-uniform nested values inside tables). Strings starting with `[` or `{` are always quoted, so there is no ambiguity.
 - `@key` as the first spec makes it a **keyed table**: the table decodes to an *object* whose keys are the `@key` cells and whose values are the row objects (for maps whose values are uniform objects).
 

@@ -76,12 +76,20 @@ const value = fc.letrec((tie) => ({
     fc.array(tie("v"), { maxLength: 5 }),
     fc.dictionary(key, tie("v"), { maxKeys: 5 }),
     tie("table"),
+    tie("nestedTable"),
   ),
   table: fc
     .integer({ min: 1, max: 6 })
     .chain((n) =>
       fc.array(fc.dictionary(fc.constantFrom("a", "b", "c", "d"), leaf, { minKeys: 1, maxKeys: 4 }), { minLength: n, maxLength: n }),
     ),
+  // Tables whose rows share a nested object shape (exercises nested column groups and their leaf codecs).
+  nestedTable: fc.integer({ min: 1, max: 6 }).chain((n) =>
+    fc.array(
+      fc.record({ id: leaf, g: fc.record({ x: leaf, inner: fc.record({ y: leaf, z: fc.constantFrom("const", "k") }) }) }),
+      { minLength: n, maxLength: n },
+    ),
+  ),
 })).v as fc.Arbitrary<AONValue>;
 
 describe("property: decode(encode(x)) ≡ x", () => {

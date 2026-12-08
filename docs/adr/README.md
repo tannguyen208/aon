@@ -18,3 +18,4 @@ An ADR that affects the format needs a conformance fixture update. A breaking sy
 | 011 | G0 decision | Pending (AON-008). Note: on 2026-12-08 the project owner chose to start the library alpha (`packages/aon` 0.1.0-alpha) before G0. The accuracy gates (E003/E004) still decide which codecs stay in the default `llm` target. |
 | [012](ADR-012-json-escape-hatch.md) | `@json` escape hatch for irregular subtrees | Proposed (evidence: E002) |
 | [013](ADR-013-codecs-and-max-profile.md) | Structure codecs + aon-max profile | Proposed (tokens: E002; accuracy pending) |
+| [014](ADR-014-nested-column-groups.md) | Nested column groups with leaf codecs | Accepted (0.1.0-alpha.1) |
