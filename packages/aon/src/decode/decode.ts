@@ -539,7 +539,10 @@ class Decoder {
     });
     this.addValues(n * Math.max(1, specs.length), line);
     const countCells = (list: Spec[]): number =>
-      list.reduce((a, s) => a + (s.kind === "gen" || (s.kind === "label" && s.implicit) ? 0 : s.kind === "group" ? countCells(s.sub) : 1), 0);
+      list.reduce(
+        (a, s) => a + (s.kind === "gen" || (s.kind === "label" && s.implicit) ? 0 : s.kind === "group" ? countCells(s.sub) : 1),
+        0,
+      );
     const cellCount = countCells(specs);
     const rows: Record<string, unknown>[] = [];
     const rowKeys: string[] = [];
@@ -653,7 +656,8 @@ class Decoder {
       const c = cells[cur.i++]!;
       if (c === "~") continue;
       if (s.type === "dict") {
-        if (!INT_LIT.test(c) || Number(c) >= s.dict!.length) this.fail("AON_E_TYPE", "dict cell must be an index into the dictionary", line);
+        if (!INT_LIT.test(c) || Number(c) >= s.dict!.length)
+          this.fail("AON_E_TYPE", "dict cell must be an index into the dictionary", line);
         defineProp(g, s.key, s.dict![Number(c)]);
         continue;
       }

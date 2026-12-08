@@ -39,7 +39,10 @@ describe("encode", () => {
     const data = {
       orders: ["Hanoi", "Hue", "Da Nang"].map((city, i) => ({
         id: `A${i * 7}x`,
-        shipping: { method: i ? "standard" : "express", address: { city, geo: { lat: 10 + i * 0.37, lng: 106 - i * 0.11 }, country: "VN" } },
+        shipping: {
+          method: i ? "standard" : "express",
+          address: { city, geo: { lat: 10 + i * 0.37, lng: 106 - i * 0.11 }, country: "VN" },
+        },
       })),
     };
     const out = encode(data);

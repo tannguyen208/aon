@@ -120,7 +120,12 @@ function groupShape(vals: readonly (AONValue | undefined)[], depth = 0): GroupSh
 }
 
 /** Spec text and per-row cell writers for a (possibly nested) column group; leaves use the normal codecs. */
-function emitGroup(name: string, vals: readonly AONValue[], shape: GroupShape, st: State): { spec: string; cells: ((i: number) => string)[] } {
+function emitGroup(
+  name: string,
+  vals: readonly AONValue[],
+  shape: GroupShape,
+  st: State,
+): { spec: string; cells: ((i: number) => string)[] } {
   const parts: string[] = [];
   const cells: ((i: number) => string)[] = [];
   for (const entry of shape) {
