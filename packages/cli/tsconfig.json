@@ -1,7 +1,9 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "types": ["node"]
+    "types": ["node"],
+    // type-check against the library source, so CI does not need a prior build of packages/aon
+    "paths": { "@aon-format/aon": ["../aon/src/index.ts"] }
   },
   "include": ["src", "test"]
 }
