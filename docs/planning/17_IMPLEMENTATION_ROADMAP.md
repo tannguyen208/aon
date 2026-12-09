@@ -2,6 +2,19 @@
 
 Time estimates are rough team-weeks for 1–2 engineers plus agents [A]. A phase starts only when the previous phase's exit criteria are met. Phase 0 is a **decision phase**: it can end the project or pivot it to Architecture B.
 
+## Status as of 2026-12-09 (actual progress vs this plan)
+The owner chose to ship a library alpha before gate G0 (note in docs/adr/README.md). Done so far:
+- **Phase 0:** research (01/02), token studies E001, E002 and **E005** (library, 28 datasets, 6 tokenizers), seeded dataset generators, offline tokenizer adapters, AI evaluation harness with tests, PREREG draft.
+- **Phase 1–2 (alpha scope):**
+  - `@aon-format/aon` 0.1.0-alpha.2 on npm (encoder, strict bounded decoder, references, context profile, codecs, nested groups, sub-tables);
+  - 169 tests (spec examples, property, security);
+  - CI, Release through npm Trusted Publishing with provenance, GitHub Pages website and playground.
+- **Not done yet:**
+  - **E003 accuracy pilot and E004 grammar ablation (G0 evidence)**;
+  - Claude/Gemini token counts;
+  - performance benchmarks;
+  - streaming, CLI, spec 1.0, external security review.
+
 ## Phase 0 — Research and feasibility (2–3 wk)
 - **Objectives:** answer the G0 question with evidence. Pick the name.
 - **Deliverables:** E002 (extended token study: 3+ tokenizer families, all datasets at 100/1k), E003 (pilot AI eval: 6 datasets × 3 models × ~2.5k items, AON sketch vs compact JSON vs CSV, each with and without equivalent preprocessing such as aliasing), E004 (grammar ablation: tokens and accuracy for syntax alternatives), naming report (ADR-010), dataset generators, PREREG.md.

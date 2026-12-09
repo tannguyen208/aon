@@ -3,6 +3,19 @@
 Schema: every task has the fields required by the brief. Added fields: `owns` (paths the task may modify; used to avoid conflicts when agents run in parallel) and `parallel` (a group label: tasks in the same group with no dependency between them can run at the same time).
 Priorities: P0 foundation · P1 initial release · P2 optimization · P3 optional · P4 research. Complexity: low / medium / high.
 
+## Status as of 2026-12-09 (actual progress vs this plan)
+The owner chose to ship a library alpha before gate G0 (note in docs/adr/README.md). Done so far:
+- **Phase 0:** research (01/02), token studies E001, E002 and **E005** (library, 28 datasets, 6 tokenizers), seeded dataset generators, offline tokenizer adapters, AI evaluation harness with tests, PREREG draft.
+- **Phase 1–2 (alpha scope):**
+  - `@aon-format/aon` 0.1.0-alpha.2 on npm (encoder, strict bounded decoder, references, context profile, codecs, nested groups, sub-tables);
+  - 169 tests (spec examples, property, security);
+  - CI, Release through npm Trusted Publishing with provenance, GitHub Pages website and playground.
+- **Not done yet:**
+  - **E003 accuracy pilot and E004 grammar ablation (G0 evidence)**;
+  - Claude/Gemini token counts;
+  - performance benchmarks;
+  - streaming, CLI, spec 1.0, external security review.
+
 ## Parallel execution lanes
 | Lane | Owns | Tasks |
 |---|---|---|

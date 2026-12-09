@@ -1,0 +1,6078 @@
+{
+ "seed": 42,
+ "sizes": [
+  100,
+  1000
+ ],
+ "tokenizers": [
+  "o200k_base",
+  "cl100k_base",
+  "llama3",
+  "qwen2.5",
+  "mistral-nemo",
+  "deepseek-v3"
+ ],
+ "library": "@aon-format/aon (workspace build)",
+ "node": "v24.22.1",
+ "failures": [],
+ "rows": [
+  {
+   "dataset": "users-uuidv4",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 19651,
+   "tokens": {
+    "o200k_base": 7263,
+    "cl100k_base": 7311,
+    "llama3": 7309,
+    "qwen2.5": 9100,
+    "mistral-nemo": 9360,
+    "deepseek-v3": 7558
+   }
+  },
+  {
+   "dataset": "users-uuidv4",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 27059,
+   "tokens": {
+    "o200k_base": 9967,
+    "cl100k_base": 10016,
+    "llama3": 10014,
+    "qwen2.5": 11805,
+    "mistral-nemo": 11965,
+    "deepseek-v3": 10162
+   }
+  },
+  {
+   "dataset": "users-uuidv4",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 20647,
+   "tokens": {
+    "o200k_base": 8367,
+    "cl100k_base": 8390,
+    "llama3": 8373,
+    "qwen2.5": 10179,
+    "mistral-nemo": 10164,
+    "deepseek-v3": 8511
+   }
+  },
+  {
+   "dataset": "users-uuidv4",
+   "n": 100,
+   "format": "csv",
+   "bytes": 11497,
+   "tokens": {
+    "o200k_base": 5343,
+    "cl100k_base": 5366,
+    "llama3": 5364,
+    "qwen2.5": 7155,
+    "mistral-nemo": 7231,
+    "deepseek-v3": 5690
+   }
+  },
+  {
+   "dataset": "users-uuidv4",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 8678,
+   "tokens": {
+    "o200k_base": 4570,
+    "cl100k_base": 4593,
+    "llama3": 4591,
+    "qwen2.5": 6094,
+    "mistral-nemo": 6170,
+    "deepseek-v3": 4617
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "users-uuidv4",
+   "n": 100,
+   "format": "aon",
+   "bytes": 8678,
+   "tokens": {
+    "o200k_base": 4570,
+    "cl100k_base": 4593,
+    "llama3": 4591,
+    "qwen2.5": 6094,
+    "mistral-nemo": 6170,
+    "deepseek-v3": 4617
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "users-uuidv4",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 7299,
+   "tokens": {
+    "o200k_base": 3797,
+    "cl100k_base": 3891,
+    "llama3": 3887,
+    "qwen2.5": 4532,
+    "mistral-nemo": 4640,
+    "deepseek-v3": 3853
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "users-uuidv4",
+   "n": 100,
+   "format": "aon-context",
+   "bytes": 5444,
+   "tokens": {
+    "o200k_base": 2514,
+    "cl100k_base": 2532,
+    "llama3": 2530,
+    "qwen2.5": 3223,
+    "mistral-nemo": 3284,
+    "deepseek-v3": 2534
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "users-uuidv4",
+   "n": 100,
+   "format": "json-context",
+   "bytes": 16343,
+   "tokens": {
+    "o200k_base": 5175,
+    "cl100k_base": 5216,
+    "llama3": 5214,
+    "qwen2.5": 6189,
+    "mistral-nemo": 6432,
+    "deepseek-v3": 5440
+   }
+  },
+  {
+   "dataset": "users-uuidv4",
+   "n": 100,
+   "format": "csv-context",
+   "bytes": 8189,
+   "tokens": {
+    "o200k_base": 3255,
+    "cl100k_base": 3271,
+    "llama3": 3269,
+    "qwen2.5": 4244,
+    "mistral-nemo": 4303,
+    "deepseek-v3": 3572
+   }
+  },
+  {
+   "dataset": "users-uuidv4",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 197722,
+   "tokens": {
+    "o200k_base": 72449,
+    "cl100k_base": 72999,
+    "llama3": 72956,
+    "qwen2.5": 91725,
+    "mistral-nemo": 94171,
+    "deepseek-v3": 75296
+   }
+  },
+  {
+   "dataset": "users-uuidv4",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 271730,
+   "tokens": {
+    "o200k_base": 99453,
+    "cl100k_base": 100004,
+    "llama3": 99961,
+    "qwen2.5": 118730,
+    "mistral-nemo": 120176,
+    "deepseek-v3": 101300
+   }
+  },
+  {
+   "dataset": "users-uuidv4",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 207718,
+   "tokens": {
+    "o200k_base": 83661,
+    "cl100k_base": 83899,
+    "llama3": 83728,
+    "qwen2.5": 102625,
+    "mistral-nemo": 102449,
+    "deepseek-v3": 85052
+   }
+  },
+  {
+   "dataset": "users-uuidv4",
+   "n": 1000,
+   "format": "csv",
+   "bytes": 115768,
+   "tokens": {
+    "o200k_base": 53193,
+    "cl100k_base": 53521,
+    "llama3": 53478,
+    "qwen2.5": 72247,
+    "mistral-nemo": 72789,
+    "deepseek-v3": 56666
+   }
+  },
+  {
+   "dataset": "users-uuidv4",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 85949,
+   "tokens": {
+    "o200k_base": 45220,
+    "cl100k_base": 45548,
+    "llama3": 45505,
+    "qwen2.5": 60386,
+    "mistral-nemo": 60928,
+    "deepseek-v3": 45693
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "users-uuidv4",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 85949,
+   "tokens": {
+    "o200k_base": 45220,
+    "cl100k_base": 45548,
+    "llama3": 45505,
+    "qwen2.5": 60386,
+    "mistral-nemo": 60928,
+    "deepseek-v3": 45693
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "users-uuidv4",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 71938,
+   "tokens": {
+    "o200k_base": 37564,
+    "cl100k_base": 38677,
+    "llama3": 38604,
+    "qwen2.5": 45107,
+    "mistral-nemo": 46011,
+    "deepseek-v3": 38247
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "users-uuidv4",
+   "n": 1000,
+   "format": "aon-context",
+   "bytes": 53916,
+   "tokens": {
+    "o200k_base": 24433,
+    "cl100k_base": 24724,
+    "llama3": 24688,
+    "qwen2.5": 32529,
+    "mistral-nemo": 32890,
+    "deepseek-v3": 24665
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "users-uuidv4",
+   "n": 1000,
+   "format": "json-context",
+   "bytes": 165615,
+   "tokens": {
+    "o200k_base": 51626,
+    "cl100k_base": 52139,
+    "llama3": 52103,
+    "qwen2.5": 63826,
+    "mistral-nemo": 66087,
+    "deepseek-v3": 54229
+   }
+  },
+  {
+   "dataset": "users-uuidv4",
+   "n": 1000,
+   "format": "csv-context",
+   "bytes": 83661,
+   "tokens": {
+    "o200k_base": 32370,
+    "cl100k_base": 32661,
+    "llama3": 32625,
+    "qwen2.5": 44348,
+    "mistral-nemo": 44705,
+    "deepseek-v3": 35599
+   }
+  },
+  {
+   "dataset": "users-uuidv7",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 19582,
+   "tokens": {
+    "o200k_base": 7015,
+    "cl100k_base": 7063,
+    "llama3": 7058,
+    "qwen2.5": 8973,
+    "mistral-nemo": 9221,
+    "deepseek-v3": 7303
+   }
+  },
+  {
+   "dataset": "users-uuidv7",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 26990,
+   "tokens": {
+    "o200k_base": 9719,
+    "cl100k_base": 9768,
+    "llama3": 9763,
+    "qwen2.5": 11678,
+    "mistral-nemo": 11826,
+    "deepseek-v3": 9907
+   }
+  },
+  {
+   "dataset": "users-uuidv7",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 20578,
+   "tokens": {
+    "o200k_base": 8163,
+    "cl100k_base": 8188,
+    "llama3": 8174,
+    "qwen2.5": 10098,
+    "mistral-nemo": 10081,
+    "deepseek-v3": 8306
+   }
+  },
+  {
+   "dataset": "users-uuidv7",
+   "n": 100,
+   "format": "csv",
+   "bytes": 11428,
+   "tokens": {
+    "o200k_base": 5099,
+    "cl100k_base": 5127,
+    "llama3": 5122,
+    "qwen2.5": 7037,
+    "mistral-nemo": 7099,
+    "deepseek-v3": 5449
+   }
+  },
+  {
+   "dataset": "users-uuidv7",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 8609,
+   "tokens": {
+    "o200k_base": 4326,
+    "cl100k_base": 4354,
+    "llama3": 4349,
+    "qwen2.5": 5976,
+    "mistral-nemo": 6038,
+    "deepseek-v3": 4376
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "users-uuidv7",
+   "n": 100,
+   "format": "aon",
+   "bytes": 8609,
+   "tokens": {
+    "o200k_base": 4326,
+    "cl100k_base": 4354,
+    "llama3": 4349,
+    "qwen2.5": 5976,
+    "mistral-nemo": 6038,
+    "deepseek-v3": 4376
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "users-uuidv7",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 7134,
+   "tokens": {
+    "o200k_base": 3635,
+    "cl100k_base": 3736,
+    "llama3": 3729,
+    "qwen2.5": 4374,
+    "mistral-nemo": 4463,
+    "deepseek-v3": 3700
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "users-uuidv7",
+   "n": 100,
+   "format": "aon-context",
+   "bytes": 5375,
+   "tokens": {
+    "o200k_base": 2501,
+    "cl100k_base": 2525,
+    "llama3": 2520,
+    "qwen2.5": 3226,
+    "mistral-nemo": 3271,
+    "deepseek-v3": 2527
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "users-uuidv7",
+   "n": 100,
+   "format": "json-context",
+   "bytes": 16274,
+   "tokens": {
+    "o200k_base": 5156,
+    "cl100k_base": 5200,
+    "llama3": 5195,
+    "qwen2.5": 6179,
+    "mistral-nemo": 6408,
+    "deepseek-v3": 5419
+   }
+  },
+  {
+   "dataset": "users-uuidv7",
+   "n": 100,
+   "format": "csv-context",
+   "bytes": 8120,
+   "tokens": {
+    "o200k_base": 3240,
+    "cl100k_base": 3264,
+    "llama3": 3259,
+    "qwen2.5": 4243,
+    "mistral-nemo": 4286,
+    "deepseek-v3": 3565
+   }
+  },
+  {
+   "dataset": "users-uuidv7",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 197528,
+   "tokens": {
+    "o200k_base": 70252,
+    "cl100k_base": 70776,
+    "llama3": 70735,
+    "qwen2.5": 91072,
+    "mistral-nemo": 93486,
+    "deepseek-v3": 73047
+   }
+  },
+  {
+   "dataset": "users-uuidv7",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 271536,
+   "tokens": {
+    "o200k_base": 97256,
+    "cl100k_base": 97781,
+    "llama3": 97740,
+    "qwen2.5": 118077,
+    "mistral-nemo": 119491,
+    "deepseek-v3": 99051
+   }
+  },
+  {
+   "dataset": "users-uuidv7",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 207524,
+   "tokens": {
+    "o200k_base": 81816,
+    "cl100k_base": 82062,
+    "llama3": 81885,
+    "qwen2.5": 102358,
+    "mistral-nemo": 102139,
+    "deepseek-v3": 83168
+   }
+  },
+  {
+   "dataset": "users-uuidv7",
+   "n": 1000,
+   "format": "csv",
+   "bytes": 115574,
+   "tokens": {
+    "o200k_base": 51005,
+    "cl100k_base": 51305,
+    "llama3": 51264,
+    "qwen2.5": 71601,
+    "mistral-nemo": 72112,
+    "deepseek-v3": 54407
+   }
+  },
+  {
+   "dataset": "users-uuidv7",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 85755,
+   "tokens": {
+    "o200k_base": 43032,
+    "cl100k_base": 43332,
+    "llama3": 43291,
+    "qwen2.5": 59740,
+    "mistral-nemo": 60251,
+    "deepseek-v3": 43434
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "users-uuidv7",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 85755,
+   "tokens": {
+    "o200k_base": 43032,
+    "cl100k_base": 43332,
+    "llama3": 43291,
+    "qwen2.5": 59740,
+    "mistral-nemo": 60251,
+    "deepseek-v3": 43434
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "users-uuidv7",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 70780,
+   "tokens": {
+    "o200k_base": 36001,
+    "cl100k_base": 36915,
+    "llama3": 36840,
+    "qwen2.5": 43169,
+    "mistral-nemo": 43997,
+    "deepseek-v3": 36584
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "users-uuidv7",
+   "n": 1000,
+   "format": "aon-context",
+   "bytes": 53722,
+   "tokens": {
+    "o200k_base": 24416,
+    "cl100k_base": 24669,
+    "llama3": 24633,
+    "qwen2.5": 32480,
+    "mistral-nemo": 32860,
+    "deepseek-v3": 24625
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "users-uuidv7",
+   "n": 1000,
+   "format": "json-context",
+   "bytes": 165421,
+   "tokens": {
+    "o200k_base": 51604,
+    "cl100k_base": 52081,
+    "llama3": 52045,
+    "qwen2.5": 63770,
+    "mistral-nemo": 66051,
+    "deepseek-v3": 54205
+   }
+  },
+  {
+   "dataset": "users-uuidv7",
+   "n": 1000,
+   "format": "csv-context",
+   "bytes": 83467,
+   "tokens": {
+    "o200k_base": 32357,
+    "cl100k_base": 32610,
+    "llama3": 32574,
+    "qwen2.5": 44299,
+    "mistral-nemo": 44677,
+    "deepseek-v3": 35565
+   }
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 19891,
+   "tokens": {
+    "o200k_base": 9795,
+    "cl100k_base": 9591,
+    "llama3": 9590,
+    "qwen2.5": 12651,
+    "mistral-nemo": 13091,
+    "deepseek-v3": 10128
+   }
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 25933,
+   "tokens": {
+    "o200k_base": 12095,
+    "cl100k_base": 11894,
+    "llama3": 11893,
+    "qwen2.5": 14954,
+    "mistral-nemo": 15262,
+    "deepseek-v3": 12300
+   }
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 20431,
+   "tokens": {
+    "o200k_base": 10833,
+    "cl100k_base": 10634,
+    "llama3": 10629,
+    "qwen2.5": 13694,
+    "mistral-nemo": 13962,
+    "deepseek-v3": 11020
+   }
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 100,
+   "format": "csv",
+   "bytes": 13630,
+   "tokens": {
+    "o200k_base": 8367,
+    "cl100k_base": 8361,
+    "llama3": 8360,
+    "qwen2.5": 11421,
+    "mistral-nemo": 11522,
+    "deepseek-v3": 8458
+   }
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 13634,
+   "tokens": {
+    "o200k_base": 8356,
+    "cl100k_base": 8350,
+    "llama3": 8349,
+    "qwen2.5": 11396,
+    "mistral-nemo": 11489,
+    "deepseek-v3": 8439
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 100,
+   "format": "aon",
+   "bytes": 7021,
+   "tokens": {
+    "o200k_base": 4174,
+    "cl100k_base": 4170,
+    "llama3": 4169,
+    "qwen2.5": 5448,
+    "mistral-nemo": 5505,
+    "deepseek-v3": 4235
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 5557,
+   "tokens": {
+    "o200k_base": 3342,
+    "cl100k_base": 3423,
+    "llama3": 3420,
+    "qwen2.5": 3874,
+    "mistral-nemo": 3972,
+    "deepseek-v3": 3426
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 100,
+   "format": "json+aliases",
+   "bytes": 13506,
+   "tokens": {
+    "o200k_base": 5829,
+    "cl100k_base": 5627,
+    "llama3": 5626,
+    "qwen2.5": 6919,
+    "mistral-nemo": 7318,
+    "deepseek-v3": 6132
+   }
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 100,
+   "format": "csv+aliases",
+   "bytes": 7013,
+   "tokens": {
+    "o200k_base": 4179,
+    "cl100k_base": 4175,
+    "llama3": 4174,
+    "qwen2.5": 5467,
+    "mistral-nemo": 5532,
+    "deepseek-v3": 4247
+   }
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 100,
+   "format": "aon-context",
+   "bytes": 2665,
+   "tokens": {
+    "o200k_base": 1439,
+    "cl100k_base": 1439,
+    "llama3": 1438,
+    "qwen2.5": 1658,
+    "mistral-nemo": 1689,
+    "deepseek-v3": 1470
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 100,
+   "format": "json-context",
+   "bytes": 8848,
+   "tokens": {
+    "o200k_base": 2995,
+    "cl100k_base": 2795,
+    "llama3": 2794,
+    "qwen2.5": 3022,
+    "mistral-nemo": 3392,
+    "deepseek-v3": 3266
+   }
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 100,
+   "format": "csv-context",
+   "bytes": 2587,
+   "tokens": {
+    "o200k_base": 1408,
+    "cl100k_base": 1406,
+    "llama3": 1405,
+    "qwen2.5": 1633,
+    "mistral-nemo": 1670,
+    "deepseek-v3": 1443
+   }
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 198231,
+   "tokens": {
+    "o200k_base": 98438,
+    "cl100k_base": 96567,
+    "llama3": 96554,
+    "qwen2.5": 126596,
+    "mistral-nemo": 130940,
+    "deepseek-v3": 101948
+   }
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 258453,
+   "tokens": {
+    "o200k_base": 121348,
+    "cl100k_base": 119480,
+    "llama3": 119467,
+    "qwen2.5": 149509,
+    "mistral-nemo": 152551,
+    "deepseek-v3": 123560
+   }
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 203721,
+   "tokens": {
+    "o200k_base": 108851,
+    "cl100k_base": 106979,
+    "llama3": 106942,
+    "qwen2.5": 137008,
+    "mistral-nemo": 139708,
+    "deepseek-v3": 110881
+   }
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 1000,
+   "format": "csv",
+   "bytes": 135180,
+   "tokens": {
+    "o200k_base": 84071,
+    "cl100k_base": 84167,
+    "llama3": 84154,
+    "qwen2.5": 114196,
+    "mistral-nemo": 115147,
+    "deepseek-v3": 85150
+   }
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 134377,
+   "tokens": {
+    "o200k_base": 83611,
+    "cl100k_base": 83707,
+    "llama3": 83694,
+    "qwen2.5": 113544,
+    "mistral-nemo": 114397,
+    "deepseek-v3": 84592
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 70067,
+   "tokens": {
+    "o200k_base": 41183,
+    "cl100k_base": 41218,
+    "llama3": 41205,
+    "qwen2.5": 56038,
+    "mistral-nemo": 56475,
+    "deepseek-v3": 41665
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 54740,
+   "tokens": {
+    "o200k_base": 32673,
+    "cl100k_base": 33543,
+    "llama3": 33486,
+    "qwen2.5": 39421,
+    "mistral-nemo": 40257,
+    "deepseek-v3": 33374
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 1000,
+   "format": "json+aliases",
+   "bytes": 136309,
+   "tokens": {
+    "o200k_base": 58239,
+    "cl100k_base": 56315,
+    "llama3": 56302,
+    "qwen2.5": 71327,
+    "mistral-nemo": 75243,
+    "deepseek-v3": 61243
+   }
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 1000,
+   "format": "csv+aliases",
+   "bytes": 70866,
+   "tokens": {
+    "o200k_base": 41637,
+    "cl100k_base": 41672,
+    "llama3": 41659,
+    "qwen2.5": 56684,
+    "mistral-nemo": 57219,
+    "deepseek-v3": 42216
+   }
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 1000,
+   "format": "aon-context",
+   "bytes": 26922,
+   "tokens": {
+    "o200k_base": 13457,
+    "cl100k_base": 13464,
+    "llama3": 13454,
+    "qwen2.5": 18437,
+    "mistral-nemo": 18614,
+    "deepseek-v3": 13646
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 1000,
+   "format": "json-context",
+   "bytes": 90702,
+   "tokens": {
+    "o200k_base": 29818,
+    "cl100k_base": 27867,
+    "llama3": 27857,
+    "qwen2.5": 33026,
+    "mistral-nemo": 36675,
+    "deepseek-v3": 32526
+   }
+  },
+  {
+   "dataset": "relational-fk",
+   "n": 1000,
+   "format": "csv-context",
+   "bytes": 27651,
+   "tokens": {
+    "o200k_base": 13879,
+    "cl100k_base": 13886,
+    "llama3": 13876,
+    "qwen2.5": 19045,
+    "mistral-nemo": 19316,
+    "deepseek-v3": 14162
+   }
+  },
+  {
+   "dataset": "ecommerce",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 16103,
+   "tokens": {
+    "o200k_base": 5433,
+    "cl100k_base": 5352,
+    "llama3": 5352,
+    "qwen2.5": 6750,
+    "mistral-nemo": 7034,
+    "deepseek-v3": 5587
+   }
+  },
+  {
+   "dataset": "ecommerce",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 23511,
+   "tokens": {
+    "o200k_base": 8137,
+    "cl100k_base": 8057,
+    "llama3": 8057,
+    "qwen2.5": 9455,
+    "mistral-nemo": 9639,
+    "deepseek-v3": 8191
+   }
+  },
+  {
+   "dataset": "ecommerce",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 17299,
+   "tokens": {
+    "o200k_base": 6580,
+    "cl100k_base": 6480,
+    "llama3": 6480,
+    "qwen2.5": 7878,
+    "mistral-nemo": 7997,
+    "deepseek-v3": 6696
+   }
+  },
+  {
+   "dataset": "ecommerce",
+   "n": 100,
+   "format": "csv",
+   "bytes": 7256,
+   "tokens": {
+    "o200k_base": 3542,
+    "cl100k_base": 3494,
+    "llama3": 3494,
+    "qwen2.5": 4892,
+    "mistral-nemo": 4995,
+    "deepseek-v3": 3646
+   }
+  },
+  {
+   "dataset": "ecommerce",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 5619,
+   "tokens": {
+    "o200k_base": 2669,
+    "cl100k_base": 2657,
+    "llama3": 2657,
+    "qwen2.5": 3460,
+    "mistral-nemo": 3547,
+    "deepseek-v3": 2793
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "ecommerce",
+   "n": 100,
+   "format": "aon",
+   "bytes": 5619,
+   "tokens": {
+    "o200k_base": 2669,
+    "cl100k_base": 2657,
+    "llama3": 2657,
+    "qwen2.5": 3460,
+    "mistral-nemo": 3547,
+    "deepseek-v3": 2793
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "ecommerce",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 5583,
+   "tokens": {
+    "o200k_base": 2507,
+    "cl100k_base": 2494,
+    "llama3": 2494,
+    "qwen2.5": 3359,
+    "mistral-nemo": 3449,
+    "deepseek-v3": 2631
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "ecommerce",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 161344,
+   "tokens": {
+    "o200k_base": 54293,
+    "cl100k_base": 53480,
+    "llama3": 53480,
+    "qwen2.5": 67467,
+    "mistral-nemo": 70296,
+    "deepseek-v3": 55805
+   }
+  },
+  {
+   "dataset": "ecommerce",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 235352,
+   "tokens": {
+    "o200k_base": 81297,
+    "cl100k_base": 80485,
+    "llama3": 80485,
+    "qwen2.5": 94472,
+    "mistral-nemo": 96301,
+    "deepseek-v3": 81809
+   }
+  },
+  {
+   "dataset": "ecommerce",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 173340,
+   "tokens": {
+    "o200k_base": 65777,
+    "cl100k_base": 64777,
+    "llama3": 64777,
+    "qwen2.5": 78764,
+    "mistral-nemo": 79923,
+    "deepseek-v3": 66966
+   }
+  },
+  {
+   "dataset": "ecommerce",
+   "n": 1000,
+   "format": "csv",
+   "bytes": 72397,
+   "tokens": {
+    "o200k_base": 35327,
+    "cl100k_base": 34791,
+    "llama3": 34791,
+    "qwen2.5": 48778,
+    "mistral-nemo": 49799,
+    "deepseek-v3": 36306
+   }
+  },
+  {
+   "dataset": "ecommerce",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 55461,
+   "tokens": {
+    "o200k_base": 26355,
+    "cl100k_base": 26196,
+    "llama3": 26196,
+    "qwen2.5": 34188,
+    "mistral-nemo": 35020,
+    "deepseek-v3": 27522
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "ecommerce",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 55461,
+   "tokens": {
+    "o200k_base": 26355,
+    "cl100k_base": 26196,
+    "llama3": 26196,
+    "qwen2.5": 34188,
+    "mistral-nemo": 35020,
+    "deepseek-v3": 27522
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "ecommerce",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 54793,
+   "tokens": {
+    "o200k_base": 24574,
+    "cl100k_base": 24414,
+    "llama3": 24414,
+    "qwen2.5": 33014,
+    "mistral-nemo": 33849,
+    "deepseek-v3": 25741
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "nested-api",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 17041,
+   "tokens": {
+    "o200k_base": 5381,
+    "cl100k_base": 5202,
+    "llama3": 5202,
+    "qwen2.5": 6270,
+    "mistral-nemo": 6997,
+    "deepseek-v3": 5899
+   }
+  },
+  {
+   "dataset": "nested-api",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 32291,
+   "tokens": {
+    "o200k_base": 9981,
+    "cl100k_base": 9981,
+    "llama3": 9981,
+    "qwen2.5": 11049,
+    "mistral-nemo": 11298,
+    "deepseek-v3": 10230
+   }
+  },
+  {
+   "dataset": "nested-api",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 20932,
+   "tokens": {
+    "o200k_base": 6995,
+    "cl100k_base": 6995,
+    "llama3": 6995,
+    "qwen2.5": 8063,
+    "mistral-nemo": 8264,
+    "deepseek-v3": 7154
+   }
+  },
+  {
+   "dataset": "nested-api",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 5181,
+   "tokens": {
+    "o200k_base": 2228,
+    "cl100k_base": 2206,
+    "llama3": 2206,
+    "qwen2.5": 2790,
+    "mistral-nemo": 2865,
+    "deepseek-v3": 2281
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "nested-api",
+   "n": 100,
+   "format": "aon",
+   "bytes": 5181,
+   "tokens": {
+    "o200k_base": 2228,
+    "cl100k_base": 2206,
+    "llama3": 2206,
+    "qwen2.5": 2790,
+    "mistral-nemo": 2865,
+    "deepseek-v3": 2281
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "nested-api",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 5181,
+   "tokens": {
+    "o200k_base": 2228,
+    "cl100k_base": 2206,
+    "llama3": 2206,
+    "qwen2.5": 2790,
+    "mistral-nemo": 2865,
+    "deepseek-v3": 2281
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "nested-api",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 172395,
+   "tokens": {
+    "o200k_base": 54081,
+    "cl100k_base": 52312,
+    "llama3": 52312,
+    "qwen2.5": 63979,
+    "mistral-nemo": 71294,
+    "deepseek-v3": 59320
+   }
+  },
+  {
+   "dataset": "nested-api",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 325556,
+   "tokens": {
+    "o200k_base": 100195,
+    "cl100k_base": 100195,
+    "llama3": 100195,
+    "qwen2.5": 111862,
+    "mistral-nemo": 114409,
+    "deepseek-v3": 102742
+   }
+  },
+  {
+   "dataset": "nested-api",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 211889,
+   "tokens": {
+    "o200k_base": 70424,
+    "cl100k_base": 70424,
+    "llama3": 70424,
+    "qwen2.5": 82091,
+    "mistral-nemo": 84092,
+    "deepseek-v3": 71932
+   }
+  },
+  {
+   "dataset": "nested-api",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 51636,
+   "tokens": {
+    "o200k_base": 22127,
+    "cl100k_base": 21895,
+    "llama3": 21895,
+    "qwen2.5": 27678,
+    "mistral-nemo": 28461,
+    "deepseek-v3": 22678
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "nested-api",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 51636,
+   "tokens": {
+    "o200k_base": 22127,
+    "cl100k_base": 21895,
+    "llama3": 21895,
+    "qwen2.5": 27678,
+    "mistral-nemo": 28461,
+    "deepseek-v3": 22678
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "nested-api",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 51636,
+   "tokens": {
+    "o200k_base": 22127,
+    "cl100k_base": 21895,
+    "llama3": 21895,
+    "qwen2.5": 27678,
+    "mistral-nemo": 28461,
+    "deepseek-v3": 22678
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "irregular-objects",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 4568,
+   "tokens": {
+    "o200k_base": 1386,
+    "cl100k_base": 1364,
+    "llama3": 1364,
+    "qwen2.5": 1513,
+    "mistral-nemo": 1701,
+    "deepseek-v3": 1507
+   }
+  },
+  {
+   "dataset": "irregular-objects",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 8604,
+   "tokens": {
+    "o200k_base": 2834,
+    "cl100k_base": 2817,
+    "llama3": 2817,
+    "qwen2.5": 2966,
+    "mistral-nemo": 3041,
+    "deepseek-v3": 2892
+   }
+  },
+  {
+   "dataset": "irregular-objects",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 5123,
+   "tokens": {
+    "o200k_base": 1925,
+    "cl100k_base": 1878,
+    "llama3": 1878,
+    "qwen2.5": 2027,
+    "mistral-nemo": 2107,
+    "deepseek-v3": 1954
+   }
+  },
+  {
+   "dataset": "irregular-objects",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 2040,
+   "tokens": {
+    "o200k_base": 810,
+    "cl100k_base": 793,
+    "llama3": 793,
+    "qwen2.5": 854,
+    "mistral-nemo": 1016,
+    "deepseek-v3": 1070
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "irregular-objects",
+   "n": 100,
+   "format": "aon",
+   "bytes": 2040,
+   "tokens": {
+    "o200k_base": 810,
+    "cl100k_base": 793,
+    "llama3": 793,
+    "qwen2.5": 854,
+    "mistral-nemo": 1016,
+    "deepseek-v3": 1070
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "irregular-objects",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 2040,
+   "tokens": {
+    "o200k_base": 810,
+    "cl100k_base": 793,
+    "llama3": 793,
+    "qwen2.5": 854,
+    "mistral-nemo": 1016,
+    "deepseek-v3": 1070
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "irregular-objects",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 46633,
+   "tokens": {
+    "o200k_base": 13807,
+    "cl100k_base": 13618,
+    "llama3": 13618,
+    "qwen2.5": 16050,
+    "mistral-nemo": 17893,
+    "deepseek-v3": 15061
+   }
+  },
+  {
+   "dataset": "irregular-objects",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 86933,
+   "tokens": {
+    "o200k_base": 28247,
+    "cl100k_base": 28084,
+    "llama3": 28084,
+    "qwen2.5": 30516,
+    "mistral-nemo": 31234,
+    "deepseek-v3": 28802
+   }
+  },
+  {
+   "dataset": "irregular-objects",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 52191,
+   "tokens": {
+    "o200k_base": 19215,
+    "cl100k_base": 18728,
+    "llama3": 18728,
+    "qwen2.5": 21160,
+    "mistral-nemo": 21965,
+    "deepseek-v3": 19494
+   }
+  },
+  {
+   "dataset": "irregular-objects",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 19837,
+   "tokens": {
+    "o200k_base": 7862,
+    "cl100k_base": 7699,
+    "llama3": 7699,
+    "qwen2.5": 8243,
+    "mistral-nemo": 9844,
+    "deepseek-v3": 10426
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "irregular-objects",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 19837,
+   "tokens": {
+    "o200k_base": 7862,
+    "cl100k_base": 7699,
+    "llama3": 7699,
+    "qwen2.5": 8243,
+    "mistral-nemo": 9844,
+    "deepseek-v3": 10426
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "irregular-objects",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 19837,
+   "tokens": {
+    "o200k_base": 7862,
+    "cl100k_base": 7699,
+    "llama3": 7699,
+    "qwen2.5": 8243,
+    "mistral-nemo": 9844,
+    "deepseek-v3": 10426
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "uniform-arrays",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 3546,
+   "tokens": {
+    "o200k_base": 1698,
+    "cl100k_base": 1697,
+    "llama3": 1697,
+    "qwen2.5": 1984,
+    "mistral-nemo": 2084,
+    "deepseek-v3": 1698
+   }
+  },
+  {
+   "dataset": "uniform-arrays",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 7754,
+   "tokens": {
+    "o200k_base": 3202,
+    "cl100k_base": 3202,
+    "llama3": 3202,
+    "qwen2.5": 3489,
+    "mistral-nemo": 3489,
+    "deepseek-v3": 3202
+   }
+  },
+  {
+   "dataset": "uniform-arrays",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 4342,
+   "tokens": {
+    "o200k_base": 2395,
+    "cl100k_base": 2395,
+    "llama3": 2395,
+    "qwen2.5": 2682,
+    "mistral-nemo": 2682,
+    "deepseek-v3": 2395
+   }
+  },
+  {
+   "dataset": "uniform-arrays",
+   "n": 100,
+   "format": "csv",
+   "bytes": 1548,
+   "tokens": {
+    "o200k_base": 699,
+    "cl100k_base": 699,
+    "llama3": 699,
+    "qwen2.5": 986,
+    "mistral-nemo": 986,
+    "deepseek-v3": 799
+   }
+  },
+  {
+   "dataset": "uniform-arrays",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 1280,
+   "tokens": {
+    "o200k_base": 511,
+    "cl100k_base": 511,
+    "llama3": 511,
+    "qwen2.5": 710,
+    "mistral-nemo": 710,
+    "deepseek-v3": 611
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "uniform-arrays",
+   "n": 100,
+   "format": "aon",
+   "bytes": 1280,
+   "tokens": {
+    "o200k_base": 511,
+    "cl100k_base": 511,
+    "llama3": 511,
+    "qwen2.5": 710,
+    "mistral-nemo": 710,
+    "deepseek-v3": 611
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "uniform-arrays",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 1280,
+   "tokens": {
+    "o200k_base": 511,
+    "cl100k_base": 511,
+    "llama3": 511,
+    "qwen2.5": 710,
+    "mistral-nemo": 710,
+    "deepseek-v3": 611
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "uniform-arrays",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 36304,
+   "tokens": {
+    "o200k_base": 16910,
+    "cl100k_base": 16909,
+    "llama3": 16909,
+    "qwen2.5": 20788,
+    "mistral-nemo": 21788,
+    "deepseek-v3": 16910
+   }
+  },
+  {
+   "dataset": "uniform-arrays",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 78312,
+   "tokens": {
+    "o200k_base": 31914,
+    "cl100k_base": 31914,
+    "llama3": 31914,
+    "qwen2.5": 35793,
+    "mistral-nemo": 35793,
+    "deepseek-v3": 31914
+   }
+  },
+  {
+   "dataset": "uniform-arrays",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 44300,
+   "tokens": {
+    "o200k_base": 23907,
+    "cl100k_base": 23907,
+    "llama3": 23907,
+    "qwen2.5": 27786,
+    "mistral-nemo": 27786,
+    "deepseek-v3": 23907
+   }
+  },
+  {
+   "dataset": "uniform-arrays",
+   "n": 1000,
+   "format": "csv",
+   "bytes": 16306,
+   "tokens": {
+    "o200k_base": 6911,
+    "cl100k_base": 6911,
+    "llama3": 6911,
+    "qwen2.5": 10790,
+    "mistral-nemo": 10790,
+    "deepseek-v3": 7911
+   }
+  },
+  {
+   "dataset": "uniform-arrays",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 12439,
+   "tokens": {
+    "o200k_base": 4924,
+    "cl100k_base": 4924,
+    "llama3": 4924,
+    "qwen2.5": 6915,
+    "mistral-nemo": 6915,
+    "deepseek-v3": 5924
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "uniform-arrays",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 12439,
+   "tokens": {
+    "o200k_base": 4924,
+    "cl100k_base": 4924,
+    "llama3": 4924,
+    "qwen2.5": 6915,
+    "mistral-nemo": 6915,
+    "deepseek-v3": 5924
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "uniform-arrays",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 12439,
+   "tokens": {
+    "o200k_base": 4924,
+    "cl100k_base": 4924,
+    "llama3": 4924,
+    "qwen2.5": 6915,
+    "mistral-nemo": 6915,
+    "deepseek-v3": 5924
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "logs",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 11352,
+   "tokens": {
+    "o200k_base": 4127,
+    "cl100k_base": 4124,
+    "llama3": 4124,
+    "qwen2.5": 5390,
+    "mistral-nemo": 5609,
+    "deepseek-v3": 4243
+   }
+  },
+  {
+   "dataset": "logs",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 16360,
+   "tokens": {
+    "o200k_base": 6031,
+    "cl100k_base": 6029,
+    "llama3": 6029,
+    "qwen2.5": 7295,
+    "mistral-nemo": 7414,
+    "deepseek-v3": 6147
+   }
+  },
+  {
+   "dataset": "logs",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 11848,
+   "tokens": {
+    "o200k_base": 4824,
+    "cl100k_base": 4822,
+    "llama3": 4822,
+    "qwen2.5": 6088,
+    "mistral-nemo": 6110,
+    "deepseek-v3": 4843
+   }
+  },
+  {
+   "dataset": "logs",
+   "n": 100,
+   "format": "csv",
+   "bytes": 6277,
+   "tokens": {
+    "o200k_base": 2934,
+    "cl100k_base": 2931,
+    "llama3": 2931,
+    "qwen2.5": 4197,
+    "mistral-nemo": 4318,
+    "deepseek-v3": 3034
+   }
+  },
+  {
+   "dataset": "logs",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 4815,
+   "tokens": {
+    "o200k_base": 2051,
+    "cl100k_base": 2048,
+    "llama3": 2048,
+    "qwen2.5": 2721,
+    "mistral-nemo": 2842,
+    "deepseek-v3": 2151
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "logs",
+   "n": 100,
+   "format": "aon",
+   "bytes": 4815,
+   "tokens": {
+    "o200k_base": 2051,
+    "cl100k_base": 2048,
+    "llama3": 2048,
+    "qwen2.5": 2721,
+    "mistral-nemo": 2842,
+    "deepseek-v3": 2151
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "logs",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 4815,
+   "tokens": {
+    "o200k_base": 2051,
+    "cl100k_base": 2048,
+    "llama3": 2048,
+    "qwen2.5": 2721,
+    "mistral-nemo": 2842,
+    "deepseek-v3": 2151
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "logs",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 113305,
+   "tokens": {
+    "o200k_base": 41301,
+    "cl100k_base": 41299,
+    "llama3": 41298,
+    "qwen2.5": 53900,
+    "mistral-nemo": 56014,
+    "deepseek-v3": 42419
+   }
+  },
+  {
+   "dataset": "logs",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 163313,
+   "tokens": {
+    "o200k_base": 60305,
+    "cl100k_base": 60304,
+    "llama3": 60303,
+    "qwen2.5": 72905,
+    "mistral-nemo": 74019,
+    "deepseek-v3": 61423
+   }
+  },
+  {
+   "dataset": "logs",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 118301,
+   "tokens": {
+    "o200k_base": 48298,
+    "cl100k_base": 48297,
+    "llama3": 48296,
+    "qwen2.5": 60898,
+    "mistral-nemo": 61068,
+    "deepseek-v3": 48472
+   }
+  },
+  {
+   "dataset": "logs",
+   "n": 1000,
+   "format": "csv",
+   "bytes": 62330,
+   "tokens": {
+    "o200k_base": 29308,
+    "cl100k_base": 29306,
+    "llama3": 29305,
+    "qwen2.5": 41907,
+    "mistral-nemo": 43023,
+    "deepseek-v3": 30293
+   }
+  },
+  {
+   "dataset": "logs",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 48368,
+   "tokens": {
+    "o200k_base": 20324,
+    "cl100k_base": 20322,
+    "llama3": 20321,
+    "qwen2.5": 27930,
+    "mistral-nemo": 29046,
+    "deepseek-v3": 21309
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "logs",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 48368,
+   "tokens": {
+    "o200k_base": 20324,
+    "cl100k_base": 20322,
+    "llama3": 20321,
+    "qwen2.5": 27930,
+    "mistral-nemo": 29046,
+    "deepseek-v3": 21309
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "logs",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 48368,
+   "tokens": {
+    "o200k_base": 20324,
+    "cl100k_base": 20322,
+    "llama3": 20321,
+    "qwen2.5": 27930,
+    "mistral-nemo": 29046,
+    "deepseek-v3": 21309
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "timeseries",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 3866,
+   "tokens": {
+    "o200k_base": 2210,
+    "cl100k_base": 2209,
+    "llama3": 2209,
+    "qwen2.5": 3043,
+    "mistral-nemo": 3143,
+    "deepseek-v3": 2210
+   }
+  },
+  {
+   "dataset": "timeseries",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 6478,
+   "tokens": {
+    "o200k_base": 3217,
+    "cl100k_base": 3217,
+    "llama3": 3217,
+    "qwen2.5": 4051,
+    "mistral-nemo": 4051,
+    "deepseek-v3": 3217
+   }
+  },
+  {
+   "dataset": "timeseries",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 4059,
+   "tokens": {
+    "o200k_base": 2707,
+    "cl100k_base": 2707,
+    "llama3": 2707,
+    "qwen2.5": 3541,
+    "mistral-nemo": 3541,
+    "deepseek-v3": 2707
+   }
+  },
+  {
+   "dataset": "timeseries",
+   "n": 100,
+   "format": "csv",
+   "bytes": 2661,
+   "tokens": {
+    "o200k_base": 1809,
+    "cl100k_base": 1809,
+    "llama3": 1809,
+    "qwen2.5": 2643,
+    "mistral-nemo": 2643,
+    "deepseek-v3": 1809
+   }
+  },
+  {
+   "dataset": "timeseries",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 613,
+   "tokens": {
+    "o200k_base": 436,
+    "cl100k_base": 436,
+    "llama3": 436,
+    "qwen2.5": 580,
+    "mistral-nemo": 580,
+    "deepseek-v3": 436
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "timeseries",
+   "n": 100,
+   "format": "aon",
+   "bytes": 613,
+   "tokens": {
+    "o200k_base": 436,
+    "cl100k_base": 436,
+    "llama3": 436,
+    "qwen2.5": 580,
+    "mistral-nemo": 580,
+    "deepseek-v3": 436
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "timeseries",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 613,
+   "tokens": {
+    "o200k_base": 436,
+    "cl100k_base": 436,
+    "llama3": 436,
+    "qwen2.5": 580,
+    "mistral-nemo": 580,
+    "deepseek-v3": 436
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "timeseries",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 38171,
+   "tokens": {
+    "o200k_base": 21990,
+    "cl100k_base": 21989,
+    "llama3": 21989,
+    "qwen2.5": 30148,
+    "mistral-nemo": 31148,
+    "deepseek-v3": 21990
+   }
+  },
+  {
+   "dataset": "timeseries",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 64183,
+   "tokens": {
+    "o200k_base": 31997,
+    "cl100k_base": 31997,
+    "llama3": 31997,
+    "qwen2.5": 40156,
+    "mistral-nemo": 40156,
+    "deepseek-v3": 31997
+   }
+  },
+  {
+   "dataset": "timeseries",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 40164,
+   "tokens": {
+    "o200k_base": 26987,
+    "cl100k_base": 26987,
+    "llama3": 26987,
+    "qwen2.5": 35146,
+    "mistral-nemo": 35146,
+    "deepseek-v3": 26987
+   }
+  },
+  {
+   "dataset": "timeseries",
+   "n": 1000,
+   "format": "csv",
+   "bytes": 26166,
+   "tokens": {
+    "o200k_base": 17989,
+    "cl100k_base": 17989,
+    "llama3": 17989,
+    "qwen2.5": 26148,
+    "mistral-nemo": 26148,
+    "deepseek-v3": 17989
+   }
+  },
+  {
+   "dataset": "timeseries",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 5219,
+   "tokens": {
+    "o200k_base": 4017,
+    "cl100k_base": 4017,
+    "llama3": 4017,
+    "qwen2.5": 5186,
+    "mistral-nemo": 5186,
+    "deepseek-v3": 4017
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "timeseries",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 5219,
+   "tokens": {
+    "o200k_base": 4017,
+    "cl100k_base": 4017,
+    "llama3": 4017,
+    "qwen2.5": 5186,
+    "mistral-nemo": 5186,
+    "deepseek-v3": 4017
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "timeseries",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 5219,
+   "tokens": {
+    "o200k_base": 4017,
+    "cl100k_base": 4017,
+    "llama3": 4017,
+    "qwen2.5": 5186,
+    "mistral-nemo": 5186,
+    "deepseek-v3": 4017
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "iot-sensors",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 10420,
+   "tokens": {
+    "o200k_base": 4106,
+    "cl100k_base": 4105,
+    "llama3": 4105,
+    "qwen2.5": 5405,
+    "mistral-nemo": 5707,
+    "deepseek-v3": 4508
+   }
+  },
+  {
+   "dataset": "iot-sensors",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 16228,
+   "tokens": {
+    "o200k_base": 6310,
+    "cl100k_base": 6310,
+    "llama3": 6310,
+    "qwen2.5": 7610,
+    "mistral-nemo": 7812,
+    "deepseek-v3": 6612
+   }
+  },
+  {
+   "dataset": "iot-sensors",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 11416,
+   "tokens": {
+    "o200k_base": 5203,
+    "cl100k_base": 5203,
+    "llama3": 5203,
+    "qwen2.5": 6503,
+    "mistral-nemo": 6503,
+    "deepseek-v3": 5203
+   }
+  },
+  {
+   "dataset": "iot-sensors",
+   "n": 100,
+   "format": "csv",
+   "bytes": 4254,
+   "tokens": {
+    "o200k_base": 2813,
+    "cl100k_base": 2813,
+    "llama3": 2813,
+    "qwen2.5": 4113,
+    "mistral-nemo": 4116,
+    "deepseek-v3": 2817
+   }
+  },
+  {
+   "dataset": "iot-sensors",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 1377,
+   "tokens": {
+    "o200k_base": 878,
+    "cl100k_base": 878,
+    "llama3": 878,
+    "qwen2.5": 1200,
+    "mistral-nemo": 1202,
+    "deepseek-v3": 880
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "iot-sensors",
+   "n": 100,
+   "format": "aon",
+   "bytes": 1377,
+   "tokens": {
+    "o200k_base": 878,
+    "cl100k_base": 878,
+    "llama3": 878,
+    "qwen2.5": 1200,
+    "mistral-nemo": 1202,
+    "deepseek-v3": 880
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "iot-sensors",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 1210,
+   "tokens": {
+    "o200k_base": 697,
+    "cl100k_base": 696,
+    "llama3": 696,
+    "qwen2.5": 965,
+    "mistral-nemo": 970,
+    "deepseek-v3": 699
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "iot-sensors",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 103571,
+   "tokens": {
+    "o200k_base": 41006,
+    "cl100k_base": 41005,
+    "llama3": 41005,
+    "qwen2.5": 53505,
+    "mistral-nemo": 56524,
+    "deepseek-v3": 45025
+   }
+  },
+  {
+   "dataset": "iot-sensors",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 161579,
+   "tokens": {
+    "o200k_base": 63010,
+    "cl100k_base": 63010,
+    "llama3": 63010,
+    "qwen2.5": 75510,
+    "mistral-nemo": 77529,
+    "deepseek-v3": 66029
+   }
+  },
+  {
+   "dataset": "iot-sensors",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 113567,
+   "tokens": {
+    "o200k_base": 52003,
+    "cl100k_base": 52003,
+    "llama3": 52003,
+    "qwen2.5": 64503,
+    "mistral-nemo": 64503,
+    "deepseek-v3": 52003
+   }
+  },
+  {
+   "dataset": "iot-sensors",
+   "n": 1000,
+   "format": "csv",
+   "bytes": 41605,
+   "tokens": {
+    "o200k_base": 28013,
+    "cl100k_base": 28013,
+    "llama3": 28013,
+    "qwen2.5": 40513,
+    "mistral-nemo": 40516,
+    "deepseek-v3": 28017
+   }
+  },
+  {
+   "dataset": "iot-sensors",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 12241,
+   "tokens": {
+    "o200k_base": 8086,
+    "cl100k_base": 8086,
+    "llama3": 8086,
+    "qwen2.5": 11110,
+    "mistral-nemo": 11111,
+    "deepseek-v3": 8087
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "iot-sensors",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 12241,
+   "tokens": {
+    "o200k_base": 8086,
+    "cl100k_base": 8086,
+    "llama3": 8086,
+    "qwen2.5": 11110,
+    "mistral-nemo": 11111,
+    "deepseek-v3": 8087
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "iot-sensors",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 10183,
+   "tokens": {
+    "o200k_base": 6105,
+    "cl100k_base": 6104,
+    "llama3": 6104,
+    "qwen2.5": 8525,
+    "mistral-nemo": 8529,
+    "deepseek-v3": 6106
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "cad-xyz",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 5504,
+   "tokens": {
+    "o200k_base": 2505,
+    "cl100k_base": 2504,
+    "llama3": 2504,
+    "qwen2.5": 3796,
+    "mistral-nemo": 3896,
+    "deepseek-v3": 2605
+   }
+  },
+  {
+   "dataset": "cad-xyz",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 9712,
+   "tokens": {
+    "o200k_base": 4009,
+    "cl100k_base": 4009,
+    "llama3": 4009,
+    "qwen2.5": 5301,
+    "mistral-nemo": 5301,
+    "deepseek-v3": 4009
+   }
+  },
+  {
+   "dataset": "cad-xyz",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 6500,
+   "tokens": {
+    "o200k_base": 3302,
+    "cl100k_base": 3302,
+    "llama3": 3302,
+    "qwen2.5": 4594,
+    "mistral-nemo": 4594,
+    "deepseek-v3": 3302
+   }
+  },
+  {
+   "dataset": "cad-xyz",
+   "n": 100,
+   "format": "csv",
+   "bytes": 3007,
+   "tokens": {
+    "o200k_base": 1606,
+    "cl100k_base": 1606,
+    "llama3": 1606,
+    "qwen2.5": 2898,
+    "mistral-nemo": 2898,
+    "deepseek-v3": 1606
+   }
+  },
+  {
+   "dataset": "cad-xyz",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 2761,
+   "tokens": {
+    "o200k_base": 1524,
+    "cl100k_base": 1524,
+    "llama3": 1524,
+    "qwen2.5": 2726,
+    "mistral-nemo": 2726,
+    "deepseek-v3": 1524
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "cad-xyz",
+   "n": 100,
+   "format": "aon",
+   "bytes": 2761,
+   "tokens": {
+    "o200k_base": 1524,
+    "cl100k_base": 1524,
+    "llama3": 1524,
+    "qwen2.5": 2726,
+    "mistral-nemo": 2726,
+    "deepseek-v3": 1524
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "cad-xyz",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 852,
+   "tokens": {
+    "o200k_base": 664,
+    "cl100k_base": 663,
+    "llama3": 663,
+    "qwen2.5": 683,
+    "mistral-nemo": 686,
+    "deepseek-v3": 664
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "cad-xyz",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 55905,
+   "tokens": {
+    "o200k_base": 25006,
+    "cl100k_base": 25005,
+    "llama3": 25005,
+    "qwen2.5": 38897,
+    "mistral-nemo": 39897,
+    "deepseek-v3": 26006
+   }
+  },
+  {
+   "dataset": "cad-xyz",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 97913,
+   "tokens": {
+    "o200k_base": 40010,
+    "cl100k_base": 40010,
+    "llama3": 40010,
+    "qwen2.5": 53902,
+    "mistral-nemo": 53902,
+    "deepseek-v3": 40010
+   }
+  },
+  {
+   "dataset": "cad-xyz",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 65901,
+   "tokens": {
+    "o200k_base": 33003,
+    "cl100k_base": 33003,
+    "llama3": 33003,
+    "qwen2.5": 46895,
+    "mistral-nemo": 46895,
+    "deepseek-v3": 33003
+   }
+  },
+  {
+   "dataset": "cad-xyz",
+   "n": 1000,
+   "format": "csv",
+   "bytes": 30908,
+   "tokens": {
+    "o200k_base": 16007,
+    "cl100k_base": 16007,
+    "llama3": 16007,
+    "qwen2.5": 29899,
+    "mistral-nemo": 29899,
+    "deepseek-v3": 16007
+   }
+  },
+  {
+   "dataset": "cad-xyz",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 27062,
+   "tokens": {
+    "o200k_base": 15025,
+    "cl100k_base": 15025,
+    "llama3": 15025,
+    "qwen2.5": 27027,
+    "mistral-nemo": 27027,
+    "deepseek-v3": 15025
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "cad-xyz",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 27062,
+   "tokens": {
+    "o200k_base": 15025,
+    "cl100k_base": 15025,
+    "llama3": 15025,
+    "qwen2.5": 27027,
+    "mistral-nemo": 27027,
+    "deepseek-v3": 15025
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "cad-xyz",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 7316,
+   "tokens": {
+    "o200k_base": 6065,
+    "cl100k_base": 6064,
+    "llama3": 6064,
+    "qwen2.5": 6084,
+    "mistral-nemo": 6087,
+    "deepseek-v3": 6065
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "civil-structures",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 9928,
+   "tokens": {
+    "o200k_base": 2962,
+    "cl100k_base": 3061,
+    "llama3": 3061,
+    "qwen2.5": 3702,
+    "mistral-nemo": 3703,
+    "deepseek-v3": 3162
+   }
+  },
+  {
+   "dataset": "civil-structures",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 15740,
+   "tokens": {
+    "o200k_base": 5069,
+    "cl100k_base": 5169,
+    "llama3": 5169,
+    "qwen2.5": 5810,
+    "mistral-nemo": 5711,
+    "deepseek-v3": 5269
+   }
+  },
+  {
+   "dataset": "civil-structures",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 11121,
+   "tokens": {
+    "o200k_base": 3759,
+    "cl100k_base": 3759,
+    "llama3": 3759,
+    "qwen2.5": 4400,
+    "mistral-nemo": 4401,
+    "deepseek-v3": 3759
+   }
+  },
+  {
+   "dataset": "civil-structures",
+   "n": 100,
+   "format": "csv",
+   "bytes": 2870,
+   "tokens": {
+    "o200k_base": 1370,
+    "cl100k_base": 1370,
+    "llama3": 1370,
+    "qwen2.5": 2011,
+    "mistral-nemo": 2013,
+    "deepseek-v3": 1472
+   }
+  },
+  {
+   "dataset": "civil-structures",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 790,
+   "tokens": {
+    "o200k_base": 445,
+    "cl100k_base": 445,
+    "llama3": 445,
+    "qwen2.5": 706,
+    "mistral-nemo": 707,
+    "deepseek-v3": 446
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "civil-structures",
+   "n": 100,
+   "format": "aon",
+   "bytes": 790,
+   "tokens": {
+    "o200k_base": 445,
+    "cl100k_base": 445,
+    "llama3": 445,
+    "qwen2.5": 706,
+    "mistral-nemo": 707,
+    "deepseek-v3": 446
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "civil-structures",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 599,
+   "tokens": {
+    "o200k_base": 264,
+    "cl100k_base": 263,
+    "llama3": 263,
+    "qwen2.5": 450,
+    "mistral-nemo": 453,
+    "deepseek-v3": 265
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "civil-structures",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 100878,
+   "tokens": {
+    "o200k_base": 29962,
+    "cl100k_base": 30961,
+    "llama3": 30961,
+    "qwen2.5": 38852,
+    "mistral-nemo": 38853,
+    "deepseek-v3": 31962
+   }
+  },
+  {
+   "dataset": "civil-structures",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 158890,
+   "tokens": {
+    "o200k_base": 50969,
+    "cl100k_base": 51969,
+    "llama3": 51969,
+    "qwen2.5": 59860,
+    "mistral-nemo": 58861,
+    "deepseek-v3": 52969
+   }
+  },
+  {
+   "dataset": "civil-structures",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 112871,
+   "tokens": {
+    "o200k_base": 37959,
+    "cl100k_base": 37959,
+    "llama3": 37959,
+    "qwen2.5": 45850,
+    "mistral-nemo": 45851,
+    "deepseek-v3": 37959
+   }
+  },
+  {
+   "dataset": "civil-structures",
+   "n": 1000,
+   "format": "csv",
+   "bytes": 29920,
+   "tokens": {
+    "o200k_base": 13970,
+    "cl100k_base": 13970,
+    "llama3": 13970,
+    "qwen2.5": 21861,
+    "mistral-nemo": 21863,
+    "deepseek-v3": 14972
+   }
+  },
+  {
+   "dataset": "civil-structures",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 6641,
+   "tokens": {
+    "o200k_base": 4046,
+    "cl100k_base": 4046,
+    "llama3": 4046,
+    "qwen2.5": 6557,
+    "mistral-nemo": 6558,
+    "deepseek-v3": 4047
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "civil-structures",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 6641,
+   "tokens": {
+    "o200k_base": 4046,
+    "cl100k_base": 4046,
+    "llama3": 4046,
+    "qwen2.5": 6557,
+    "mistral-nemo": 6558,
+    "deepseek-v3": 4047
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "civil-structures",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 4459,
+   "tokens": {
+    "o200k_base": 2065,
+    "cl100k_base": 2064,
+    "llama3": 2064,
+    "qwen2.5": 3866,
+    "mistral-nemo": 3869,
+    "deepseek-v3": 2066
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "financial-decimals",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 10992,
+   "tokens": {
+    "o200k_base": 3955,
+    "cl100k_base": 3954,
+    "llama3": 3954,
+    "qwen2.5": 5421,
+    "mistral-nemo": 5522,
+    "deepseek-v3": 4056
+   }
+  },
+  {
+   "dataset": "financial-decimals",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 16800,
+   "tokens": {
+    "o200k_base": 6109,
+    "cl100k_base": 6109,
+    "llama3": 6109,
+    "qwen2.5": 7576,
+    "mistral-nemo": 7577,
+    "deepseek-v3": 6110
+   }
+  },
+  {
+   "dataset": "financial-decimals",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 11988,
+   "tokens": {
+    "o200k_base": 5102,
+    "cl100k_base": 5102,
+    "llama3": 5102,
+    "qwen2.5": 6569,
+    "mistral-nemo": 6570,
+    "deepseek-v3": 5103
+   }
+  },
+  {
+   "dataset": "financial-decimals",
+   "n": 100,
+   "format": "csv",
+   "bytes": 4626,
+   "tokens": {
+    "o200k_base": 2612,
+    "cl100k_base": 2612,
+    "llama3": 2612,
+    "qwen2.5": 4079,
+    "mistral-nemo": 4081,
+    "deepseek-v3": 2614
+   }
+  },
+  {
+   "dataset": "financial-decimals",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 2909,
+   "tokens": {
+    "o200k_base": 1549,
+    "cl100k_base": 1549,
+    "llama3": 1549,
+    "qwen2.5": 2531,
+    "mistral-nemo": 2532,
+    "deepseek-v3": 1549
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "financial-decimals",
+   "n": 100,
+   "format": "aon",
+   "bytes": 2909,
+   "tokens": {
+    "o200k_base": 1549,
+    "cl100k_base": 1549,
+    "llama3": 1549,
+    "qwen2.5": 2531,
+    "mistral-nemo": 2532,
+    "deepseek-v3": 1549
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "financial-decimals",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 2637,
+   "tokens": {
+    "o200k_base": 1262,
+    "cl100k_base": 1261,
+    "llama3": 1261,
+    "qwen2.5": 2190,
+    "mistral-nemo": 2195,
+    "deepseek-v3": 1262
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "financial-decimals",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 110902,
+   "tokens": {
+    "o200k_base": 39506,
+    "cl100k_base": 39505,
+    "llama3": 39505,
+    "qwen2.5": 55192,
+    "mistral-nemo": 56193,
+    "deepseek-v3": 40507
+   }
+  },
+  {
+   "dataset": "financial-decimals",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 168910,
+   "tokens": {
+    "o200k_base": 61010,
+    "cl100k_base": 61010,
+    "llama3": 61010,
+    "qwen2.5": 76697,
+    "mistral-nemo": 76698,
+    "deepseek-v3": 61011
+   }
+  },
+  {
+   "dataset": "financial-decimals",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 120898,
+   "tokens": {
+    "o200k_base": 51003,
+    "cl100k_base": 51003,
+    "llama3": 51003,
+    "qwen2.5": 66690,
+    "mistral-nemo": 66691,
+    "deepseek-v3": 51004
+   }
+  },
+  {
+   "dataset": "financial-decimals",
+   "n": 1000,
+   "format": "csv",
+   "bytes": 46936,
+   "tokens": {
+    "o200k_base": 26013,
+    "cl100k_base": 26013,
+    "llama3": 26013,
+    "qwen2.5": 41700,
+    "mistral-nemo": 41702,
+    "deepseek-v3": 26015
+   }
+  },
+  {
+   "dataset": "financial-decimals",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 33102,
+   "tokens": {
+    "o200k_base": 19038,
+    "cl100k_base": 19038,
+    "llama3": 19038,
+    "qwen2.5": 29837,
+    "mistral-nemo": 29838,
+    "deepseek-v3": 19038
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "financial-decimals",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 33102,
+   "tokens": {
+    "o200k_base": 19038,
+    "cl100k_base": 19038,
+    "llama3": 19038,
+    "qwen2.5": 29837,
+    "mistral-nemo": 29838,
+    "deepseek-v3": 19038
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "financial-decimals",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 29792,
+   "tokens": {
+    "o200k_base": 15873,
+    "cl100k_base": 15872,
+    "llama3": 15872,
+    "qwen2.5": 26010,
+    "mistral-nemo": 26015,
+    "deepseek-v3": 15873
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "sparse-arrays",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 3410,
+   "tokens": {
+    "o200k_base": 1205,
+    "cl100k_base": 1204,
+    "llama3": 1204,
+    "qwen2.5": 1304,
+    "mistral-nemo": 1404,
+    "deepseek-v3": 1205
+   }
+  },
+  {
+   "dataset": "sparse-arrays",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 6818,
+   "tokens": {
+    "o200k_base": 2409,
+    "cl100k_base": 2409,
+    "llama3": 2409,
+    "qwen2.5": 2509,
+    "mistral-nemo": 2509,
+    "deepseek-v3": 2409
+   }
+  },
+  {
+   "dataset": "sparse-arrays",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 4106,
+   "tokens": {
+    "o200k_base": 1802,
+    "cl100k_base": 1802,
+    "llama3": 1802,
+    "qwen2.5": 1902,
+    "mistral-nemo": 1902,
+    "deepseek-v3": 1802
+   }
+  },
+  {
+   "dataset": "sparse-arrays",
+   "n": 100,
+   "format": "csv",
+   "bytes": 1119,
+   "tokens": {
+    "o200k_base": 506,
+    "cl100k_base": 506,
+    "llama3": 506,
+    "qwen2.5": 606,
+    "mistral-nemo": 606,
+    "deepseek-v3": 607
+   }
+  },
+  {
+   "dataset": "sparse-arrays",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 851,
+   "tokens": {
+    "o200k_base": 318,
+    "cl100k_base": 318,
+    "llama3": 318,
+    "qwen2.5": 330,
+    "mistral-nemo": 330,
+    "deepseek-v3": 418
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "sparse-arrays",
+   "n": 100,
+   "format": "aon",
+   "bytes": 851,
+   "tokens": {
+    "o200k_base": 318,
+    "cl100k_base": 318,
+    "llama3": 318,
+    "qwen2.5": 330,
+    "mistral-nemo": 330,
+    "deepseek-v3": 418
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "sparse-arrays",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 851,
+   "tokens": {
+    "o200k_base": 318,
+    "cl100k_base": 318,
+    "llama3": 318,
+    "qwen2.5": 330,
+    "mistral-nemo": 330,
+    "deepseek-v3": 418
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "sparse-arrays",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 34985,
+   "tokens": {
+    "o200k_base": 12005,
+    "cl100k_base": 12004,
+    "llama3": 12004,
+    "qwen2.5": 13999,
+    "mistral-nemo": 14999,
+    "deepseek-v3": 12005
+   }
+  },
+  {
+   "dataset": "sparse-arrays",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 68993,
+   "tokens": {
+    "o200k_base": 24009,
+    "cl100k_base": 24009,
+    "llama3": 24009,
+    "qwen2.5": 26004,
+    "mistral-nemo": 26004,
+    "deepseek-v3": 24009
+   }
+  },
+  {
+   "dataset": "sparse-arrays",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 41981,
+   "tokens": {
+    "o200k_base": 18002,
+    "cl100k_base": 18002,
+    "llama3": 18002,
+    "qwen2.5": 19997,
+    "mistral-nemo": 19997,
+    "deepseek-v3": 18002
+   }
+  },
+  {
+   "dataset": "sparse-arrays",
+   "n": 1000,
+   "format": "csv",
+   "bytes": 11994,
+   "tokens": {
+    "o200k_base": 5006,
+    "cl100k_base": 5006,
+    "llama3": 5006,
+    "qwen2.5": 7001,
+    "mistral-nemo": 7001,
+    "deepseek-v3": 6007
+   }
+  },
+  {
+   "dataset": "sparse-arrays",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 8127,
+   "tokens": {
+    "o200k_base": 3019,
+    "cl100k_base": 3019,
+    "llama3": 3019,
+    "qwen2.5": 3126,
+    "mistral-nemo": 3126,
+    "deepseek-v3": 4019
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "sparse-arrays",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 8127,
+   "tokens": {
+    "o200k_base": 3019,
+    "cl100k_base": 3019,
+    "llama3": 3019,
+    "qwen2.5": 3126,
+    "mistral-nemo": 3126,
+    "deepseek-v3": 4019
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "sparse-arrays",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 8127,
+   "tokens": {
+    "o200k_base": 3019,
+    "cl100k_base": 3019,
+    "llama3": 3019,
+    "qwen2.5": 3126,
+    "mistral-nemo": 3126,
+    "deepseek-v3": 4019
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "boolean-heavy",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 6697,
+   "tokens": {
+    "o200k_base": 2805,
+    "cl100k_base": 2804,
+    "llama3": 2804,
+    "qwen2.5": 2894,
+    "mistral-nemo": 2994,
+    "deepseek-v3": 2805
+   }
+  },
+  {
+   "dataset": "boolean-heavy",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 13305,
+   "tokens": {
+    "o200k_base": 4709,
+    "cl100k_base": 4709,
+    "llama3": 4709,
+    "qwen2.5": 4799,
+    "mistral-nemo": 4799,
+    "deepseek-v3": 4709
+   }
+  },
+  {
+   "dataset": "boolean-heavy",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 8593,
+   "tokens": {
+    "o200k_base": 3702,
+    "cl100k_base": 3702,
+    "llama3": 3702,
+    "qwen2.5": 3792,
+    "mistral-nemo": 3792,
+    "deepseek-v3": 3702
+   }
+  },
+  {
+   "dataset": "boolean-heavy",
+   "n": 100,
+   "format": "csv",
+   "bytes": 3606,
+   "tokens": {
+    "o200k_base": 809,
+    "cl100k_base": 809,
+    "llama3": 809,
+    "qwen2.5": 899,
+    "mistral-nemo": 899,
+    "deepseek-v3": 1409
+   }
+  },
+  {
+   "dataset": "boolean-heavy",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 2249,
+   "tokens": {
+    "o200k_base": 523,
+    "cl100k_base": 523,
+    "llama3": 523,
+    "qwen2.5": 525,
+    "mistral-nemo": 525,
+    "deepseek-v3": 823
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "boolean-heavy",
+   "n": 100,
+   "format": "aon",
+   "bytes": 2249,
+   "tokens": {
+    "o200k_base": 523,
+    "cl100k_base": 523,
+    "llama3": 523,
+    "qwen2.5": 525,
+    "mistral-nemo": 525,
+    "deepseek-v3": 823
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "boolean-heavy",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 2249,
+   "tokens": {
+    "o200k_base": 523,
+    "cl100k_base": 523,
+    "llama3": 523,
+    "qwen2.5": 525,
+    "mistral-nemo": 525,
+    "deepseek-v3": 823
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "boolean-heavy",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 67878,
+   "tokens": {
+    "o200k_base": 28005,
+    "cl100k_base": 28004,
+    "llama3": 28004,
+    "qwen2.5": 29894,
+    "mistral-nemo": 30894,
+    "deepseek-v3": 28005
+   }
+  },
+  {
+   "dataset": "boolean-heavy",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 133886,
+   "tokens": {
+    "o200k_base": 47009,
+    "cl100k_base": 47009,
+    "llama3": 47009,
+    "qwen2.5": 48899,
+    "mistral-nemo": 48899,
+    "deepseek-v3": 47009
+   }
+  },
+  {
+   "dataset": "boolean-heavy",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 86874,
+   "tokens": {
+    "o200k_base": 37002,
+    "cl100k_base": 37002,
+    "llama3": 37002,
+    "qwen2.5": 38892,
+    "mistral-nemo": 38892,
+    "deepseek-v3": 37002
+   }
+  },
+  {
+   "dataset": "boolean-heavy",
+   "n": 1000,
+   "format": "csv",
+   "bytes": 36887,
+   "tokens": {
+    "o200k_base": 8009,
+    "cl100k_base": 8009,
+    "llama3": 8009,
+    "qwen2.5": 9899,
+    "mistral-nemo": 9899,
+    "deepseek-v3": 14009
+   }
+  },
+  {
+   "dataset": "boolean-heavy",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 22031,
+   "tokens": {
+    "o200k_base": 5024,
+    "cl100k_base": 5024,
+    "llama3": 5024,
+    "qwen2.5": 5026,
+    "mistral-nemo": 5026,
+    "deepseek-v3": 8024
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "boolean-heavy",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 22031,
+   "tokens": {
+    "o200k_base": 5024,
+    "cl100k_base": 5024,
+    "llama3": 5024,
+    "qwen2.5": 5026,
+    "mistral-nemo": 5026,
+    "deepseek-v3": 8024
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "boolean-heavy",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 22031,
+   "tokens": {
+    "o200k_base": 5024,
+    "cl100k_base": 5024,
+    "llama3": 5024,
+    "qwen2.5": 5026,
+    "mistral-nemo": 5026,
+    "deepseek-v3": 8024
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "enum-heavy",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 10494,
+   "tokens": {
+    "o200k_base": 2665,
+    "cl100k_base": 2657,
+    "llama3": 2657,
+    "qwen2.5": 2749,
+    "mistral-nemo": 2925,
+    "deepseek-v3": 2798
+   }
+  },
+  {
+   "dataset": "enum-heavy",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 15502,
+   "tokens": {
+    "o200k_base": 4569,
+    "cl100k_base": 4562,
+    "llama3": 4562,
+    "qwen2.5": 4654,
+    "mistral-nemo": 4730,
+    "deepseek-v3": 4602
+   }
+  },
+  {
+   "dataset": "enum-heavy",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 10990,
+   "tokens": {
+    "o200k_base": 3388,
+    "cl100k_base": 3399,
+    "llama3": 3399,
+    "qwen2.5": 3491,
+    "mistral-nemo": 3527,
+    "deepseek-v3": 3374
+   }
+  },
+  {
+   "dataset": "enum-heavy",
+   "n": 100,
+   "format": "csv",
+   "bytes": 5023,
+   "tokens": {
+    "o200k_base": 1670,
+    "cl100k_base": 1663,
+    "llama3": 1663,
+    "qwen2.5": 1755,
+    "mistral-nemo": 1832,
+    "deepseek-v3": 1679
+   }
+  },
+  {
+   "dataset": "enum-heavy",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 4753,
+   "tokens": {
+    "o200k_base": 1482,
+    "cl100k_base": 1475,
+    "llama3": 1475,
+    "qwen2.5": 1477,
+    "mistral-nemo": 1553,
+    "deepseek-v3": 1490
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "enum-heavy",
+   "n": 100,
+   "format": "aon",
+   "bytes": 4753,
+   "tokens": {
+    "o200k_base": 1482,
+    "cl100k_base": 1475,
+    "llama3": 1475,
+    "qwen2.5": 1477,
+    "mistral-nemo": 1553,
+    "deepseek-v3": 1490
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "enum-heavy",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 4753,
+   "tokens": {
+    "o200k_base": 1482,
+    "cl100k_base": 1475,
+    "llama3": 1475,
+    "qwen2.5": 1477,
+    "mistral-nemo": 1553,
+    "deepseek-v3": 1490
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "enum-heavy",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 105971,
+   "tokens": {
+    "o200k_base": 26621,
+    "cl100k_base": 26609,
+    "llama3": 26609,
+    "qwen2.5": 28501,
+    "mistral-nemo": 30234,
+    "deepseek-v3": 28029
+   }
+  },
+  {
+   "dataset": "enum-heavy",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 155979,
+   "tokens": {
+    "o200k_base": 45625,
+    "cl100k_base": 45614,
+    "llama3": 45614,
+    "qwen2.5": 47506,
+    "mistral-nemo": 48239,
+    "deepseek-v3": 46033
+   }
+  },
+  {
+   "dataset": "enum-heavy",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 110967,
+   "tokens": {
+    "o200k_base": 33861,
+    "cl100k_base": 34008,
+    "llama3": 34008,
+    "qwen2.5": 35900,
+    "mistral-nemo": 36255,
+    "deepseek-v3": 33787
+   }
+  },
+  {
+   "dataset": "enum-heavy",
+   "n": 1000,
+   "format": "csv",
+   "bytes": 51000,
+   "tokens": {
+    "o200k_base": 16626,
+    "cl100k_base": 16615,
+    "llama3": 16615,
+    "qwen2.5": 18507,
+    "mistral-nemo": 19241,
+    "deepseek-v3": 16773
+   }
+  },
+  {
+   "dataset": "enum-heavy",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 47130,
+   "tokens": {
+    "o200k_base": 14638,
+    "cl100k_base": 14627,
+    "llama3": 14627,
+    "qwen2.5": 14629,
+    "mistral-nemo": 15362,
+    "deepseek-v3": 14784
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "enum-heavy",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 47130,
+   "tokens": {
+    "o200k_base": 14638,
+    "cl100k_base": 14627,
+    "llama3": 14627,
+    "qwen2.5": 14629,
+    "mistral-nemo": 15362,
+    "deepseek-v3": 14784
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "enum-heavy",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 47130,
+   "tokens": {
+    "o200k_base": 14638,
+    "cl100k_base": 14627,
+    "llama3": 14627,
+    "qwen2.5": 14629,
+    "mistral-nemo": 15362,
+    "deepseek-v3": 14784
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "multilingual",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 12717,
+   "tokens": {
+    "o200k_base": 3481,
+    "cl100k_base": 4426,
+    "llama3": 3477,
+    "qwen2.5": 3515,
+    "mistral-nemo": 3801,
+    "deepseek-v3": 3829
+   }
+  },
+  {
+   "dataset": "multilingual",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 17725,
+   "tokens": {
+    "o200k_base": 5385,
+    "cl100k_base": 6331,
+    "llama3": 5382,
+    "qwen2.5": 5420,
+    "mistral-nemo": 5606,
+    "deepseek-v3": 5633
+   }
+  },
+  {
+   "dataset": "multilingual",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 13213,
+   "tokens": {
+    "o200k_base": 4199,
+    "cl100k_base": 5111,
+    "llama3": 4128,
+    "qwen2.5": 4296,
+    "mistral-nemo": 4417,
+    "deepseek-v3": 4421
+   }
+  },
+  {
+   "dataset": "multilingual",
+   "n": 100,
+   "format": "csv",
+   "bytes": 8929,
+   "tokens": {
+    "o200k_base": 2410,
+    "cl100k_base": 3338,
+    "llama3": 2364,
+    "qwen2.5": 2427,
+    "mistral-nemo": 2546,
+    "deepseek-v3": 2594
+   }
+  },
+  {
+   "dataset": "multilingual",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 8659,
+   "tokens": {
+    "o200k_base": 2271,
+    "cl100k_base": 3199,
+    "llama3": 2250,
+    "qwen2.5": 2198,
+    "mistral-nemo": 2342,
+    "deepseek-v3": 2455
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "multilingual",
+   "n": 100,
+   "format": "aon",
+   "bytes": 8659,
+   "tokens": {
+    "o200k_base": 2271,
+    "cl100k_base": 3199,
+    "llama3": 2250,
+    "qwen2.5": 2198,
+    "mistral-nemo": 2342,
+    "deepseek-v3": 2455
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "multilingual",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 8659,
+   "tokens": {
+    "o200k_base": 2271,
+    "cl100k_base": 3199,
+    "llama3": 2250,
+    "qwen2.5": 2198,
+    "mistral-nemo": 2342,
+    "deepseek-v3": 2455
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "multilingual",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 127404,
+   "tokens": {
+    "o200k_base": 34483,
+    "cl100k_base": 43781,
+    "llama3": 34471,
+    "qwen2.5": 35883,
+    "mistral-nemo": 38802,
+    "deepseek-v3": 38180
+   }
+  },
+  {
+   "dataset": "multilingual",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 177412,
+   "tokens": {
+    "o200k_base": 53487,
+    "cl100k_base": 62786,
+    "llama3": 53476,
+    "qwen2.5": 54888,
+    "mistral-nemo": 56807,
+    "deepseek-v3": 56184
+   }
+  },
+  {
+   "dataset": "multilingual",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 132400,
+   "tokens": {
+    "o200k_base": 41729,
+    "cl100k_base": 50727,
+    "llama3": 41015,
+    "qwen2.5": 43803,
+    "mistral-nemo": 44989,
+    "deepseek-v3": 44146
+   }
+  },
+  {
+   "dataset": "multilingual",
+   "n": 1000,
+   "format": "csv",
+   "bytes": 89416,
+   "tokens": {
+    "o200k_base": 23708,
+    "cl100k_base": 32770,
+    "llama3": 23226,
+    "qwen2.5": 24872,
+    "mistral-nemo": 26126,
+    "deepseek-v3": 25710
+   }
+  },
+  {
+   "dataset": "multilingual",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 85546,
+   "tokens": {
+    "o200k_base": 22234,
+    "cl100k_base": 31296,
+    "llama3": 21986,
+    "qwen2.5": 21508,
+    "mistral-nemo": 22996,
+    "deepseek-v3": 24236
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "multilingual",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 85546,
+   "tokens": {
+    "o200k_base": 22234,
+    "cl100k_base": 31296,
+    "llama3": 21986,
+    "qwen2.5": 21508,
+    "mistral-nemo": 22996,
+    "deepseek-v3": 24236
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "multilingual",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 85546,
+   "tokens": {
+    "o200k_base": 22234,
+    "cl100k_base": 31296,
+    "llama3": 21986,
+    "qwen2.5": 21508,
+    "mistral-nemo": 22996,
+    "deepseek-v3": 24236
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "high-entropy-strings",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 15112,
+   "tokens": {
+    "o200k_base": 7740,
+    "cl100k_base": 7718,
+    "llama3": 7714,
+    "qwen2.5": 11458,
+    "mistral-nemo": 11776,
+    "deepseek-v3": 8027
+   }
+  },
+  {
+   "dataset": "high-entropy-strings",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 18520,
+   "tokens": {
+    "o200k_base": 9044,
+    "cl100k_base": 9023,
+    "llama3": 9019,
+    "qwen2.5": 12763,
+    "mistral-nemo": 12981,
+    "deepseek-v3": 9231
+   }
+  },
+  {
+   "dataset": "high-entropy-strings",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 15208,
+   "tokens": {
+    "o200k_base": 8328,
+    "cl100k_base": 8310,
+    "llama3": 8308,
+    "qwen2.5": 12050,
+    "mistral-nemo": 12169,
+    "deepseek-v3": 8519
+   }
+  },
+  {
+   "dataset": "high-entropy-strings",
+   "n": 100,
+   "format": "csv",
+   "bytes": 12320,
+   "tokens": {
+    "o200k_base": 7087,
+    "cl100k_base": 7064,
+    "llama3": 7062,
+    "qwen2.5": 10804,
+    "mistral-nemo": 10924,
+    "deepseek-v3": 7174
+   }
+  },
+  {
+   "dataset": "high-entropy-strings",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 12333,
+   "tokens": {
+    "o200k_base": 7092,
+    "cl100k_base": 7069,
+    "llama3": 7067,
+    "qwen2.5": 10811,
+    "mistral-nemo": 10931,
+    "deepseek-v3": 7179
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "high-entropy-strings",
+   "n": 100,
+   "format": "aon",
+   "bytes": 12333,
+   "tokens": {
+    "o200k_base": 7092,
+    "cl100k_base": 7069,
+    "llama3": 7067,
+    "qwen2.5": 10811,
+    "mistral-nemo": 10931,
+    "deepseek-v3": 7179
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "high-entropy-strings",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 8473,
+   "tokens": {
+    "o200k_base": 5779,
+    "cl100k_base": 6044,
+    "llama3": 6032,
+    "qwen2.5": 6255,
+    "mistral-nemo": 6480,
+    "deepseek-v3": 5951
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "high-entropy-strings",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 151012,
+   "tokens": {
+    "o200k_base": 78186,
+    "cl100k_base": 77996,
+    "llama3": 77979,
+    "qwen2.5": 115210,
+    "mistral-nemo": 118321,
+    "deepseek-v3": 81033
+   }
+  },
+  {
+   "dataset": "high-entropy-strings",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 185020,
+   "tokens": {
+    "o200k_base": 91190,
+    "cl100k_base": 91001,
+    "llama3": 90984,
+    "qwen2.5": 128215,
+    "mistral-nemo": 130326,
+    "deepseek-v3": 93037
+   }
+  },
+  {
+   "dataset": "high-entropy-strings",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 152010,
+   "tokens": {
+    "o200k_base": 84086,
+    "cl100k_base": 83916,
+    "llama3": 83900,
+    "qwen2.5": 121130,
+    "mistral-nemo": 122220,
+    "deepseek-v3": 85952
+   }
+  },
+  {
+   "dataset": "high-entropy-strings",
+   "n": 1000,
+   "format": "csv",
+   "bytes": 123020,
+   "tokens": {
+    "o200k_base": 71711,
+    "cl100k_base": 71531,
+    "llama3": 71516,
+    "qwen2.5": 108745,
+    "mistral-nemo": 109841,
+    "deepseek-v3": 72552
+   }
+  },
+  {
+   "dataset": "high-entropy-strings",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 123036,
+   "tokens": {
+    "o200k_base": 71718,
+    "cl100k_base": 71538,
+    "llama3": 71523,
+    "qwen2.5": 108754,
+    "mistral-nemo": 109850,
+    "deepseek-v3": 72559
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "high-entropy-strings",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 123036,
+   "tokens": {
+    "o200k_base": 71718,
+    "cl100k_base": 71538,
+    "llama3": 71523,
+    "qwen2.5": 108754,
+    "mistral-nemo": 109850,
+    "deepseek-v3": 72559
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "high-entropy-strings",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 84074,
+   "tokens": {
+    "o200k_base": 57335,
+    "cl100k_base": 60000,
+    "llama3": 59884,
+    "qwen2.5": 61912,
+    "mistral-nemo": 63932,
+    "deepseek-v3": 58928
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "long-text",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 7235,
+   "tokens": {
+    "o200k_base": 1072,
+    "cl100k_base": 1071,
+    "llama3": 1071,
+    "qwen2.5": 1071,
+    "mistral-nemo": 1078,
+    "deepseek-v3": 1078
+   }
+  },
+  {
+   "dataset": "long-text",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 7413,
+   "tokens": {
+    "o200k_base": 1141,
+    "cl100k_base": 1141,
+    "llama3": 1141,
+    "qwen2.5": 1141,
+    "mistral-nemo": 1143,
+    "deepseek-v3": 1142
+   }
+  },
+  {
+   "dataset": "long-text",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 7816,
+   "tokens": {
+    "o200k_base": 1282,
+    "cl100k_base": 1282,
+    "llama3": 1282,
+    "qwen2.5": 1282,
+    "mistral-nemo": 1283,
+    "deepseek-v3": 1283
+   }
+  },
+  {
+   "dataset": "long-text",
+   "n": 100,
+   "format": "csv",
+   "bytes": 7113,
+   "tokens": {
+    "o200k_base": 1043,
+    "cl100k_base": 1042,
+    "llama3": 1042,
+    "qwen2.5": 1042,
+    "mistral-nemo": 1045,
+    "deepseek-v3": 1044
+   }
+  },
+  {
+   "dataset": "long-text",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 7104,
+   "tokens": {
+    "o200k_base": 1035,
+    "cl100k_base": 1035,
+    "llama3": 1035,
+    "qwen2.5": 1035,
+    "mistral-nemo": 1037,
+    "deepseek-v3": 1036
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "long-text",
+   "n": 100,
+   "format": "aon",
+   "bytes": 7104,
+   "tokens": {
+    "o200k_base": 1035,
+    "cl100k_base": 1035,
+    "llama3": 1035,
+    "qwen2.5": 1035,
+    "mistral-nemo": 1037,
+    "deepseek-v3": 1036
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "long-text",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 7104,
+   "tokens": {
+    "o200k_base": 1035,
+    "cl100k_base": 1035,
+    "llama3": 1035,
+    "qwen2.5": 1035,
+    "mistral-nemo": 1037,
+    "deepseek-v3": 1036
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "long-text",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 72380,
+   "tokens": {
+    "o200k_base": 10666,
+    "cl100k_base": 10667,
+    "llama3": 10667,
+    "qwen2.5": 10749,
+    "mistral-nemo": 10813,
+    "deepseek-v3": 10729
+   }
+  },
+  {
+   "dataset": "long-text",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 74088,
+   "tokens": {
+    "o200k_base": 11320,
+    "cl100k_base": 11322,
+    "llama3": 11322,
+    "qwen2.5": 11404,
+    "mistral-nemo": 11418,
+    "deepseek-v3": 11333
+   }
+  },
+  {
+   "dataset": "long-text",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 78262,
+   "tokens": {
+    "o200k_base": 12814,
+    "cl100k_base": 12814,
+    "llama3": 12814,
+    "qwen2.5": 12896,
+    "mistral-nemo": 12897,
+    "deepseek-v3": 12815
+   }
+  },
+  {
+   "dataset": "long-text",
+   "n": 1000,
+   "format": "csv",
+   "bytes": 71088,
+   "tokens": {
+    "o200k_base": 10361,
+    "cl100k_base": 10360,
+    "llama3": 10360,
+    "qwen2.5": 10442,
+    "mistral-nemo": 10457,
+    "deepseek-v3": 10364
+   }
+  },
+  {
+   "dataset": "long-text",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 70503,
+   "tokens": {
+    "o200k_base": 10089,
+    "cl100k_base": 10091,
+    "llama3": 10091,
+    "qwen2.5": 10092,
+    "mistral-nemo": 10106,
+    "deepseek-v3": 10102
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "long-text",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 70503,
+   "tokens": {
+    "o200k_base": 10089,
+    "cl100k_base": 10091,
+    "llama3": 10091,
+    "qwen2.5": 10092,
+    "mistral-nemo": 10106,
+    "deepseek-v3": 10102
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "long-text",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 70503,
+   "tokens": {
+    "o200k_base": 10089,
+    "cl100k_base": 10091,
+    "llama3": 10091,
+    "qwen2.5": 10092,
+    "mistral-nemo": 10106,
+    "deepseek-v3": 10102
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "binary",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 8603,
+   "tokens": {
+    "o200k_base": 3477,
+    "cl100k_base": 3591,
+    "llama3": 3585,
+    "qwen2.5": 3752,
+    "mistral-nemo": 4225,
+    "deepseek-v3": 3942
+   }
+  },
+  {
+   "dataset": "binary",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 12011,
+   "tokens": {
+    "o200k_base": 4778,
+    "cl100k_base": 4893,
+    "llama3": 4887,
+    "qwen2.5": 5054,
+    "mistral-nemo": 5427,
+    "deepseek-v3": 5143
+   }
+  },
+  {
+   "dataset": "binary",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 8899,
+   "tokens": {
+    "o200k_base": 3986,
+    "cl100k_base": 4101,
+    "llama3": 4095,
+    "qwen2.5": 4262,
+    "mistral-nemo": 4538,
+    "deepseek-v3": 4355
+   }
+  },
+  {
+   "dataset": "binary",
+   "n": 100,
+   "format": "csv",
+   "bytes": 6110,
+   "tokens": {
+    "o200k_base": 2820,
+    "cl100k_base": 2830,
+    "llama3": 2824,
+    "qwen2.5": 2991,
+    "mistral-nemo": 3361,
+    "deepseek-v3": 3087
+   }
+  },
+  {
+   "dataset": "binary",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 3365,
+   "tokens": {
+    "o200k_base": 2285,
+    "cl100k_base": 2400,
+    "llama3": 2394,
+    "qwen2.5": 2471,
+    "mistral-nemo": 2549,
+    "deepseek-v3": 2355
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "binary",
+   "n": 100,
+   "format": "aon",
+   "bytes": 3365,
+   "tokens": {
+    "o200k_base": 2285,
+    "cl100k_base": 2400,
+    "llama3": 2394,
+    "qwen2.5": 2471,
+    "mistral-nemo": 2549,
+    "deepseek-v3": 2355
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "binary",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 3365,
+   "tokens": {
+    "o200k_base": 2285,
+    "cl100k_base": 2400,
+    "llama3": 2394,
+    "qwen2.5": 2471,
+    "mistral-nemo": 2549,
+    "deepseek-v3": 2355
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "binary",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 86904,
+   "tokens": {
+    "o200k_base": 34936,
+    "cl100k_base": 36040,
+    "llama3": 35994,
+    "qwen2.5": 38651,
+    "mistral-nemo": 43416,
+    "deepseek-v3": 39543
+   }
+  },
+  {
+   "dataset": "binary",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 120912,
+   "tokens": {
+    "o200k_base": 47917,
+    "cl100k_base": 49022,
+    "llama3": 48976,
+    "qwen2.5": 51633,
+    "mistral-nemo": 55398,
+    "deepseek-v3": 51524
+   }
+  },
+  {
+   "dataset": "binary",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 89900,
+   "tokens": {
+    "o200k_base": 40092,
+    "cl100k_base": 41170,
+    "llama3": 41124,
+    "qwen2.5": 43781,
+    "mistral-nemo": 46548,
+    "deepseek-v3": 43722
+   }
+  },
+  {
+   "dataset": "binary",
+   "n": 1000,
+   "format": "csv",
+   "bytes": 61911,
+   "tokens": {
+    "o200k_base": 28409,
+    "cl100k_base": 28470,
+    "llama3": 28424,
+    "qwen2.5": 31081,
+    "mistral-nemo": 34880,
+    "deepseek-v3": 31005
+   }
+  },
+  {
+   "dataset": "binary",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 33066,
+   "tokens": {
+    "o200k_base": 22908,
+    "cl100k_base": 24014,
+    "llama3": 23968,
+    "qwen2.5": 24735,
+    "mistral-nemo": 25504,
+    "deepseek-v3": 23521
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "binary",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 33066,
+   "tokens": {
+    "o200k_base": 22908,
+    "cl100k_base": 24014,
+    "llama3": 23968,
+    "qwen2.5": 24735,
+    "mistral-nemo": 25504,
+    "deepseek-v3": 23521
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "binary",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 33066,
+   "tokens": {
+    "o200k_base": 22908,
+    "cl100k_base": 24014,
+    "llama3": 23968,
+    "qwen2.5": 24735,
+    "mistral-nemo": 25504,
+    "deepseek-v3": 23521
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "large-dict",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 3699,
+   "tokens": {
+    "o200k_base": 1729,
+    "cl100k_base": 1631,
+    "llama3": 1631,
+    "qwen2.5": 1936,
+    "mistral-nemo": 2041,
+    "deepseek-v3": 1836
+   }
+  },
+  {
+   "dataset": "large-dict",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 6407,
+   "tokens": {
+    "o200k_base": 2735,
+    "cl100k_base": 2736,
+    "llama3": 2736,
+    "qwen2.5": 3041,
+    "mistral-nemo": 3047,
+    "deepseek-v3": 2842
+   }
+  },
+  {
+   "dataset": "large-dict",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 3995,
+   "tokens": {
+    "o200k_base": 2028,
+    "cl100k_base": 2029,
+    "llama3": 2029,
+    "qwen2.5": 2334,
+    "mistral-nemo": 2340,
+    "deepseek-v3": 2135
+   }
+  },
+  {
+   "dataset": "large-dict",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 1434,
+   "tokens": {
+    "o200k_base": 942,
+    "cl100k_base": 943,
+    "llama3": 943,
+    "qwen2.5": 1250,
+    "mistral-nemo": 1257,
+    "deepseek-v3": 951
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "large-dict",
+   "n": 100,
+   "format": "aon",
+   "bytes": 1434,
+   "tokens": {
+    "o200k_base": 942,
+    "cl100k_base": 943,
+    "llama3": 943,
+    "qwen2.5": 1250,
+    "mistral-nemo": 1257,
+    "deepseek-v3": 951
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "large-dict",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 1434,
+   "tokens": {
+    "o200k_base": 942,
+    "cl100k_base": 943,
+    "llama3": 943,
+    "qwen2.5": 1250,
+    "mistral-nemo": 1257,
+    "deepseek-v3": 951
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "large-dict",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 37820,
+   "tokens": {
+    "o200k_base": 17287,
+    "cl100k_base": 16275,
+    "llama3": 16275,
+    "qwen2.5": 20131,
+    "mistral-nemo": 21208,
+    "deepseek-v3": 18349
+   }
+  },
+  {
+   "dataset": "large-dict",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 64828,
+   "tokens": {
+    "o200k_base": 27293,
+    "cl100k_base": 27280,
+    "llama3": 27280,
+    "qwen2.5": 31136,
+    "mistral-nemo": 31214,
+    "deepseek-v3": 28355
+   }
+  },
+  {
+   "dataset": "large-dict",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 40816,
+   "tokens": {
+    "o200k_base": 20286,
+    "cl100k_base": 20273,
+    "llama3": 20273,
+    "qwen2.5": 24129,
+    "mistral-nemo": 24207,
+    "deepseek-v3": 21348
+   }
+  },
+  {
+   "dataset": "large-dict",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 14856,
+   "tokens": {
+    "o200k_base": 9301,
+    "cl100k_base": 9288,
+    "llama3": 9288,
+    "qwen2.5": 13146,
+    "mistral-nemo": 13225,
+    "deepseek-v3": 9365
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "large-dict",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 14856,
+   "tokens": {
+    "o200k_base": 9301,
+    "cl100k_base": 9288,
+    "llama3": 9288,
+    "qwen2.5": 13146,
+    "mistral-nemo": 13225,
+    "deepseek-v3": 9365
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "large-dict",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 14856,
+   "tokens": {
+    "o200k_base": 9301,
+    "cl100k_base": 9288,
+    "llama3": 9288,
+    "qwen2.5": 13146,
+    "mistral-nemo": 13225,
+    "deepseek-v3": 9365
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 13594,
+   "tokens": {
+    "o200k_base": 6891,
+    "cl100k_base": 6882,
+    "llama3": 6882,
+    "qwen2.5": 9015,
+    "mistral-nemo": 9258,
+    "deepseek-v3": 7126
+   }
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 18165,
+   "tokens": {
+    "o200k_base": 8640,
+    "cl100k_base": 8633,
+    "llama3": 8633,
+    "qwen2.5": 10766,
+    "mistral-nemo": 10874,
+    "deepseek-v3": 8742
+   }
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 13721,
+   "tokens": {
+    "o200k_base": 7562,
+    "cl100k_base": 7555,
+    "llama3": 7555,
+    "qwen2.5": 9688,
+    "mistral-nemo": 9767,
+    "deepseek-v3": 7664
+   }
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 100,
+   "format": "csv",
+   "bytes": 10059,
+   "tokens": {
+    "o200k_base": 6074,
+    "cl100k_base": 6067,
+    "llama3": 6067,
+    "qwen2.5": 8200,
+    "mistral-nemo": 8310,
+    "deepseek-v3": 6178
+   }
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 9826,
+   "tokens": {
+    "o200k_base": 5999,
+    "cl100k_base": 5992,
+    "llama3": 5992,
+    "qwen2.5": 8103,
+    "mistral-nemo": 8213,
+    "deepseek-v3": 6103
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 100,
+   "format": "aon",
+   "bytes": 3309,
+   "tokens": {
+    "o200k_base": 1822,
+    "cl100k_base": 1822,
+    "llama3": 1822,
+    "qwen2.5": 2307,
+    "mistral-nemo": 2348,
+    "deepseek-v3": 1838
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 3208,
+   "tokens": {
+    "o200k_base": 1740,
+    "cl100k_base": 1739,
+    "llama3": 1739,
+    "qwen2.5": 2199,
+    "mistral-nemo": 2242,
+    "deepseek-v3": 1756
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 100,
+   "format": "json+aliases",
+   "bytes": 7341,
+   "tokens": {
+    "o200k_base": 2867,
+    "cl100k_base": 2865,
+    "llama3": 2865,
+    "qwen2.5": 3372,
+    "mistral-nemo": 3546,
+    "deepseek-v3": 3013
+   }
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 100,
+   "format": "csv+aliases",
+   "bytes": 3538,
+   "tokens": {
+    "o200k_base": 1893,
+    "cl100k_base": 1893,
+    "llama3": 1893,
+    "qwen2.5": 2400,
+    "mistral-nemo": 2441,
+    "deepseek-v3": 1909
+   }
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 100,
+   "format": "aon-context",
+   "bytes": 2121,
+   "tokens": {
+    "o200k_base": 1045,
+    "cl100k_base": 1045,
+    "llama3": 1045,
+    "qwen2.5": 1231,
+    "mistral-nemo": 1264,
+    "deepseek-v3": 1048
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 100,
+   "format": "json-context",
+   "bytes": 5811,
+   "tokens": {
+    "o200k_base": 1985,
+    "cl100k_base": 1983,
+    "llama3": 1983,
+    "qwen2.5": 2181,
+    "mistral-nemo": 2345,
+    "deepseek-v3": 2118
+   }
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 100,
+   "format": "csv-context",
+   "bytes": 2276,
+   "tokens": {
+    "o200k_base": 1085,
+    "cl100k_base": 1085,
+    "llama3": 1085,
+    "qwen2.5": 1283,
+    "mistral-nemo": 1314,
+    "deepseek-v3": 1087
+   }
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 135531,
+   "tokens": {
+    "o200k_base": 67961,
+    "cl100k_base": 68009,
+    "llama3": 68009,
+    "qwen2.5": 89779,
+    "mistral-nemo": 92002,
+    "deepseek-v3": 69971
+   }
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 180902,
+   "tokens": {
+    "o200k_base": 85310,
+    "cl100k_base": 85360,
+    "llama3": 85360,
+    "qwen2.5": 107130,
+    "mistral-nemo": 108018,
+    "deepseek-v3": 85987
+   }
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 136858,
+   "tokens": {
+    "o200k_base": 74578,
+    "cl100k_base": 74638,
+    "llama3": 74638,
+    "qwen2.5": 96408,
+    "mistral-nemo": 97036,
+    "deepseek-v3": 75240
+   }
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 1000,
+   "format": "csv",
+   "bytes": 100196,
+   "tokens": {
+    "o200k_base": 59758,
+    "cl100k_base": 59808,
+    "llama3": 59808,
+    "qwen2.5": 81578,
+    "mistral-nemo": 82468,
+    "deepseek-v3": 60437
+   }
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 97030,
+   "tokens": {
+    "o200k_base": 58784,
+    "cl100k_base": 58834,
+    "llama3": 58834,
+    "qwen2.5": 80048,
+    "mistral-nemo": 80938,
+    "deepseek-v3": 59463
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 33945,
+   "tokens": {
+    "o200k_base": 17529,
+    "cl100k_base": 17537,
+    "llama3": 17537,
+    "qwen2.5": 24507,
+    "mistral-nemo": 24838,
+    "deepseek-v3": 17624
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 32409,
+   "tokens": {
+    "o200k_base": 16613,
+    "cl100k_base": 16619,
+    "llama3": 16619,
+    "qwen2.5": 23029,
+    "mistral-nemo": 23362,
+    "deepseek-v3": 16707
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 1000,
+   "format": "json+aliases",
+   "bytes": 75110,
+   "tokens": {
+    "o200k_base": 28239,
+    "cl100k_base": 28244,
+    "llama3": 28244,
+    "qwen2.5": 35770,
+    "mistral-nemo": 37434,
+    "deepseek-v3": 29663
+   }
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 1000,
+   "format": "csv+aliases",
+   "bytes": 37107,
+   "tokens": {
+    "o200k_base": 18499,
+    "cl100k_base": 18507,
+    "llama3": 18507,
+    "qwen2.5": 26033,
+    "mistral-nemo": 26364,
+    "deepseek-v3": 18594
+   }
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 1000,
+   "format": "aon-context",
+   "bytes": 21657,
+   "tokens": {
+    "o200k_base": 9749,
+    "cl100k_base": 9749,
+    "llama3": 9749,
+    "qwen2.5": 13666,
+    "mistral-nemo": 13915,
+    "deepseek-v3": 9754
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 1000,
+   "format": "json-context",
+   "bytes": 60080,
+   "tokens": {
+    "o200k_base": 19685,
+    "cl100k_base": 19683,
+    "llama3": 19683,
+    "qwen2.5": 24148,
+    "mistral-nemo": 25726,
+    "deepseek-v3": 21018
+   }
+  },
+  {
+   "dataset": "knowledge-graph",
+   "n": 1000,
+   "format": "csv-context",
+   "bytes": 24745,
+   "tokens": {
+    "o200k_base": 10685,
+    "cl100k_base": 10685,
+    "llama3": 10685,
+    "qwen2.5": 15150,
+    "mistral-nemo": 15395,
+    "deepseek-v3": 10687
+   }
+  },
+  {
+   "dataset": "adversarial",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 2283,
+   "tokens": {
+    "o200k_base": 984,
+    "cl100k_base": 985,
+    "llama3": 985,
+    "qwen2.5": 1069,
+    "mistral-nemo": 1193,
+    "deepseek-v3": 1072
+   }
+  },
+  {
+   "dataset": "adversarial",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 4891,
+   "tokens": {
+    "o200k_base": 1906,
+    "cl100k_base": 1917,
+    "llama3": 1917,
+    "qwen2.5": 2001,
+    "mistral-nemo": 2032,
+    "deepseek-v3": 1932
+   }
+  },
+  {
+   "dataset": "adversarial",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 2705,
+   "tokens": {
+    "o200k_base": 1393,
+    "cl100k_base": 1393,
+    "llama3": 1393,
+    "qwen2.5": 1483,
+    "mistral-nemo": 1514,
+    "deepseek-v3": 1413
+   }
+  },
+  {
+   "dataset": "adversarial",
+   "n": 100,
+   "format": "csv",
+   "bytes": 1019,
+   "tokens": {
+    "o200k_base": 483,
+    "cl100k_base": 494,
+    "llama3": 494,
+    "qwen2.5": 578,
+    "mistral-nemo": 615,
+    "deepseek-v3": 519
+   }
+  },
+  {
+   "dataset": "adversarial",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 856,
+   "tokens": {
+    "o200k_base": 401,
+    "cl100k_base": 397,
+    "llama3": 397,
+    "qwen2.5": 393,
+    "mistral-nemo": 450,
+    "deepseek-v3": 429
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "adversarial",
+   "n": 100,
+   "format": "aon",
+   "bytes": 856,
+   "tokens": {
+    "o200k_base": 401,
+    "cl100k_base": 397,
+    "llama3": 397,
+    "qwen2.5": 393,
+    "mistral-nemo": 450,
+    "deepseek-v3": 429
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "adversarial",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 856,
+   "tokens": {
+    "o200k_base": 401,
+    "cl100k_base": 397,
+    "llama3": 397,
+    "qwen2.5": 393,
+    "mistral-nemo": 450,
+    "deepseek-v3": 429
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "adversarial",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 23179,
+   "tokens": {
+    "o200k_base": 9588,
+    "cl100k_base": 9632,
+    "llama3": 9632,
+    "qwen2.5": 11473,
+    "mistral-nemo": 12669,
+    "deepseek-v3": 10518
+   }
+  },
+  {
+   "dataset": "adversarial",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 49187,
+   "tokens": {
+    "o200k_base": 18864,
+    "cl100k_base": 18973,
+    "llama3": 18973,
+    "qwen2.5": 20814,
+    "mistral-nemo": 21068,
+    "deepseek-v3": 19128
+   }
+  },
+  {
+   "dataset": "adversarial",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 27096,
+   "tokens": {
+    "o200k_base": 13723,
+    "cl100k_base": 13723,
+    "llama3": 13723,
+    "qwen2.5": 15613,
+    "mistral-nemo": 15869,
+    "deepseek-v3": 13938
+   }
+  },
+  {
+   "dataset": "adversarial",
+   "n": 1000,
+   "format": "csv",
+   "bytes": 10569,
+   "tokens": {
+    "o200k_base": 4642,
+    "cl100k_base": 4751,
+    "llama3": 4751,
+    "qwen2.5": 6592,
+    "mistral-nemo": 6892,
+    "deepseek-v3": 4960
+   }
+  },
+  {
+   "dataset": "adversarial",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 7742,
+   "tokens": {
+    "o200k_base": 3681,
+    "cl100k_base": 3664,
+    "llama3": 3664,
+    "qwen2.5": 3617,
+    "mistral-nemo": 4169,
+    "deepseek-v3": 4016
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "adversarial",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 7742,
+   "tokens": {
+    "o200k_base": 3681,
+    "cl100k_base": 3664,
+    "llama3": 3664,
+    "qwen2.5": 3617,
+    "mistral-nemo": 4169,
+    "deepseek-v3": 4016
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "adversarial",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 7742,
+   "tokens": {
+    "o200k_base": 3681,
+    "cl100k_base": 3664,
+    "llama3": 3664,
+    "qwen2.5": 3617,
+    "mistral-nemo": 4169,
+    "deepseek-v3": 4016
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 16195,
+   "tokens": {
+    "o200k_base": 7275,
+    "cl100k_base": 7206,
+    "llama3": 7198,
+    "qwen2.5": 9247,
+    "mistral-nemo": 9618,
+    "deepseek-v3": 7453
+   }
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 21470,
+   "tokens": {
+    "o200k_base": 9282,
+    "cl100k_base": 9215,
+    "llama3": 9207,
+    "qwen2.5": 11256,
+    "mistral-nemo": 11516,
+    "deepseek-v3": 9351
+   }
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 16488,
+   "tokens": {
+    "o200k_base": 8019,
+    "cl100k_base": 7939,
+    "llama3": 7923,
+    "qwen2.5": 9980,
+    "mistral-nemo": 10182,
+    "deepseek-v3": 8080
+   }
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 100,
+   "format": "csv",
+   "bytes": 10349,
+   "tokens": {
+    "o200k_base": 5991,
+    "cl100k_base": 6002,
+    "llama3": 5994,
+    "qwen2.5": 8043,
+    "mistral-nemo": 8118,
+    "deepseek-v3": 6045
+   }
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 9558,
+   "tokens": {
+    "o200k_base": 5600,
+    "cl100k_base": 5612,
+    "llama3": 5604,
+    "qwen2.5": 7564,
+    "mistral-nemo": 7638,
+    "deepseek-v3": 5654
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 100,
+   "format": "aon",
+   "bytes": 6208,
+   "tokens": {
+    "o200k_base": 3451,
+    "cl100k_base": 3471,
+    "llama3": 3463,
+    "qwen2.5": 4505,
+    "mistral-nemo": 4557,
+    "deepseek-v3": 3492
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 4808,
+   "tokens": {
+    "o200k_base": 2670,
+    "cl100k_base": 2770,
+    "llama3": 2758,
+    "qwen2.5": 2928,
+    "mistral-nemo": 3020,
+    "deepseek-v3": 2722
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 100,
+   "format": "json+aliases",
+   "bytes": 12919,
+   "tokens": {
+    "o200k_base": 5222,
+    "cl100k_base": 5161,
+    "llama3": 5153,
+    "qwen2.5": 6284,
+    "mistral-nemo": 6634,
+    "deepseek-v3": 5387
+   }
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 100,
+   "format": "csv+aliases",
+   "bytes": 6997,
+   "tokens": {
+    "o200k_base": 3838,
+    "cl100k_base": 3857,
+    "llama3": 3849,
+    "qwen2.5": 4980,
+    "mistral-nemo": 5034,
+    "deepseek-v3": 3880
+   }
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 100,
+   "format": "aon-context",
+   "bytes": 2598,
+   "tokens": {
+    "o200k_base": 1187,
+    "cl100k_base": 1202,
+    "llama3": 1194,
+    "qwen2.5": 1319,
+    "mistral-nemo": 1353,
+    "deepseek-v3": 1200
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 100,
+   "format": "json-context",
+   "bytes": 9161,
+   "tokens": {
+    "o200k_base": 2901,
+    "cl100k_base": 2834,
+    "llama3": 2826,
+    "qwen2.5": 3032,
+    "mistral-nemo": 3362,
+    "deepseek-v3": 3037
+   }
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 100,
+   "format": "csv-context",
+   "bytes": 3315,
+   "tokens": {
+    "o200k_base": 1538,
+    "cl100k_base": 1551,
+    "llama3": 1543,
+    "qwen2.5": 1749,
+    "mistral-nemo": 1783,
+    "deepseek-v3": 1550
+   }
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 162479,
+   "tokens": {
+    "o200k_base": 72569,
+    "cl100k_base": 71895,
+    "llama3": 71863,
+    "qwen2.5": 93021,
+    "mistral-nemo": 96720,
+    "deepseek-v3": 74290
+   }
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 215094,
+   "tokens": {
+    "o200k_base": 92576,
+    "cl100k_base": 91904,
+    "llama3": 91872,
+    "qwen2.5": 113030,
+    "mistral-nemo": 115628,
+    "deepseek-v3": 93198
+   }
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 165472,
+   "tokens": {
+    "o200k_base": 79952,
+    "cl100k_base": 79213,
+    "llama3": 79048,
+    "qwen2.5": 100339,
+    "mistral-nemo": 102362,
+    "deepseek-v3": 80561
+   }
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 1000,
+   "format": "csv",
+   "bytes": 103713,
+   "tokens": {
+    "o200k_base": 59657,
+    "cl100k_base": 59775,
+    "llama3": 59743,
+    "qwen2.5": 80901,
+    "mistral-nemo": 81589,
+    "deepseek-v3": 60114
+   }
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 94103,
+   "tokens": {
+    "o200k_base": 55486,
+    "cl100k_base": 55605,
+    "llama3": 55573,
+    "qwen2.5": 74843,
+    "mistral-nemo": 75548,
+    "deepseek-v3": 55943
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 61434,
+   "tokens": {
+    "o200k_base": 34413,
+    "cl100k_base": 34484,
+    "llama3": 34452,
+    "qwen2.5": 45525,
+    "mistral-nemo": 46052,
+    "deepseek-v3": 34641
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 47050,
+   "tokens": {
+    "o200k_base": 26426,
+    "cl100k_base": 27313,
+    "llama3": 27239,
+    "qwen2.5": 29761,
+    "mistral-nemo": 30712,
+    "deepseek-v3": 26975
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 1000,
+   "format": "json+aliases",
+   "bytes": 130604,
+   "tokens": {
+    "o200k_base": 52455,
+    "cl100k_base": 51742,
+    "llama3": 51710,
+    "qwen2.5": 64671,
+    "mistral-nemo": 68190,
+    "deepseek-v3": 53953
+   }
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 1000,
+   "format": "csv+aliases",
+   "bytes": 71042,
+   "tokens": {
+    "o200k_base": 38580,
+    "cl100k_base": 38650,
+    "llama3": 38618,
+    "qwen2.5": 51579,
+    "mistral-nemo": 52090,
+    "deepseek-v3": 38809
+   }
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 1000,
+   "format": "aon-context",
+   "bytes": 25695,
+   "tokens": {
+    "o200k_base": 11274,
+    "cl100k_base": 11313,
+    "llama3": 11281,
+    "qwen2.5": 14322,
+    "mistral-nemo": 14654,
+    "deepseek-v3": 11276
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 1000,
+   "format": "json-context",
+   "bytes": 93997,
+   "tokens": {
+    "o200k_base": 29062,
+    "cl100k_base": 28317,
+    "llama3": 28285,
+    "qwen2.5": 33200,
+    "mistral-nemo": 36522,
+    "deepseek-v3": 30334
+   }
+  },
+  {
+   "dataset": "multi-turn-agent",
+   "n": 1000,
+   "format": "csv-context",
+   "bytes": 35231,
+   "tokens": {
+    "o200k_base": 15414,
+    "cl100k_base": 15451,
+    "llama3": 15419,
+    "qwen2.5": 20334,
+    "mistral-nemo": 20648,
+    "deepseek-v3": 15415
+   }
+  },
+  {
+   "dataset": "orders-nested",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 57581,
+   "tokens": {
+    "o200k_base": 18997,
+    "cl100k_base": 18832,
+    "llama3": 18805,
+    "qwen2.5": 22015,
+    "mistral-nemo": 23197,
+    "deepseek-v3": 20720
+   }
+  },
+  {
+   "dataset": "orders-nested",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 103857,
+   "tokens": {
+    "o200k_base": 30681,
+    "cl100k_base": 30848,
+    "llama3": 30821,
+    "qwen2.5": 34031,
+    "mistral-nemo": 34485,
+    "deepseek-v3": 32021
+   }
+  },
+  {
+   "dataset": "orders-nested",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 70468,
+   "tokens": {
+    "o200k_base": 22128,
+    "cl100k_base": 22320,
+    "llama3": 22284,
+    "qwen2.5": 25503,
+    "mistral-nemo": 25895,
+    "deepseek-v3": 23382
+   }
+  },
+  {
+   "dataset": "orders-nested",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 22337,
+   "tokens": {
+    "o200k_base": 9907,
+    "cl100k_base": 9889,
+    "llama3": 9862,
+    "qwen2.5": 12380,
+    "mistral-nemo": 12783,
+    "deepseek-v3": 10413
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "orders-nested",
+   "n": 100,
+   "format": "aon",
+   "bytes": 22337,
+   "tokens": {
+    "o200k_base": 9907,
+    "cl100k_base": 9889,
+    "llama3": 9862,
+    "qwen2.5": 12380,
+    "mistral-nemo": 12783,
+    "deepseek-v3": 10413
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "orders-nested",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 20959,
+   "tokens": {
+    "o200k_base": 9132,
+    "cl100k_base": 9187,
+    "llama3": 9157,
+    "qwen2.5": 10807,
+    "mistral-nemo": 11266,
+    "deepseek-v3": 9666
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "orders-nested",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 576769,
+   "tokens": {
+    "o200k_base": 190226,
+    "cl100k_base": 188454,
+    "llama3": 188194,
+    "qwen2.5": 220294,
+    "mistral-nemo": 232240,
+    "deepseek-v3": 207330
+   }
+  },
+  {
+   "dataset": "orders-nested",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 1041639,
+   "tokens": {
+    "o200k_base": 307501,
+    "cl100k_base": 309032,
+    "llama3": 308772,
+    "qwen2.5": 340872,
+    "mistral-nemo": 345524,
+    "deepseek-v3": 320758
+   }
+  },
+  {
+   "dataset": "orders-nested",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 706539,
+   "tokens": {
+    "o200k_base": 221840,
+    "cl100k_base": 223664,
+    "llama3": 223286,
+    "qwen2.5": 255504,
+    "mistral-nemo": 259398,
+    "deepseek-v3": 234321
+   }
+  },
+  {
+   "dataset": "orders-nested",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 223631,
+   "tokens": {
+    "o200k_base": 100267,
+    "cl100k_base": 99892,
+    "llama3": 99632,
+    "qwen2.5": 125739,
+    "mistral-nemo": 129737,
+    "deepseek-v3": 104952
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "orders-nested",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 223631,
+   "tokens": {
+    "o200k_base": 100267,
+    "cl100k_base": 99892,
+    "llama3": 99632,
+    "qwen2.5": 125739,
+    "mistral-nemo": 129737,
+    "deepseek-v3": 104952
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "orders-nested",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 209613,
+   "tokens": {
+    "o200k_base": 92493,
+    "cl100k_base": 92825,
+    "llama3": 92525,
+    "qwen2.5": 110112,
+    "mistral-nemo": 114532,
+    "deepseek-v3": 97373
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "org-chart",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 17687,
+   "tokens": {
+    "o200k_base": 5502,
+    "cl100k_base": 5419,
+    "llama3": 5412,
+    "qwen2.5": 6056,
+    "mistral-nemo": 6559,
+    "deepseek-v3": 5720
+   }
+  },
+  {
+   "dataset": "org-chart",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 46492,
+   "tokens": {
+    "o200k_base": 9697,
+    "cl100k_base": 9818,
+    "llama3": 9811,
+    "qwen2.5": 10455,
+    "mistral-nemo": 10514,
+    "deepseek-v3": 9832
+   }
+  },
+  {
+   "dataset": "org-chart",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 28351,
+   "tokens": {
+    "o200k_base": 6581,
+    "cl100k_base": 6641,
+    "llama3": 6608,
+    "qwen2.5": 7278,
+    "mistral-nemo": 7279,
+    "deepseek-v3": 6561
+   }
+  },
+  {
+   "dataset": "org-chart",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 8780,
+   "tokens": {
+    "o200k_base": 3433,
+    "cl100k_base": 3544,
+    "llama3": 3537,
+    "qwen2.5": 4178,
+    "mistral-nemo": 4206,
+    "deepseek-v3": 3637
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "org-chart",
+   "n": 100,
+   "format": "aon",
+   "bytes": 8780,
+   "tokens": {
+    "o200k_base": 3433,
+    "cl100k_base": 3544,
+    "llama3": 3537,
+    "qwen2.5": 4178,
+    "mistral-nemo": 4206,
+    "deepseek-v3": 3637
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "org-chart",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 8780,
+   "tokens": {
+    "o200k_base": 3433,
+    "cl100k_base": 3544,
+    "llama3": 3537,
+    "qwen2.5": 4178,
+    "mistral-nemo": 4206,
+    "deepseek-v3": 3637
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "org-chart",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 175878,
+   "tokens": {
+    "o200k_base": 54386,
+    "cl100k_base": 53464,
+    "llama3": 53396,
+    "qwen2.5": 60008,
+    "mistral-nemo": 65072,
+    "deepseek-v3": 56537
+   }
+  },
+  {
+   "dataset": "org-chart",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 464291,
+   "tokens": {
+    "o200k_base": 95941,
+    "cl100k_base": 97004,
+    "llama3": 96936,
+    "qwen2.5": 103548,
+    "mistral-nemo": 104183,
+    "deepseek-v3": 97233
+   }
+  },
+  {
+   "dataset": "org-chart",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 282649,
+   "tokens": {
+    "o200k_base": 65076,
+    "cl100k_base": 65644,
+    "llama3": 65387,
+    "qwen2.5": 72188,
+    "mistral-nemo": 72422,
+    "deepseek-v3": 64910
+   }
+  },
+  {
+   "dataset": "org-chart",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 85135,
+   "tokens": {
+    "o200k_base": 33272,
+    "cl100k_base": 34276,
+    "llama3": 34208,
+    "qwen2.5": 40702,
+    "mistral-nemo": 40937,
+    "deepseek-v3": 35311
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "org-chart",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 85135,
+   "tokens": {
+    "o200k_base": 33272,
+    "cl100k_base": 34276,
+    "llama3": 34208,
+    "qwen2.5": 40702,
+    "mistral-nemo": 40937,
+    "deepseek-v3": 35311
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "org-chart",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 85103,
+   "tokens": {
+    "o200k_base": 33070,
+    "cl100k_base": 34073,
+    "llama3": 34005,
+    "qwen2.5": 40590,
+    "mistral-nemo": 40827,
+    "deepseek-v3": 35109
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "k8s-manifests",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 14552,
+   "tokens": {
+    "o200k_base": 4048,
+    "cl100k_base": 3898,
+    "llama3": 3898,
+    "qwen2.5": 4109,
+    "mistral-nemo": 4481,
+    "deepseek-v3": 4336
+   }
+  },
+  {
+   "dataset": "k8s-manifests",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 36585,
+   "tokens": {
+    "o200k_base": 7603,
+    "cl100k_base": 7578,
+    "llama3": 7578,
+    "qwen2.5": 7789,
+    "mistral-nemo": 7962,
+    "deepseek-v3": 7767
+   }
+  },
+  {
+   "dataset": "k8s-manifests",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 21773,
+   "tokens": {
+    "o200k_base": 4806,
+    "cl100k_base": 4806,
+    "llama3": 4806,
+    "qwen2.5": 5017,
+    "mistral-nemo": 5045,
+    "deepseek-v3": 4875
+   }
+  },
+  {
+   "dataset": "k8s-manifests",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 11308,
+   "tokens": {
+    "o200k_base": 3329,
+    "cl100k_base": 3178,
+    "llama3": 3178,
+    "qwen2.5": 3390,
+    "mistral-nemo": 3730,
+    "deepseek-v3": 3538
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "k8s-manifests",
+   "n": 100,
+   "format": "aon",
+   "bytes": 11308,
+   "tokens": {
+    "o200k_base": 3329,
+    "cl100k_base": 3178,
+    "llama3": 3178,
+    "qwen2.5": 3390,
+    "mistral-nemo": 3730,
+    "deepseek-v3": 3538
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "k8s-manifests",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 11308,
+   "tokens": {
+    "o200k_base": 3329,
+    "cl100k_base": 3178,
+    "llama3": 3178,
+    "qwen2.5": 3390,
+    "mistral-nemo": 3730,
+    "deepseek-v3": 3538
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "k8s-manifests",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 147565,
+   "tokens": {
+    "o200k_base": 41310,
+    "cl100k_base": 39810,
+    "llama3": 39810,
+    "qwen2.5": 42992,
+    "mistral-nemo": 46737,
+    "deepseek-v3": 44203
+   }
+  },
+  {
+   "dataset": "k8s-manifests",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 367823,
+   "tokens": {
+    "o200k_base": 76815,
+    "cl100k_base": 76565,
+    "llama3": 76565,
+    "qwen2.5": 79747,
+    "mistral-nemo": 81493,
+    "deepseek-v3": 78459
+   }
+  },
+  {
+   "dataset": "k8s-manifests",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 219811,
+   "tokens": {
+    "o200k_base": 48903,
+    "cl100k_base": 48903,
+    "llama3": 48903,
+    "qwen2.5": 52085,
+    "mistral-nemo": 52366,
+    "deepseek-v3": 49582
+   }
+  },
+  {
+   "dataset": "k8s-manifests",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 114172,
+   "tokens": {
+    "o200k_base": 33841,
+    "cl100k_base": 32340,
+    "llama3": 32340,
+    "qwen2.5": 35524,
+    "mistral-nemo": 38928,
+    "deepseek-v3": 35924
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "k8s-manifests",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 114172,
+   "tokens": {
+    "o200k_base": 33841,
+    "cl100k_base": 32340,
+    "llama3": 32340,
+    "qwen2.5": 35524,
+    "mistral-nemo": 38928,
+    "deepseek-v3": 35924
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "k8s-manifests",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 114172,
+   "tokens": {
+    "o200k_base": 33841,
+    "cl100k_base": 32340,
+    "llama3": 32340,
+    "qwen2.5": 35524,
+    "mistral-nemo": 38928,
+    "deepseek-v3": 35924
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "geojson",
+   "n": 100,
+   "format": "json-compact",
+   "bytes": 21481,
+   "tokens": {
+    "o200k_base": 6676,
+    "cl100k_base": 6813,
+    "llama3": 6813,
+    "qwen2.5": 9072,
+    "mistral-nemo": 9163,
+    "deepseek-v3": 7015
+   }
+  },
+  {
+   "dataset": "geojson",
+   "n": 100,
+   "format": "json-pretty",
+   "bytes": 41999,
+   "tokens": {
+    "o200k_base": 11778,
+    "cl100k_base": 11959,
+    "llama3": 11959,
+    "qwen2.5": 14218,
+    "mistral-nemo": 14136,
+    "deepseek-v3": 11656
+   }
+  },
+  {
+   "dataset": "geojson",
+   "n": 100,
+   "format": "yaml",
+   "bytes": 28145,
+   "tokens": {
+    "o200k_base": 8702,
+    "cl100k_base": 8702,
+    "llama3": 8702,
+    "qwen2.5": 10961,
+    "mistral-nemo": 10939,
+    "deepseek-v3": 8680
+   }
+  },
+  {
+   "dataset": "geojson",
+   "n": 100,
+   "format": "aon-norefs",
+   "bytes": 15942,
+   "tokens": {
+    "o200k_base": 5258,
+    "cl100k_base": 5494,
+    "llama3": 5494,
+    "qwen2.5": 7556,
+    "mistral-nemo": 7591,
+    "deepseek-v3": 5612
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "geojson",
+   "n": 100,
+   "format": "aon",
+   "bytes": 15942,
+   "tokens": {
+    "o200k_base": 5258,
+    "cl100k_base": 5494,
+    "llama3": 5494,
+    "qwen2.5": 7556,
+    "mistral-nemo": 7591,
+    "deepseek-v3": 5612
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "geojson",
+   "n": 100,
+   "format": "aon-machine",
+   "bytes": 15942,
+   "tokens": {
+    "o200k_base": 5258,
+    "cl100k_base": 5494,
+    "llama3": 5494,
+    "qwen2.5": 7556,
+    "mistral-nemo": 7591,
+    "deepseek-v3": 5612
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "geojson",
+   "n": 1000,
+   "format": "json-compact",
+   "bytes": 215015,
+   "tokens": {
+    "o200k_base": 66447,
+    "cl100k_base": 67771,
+    "llama3": 67771,
+    "qwen2.5": 90994,
+    "mistral-nemo": 92048,
+    "deepseek-v3": 69844
+   }
+  },
+  {
+   "dataset": "geojson",
+   "n": 1000,
+   "format": "json-pretty",
+   "bytes": 419473,
+   "tokens": {
+    "o200k_base": 117251,
+    "cl100k_base": 119026,
+    "llama3": 119026,
+    "qwen2.5": 142249,
+    "mistral-nemo": 141541,
+    "deepseek-v3": 116073
+   }
+  },
+  {
+   "dataset": "geojson",
+   "n": 1000,
+   "format": "yaml",
+   "bytes": 281237,
+   "tokens": {
+    "o200k_base": 86540,
+    "cl100k_base": 86540,
+    "llama3": 86540,
+    "qwen2.5": 109763,
+    "mistral-nemo": 109543,
+    "deepseek-v3": 86320
+   }
+  },
+  {
+   "dataset": "geojson",
+   "n": 1000,
+   "format": "aon-norefs",
+   "bytes": 165053,
+   "tokens": {
+    "o200k_base": 56009,
+    "cl100k_base": 57332,
+    "llama3": 57332,
+    "qwen2.5": 80557,
+    "mistral-nemo": 82063,
+    "deepseek-v3": 59547
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "geojson",
+   "n": 1000,
+   "format": "aon",
+   "bytes": 165053,
+   "tokens": {
+    "o200k_base": 56009,
+    "cl100k_base": 57332,
+    "llama3": 57332,
+    "qwen2.5": 80557,
+    "mistral-nemo": 82063,
+    "deepseek-v3": 59547
+   },
+   "roundtrip": true
+  },
+  {
+   "dataset": "geojson",
+   "n": 1000,
+   "format": "aon-machine",
+   "bytes": 165053,
+   "tokens": {
+    "o200k_base": 56009,
+    "cl100k_base": 57332,
+    "llama3": 57332,
+    "qwen2.5": 80557,
+    "mistral-nemo": 82063,
+    "deepseek-v3": 59547
+   },
+   "roundtrip": true
+  }
+ ]
+}

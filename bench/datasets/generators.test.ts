@@ -17,8 +17,8 @@ test("different seeds give different data", () => {
   }
 });
 
-test("all 24 doc-15 categories exist and produce JSON-safe data", () => {
-  assert.equal(DATASET_NAMES.length, 24);
+test("all 24 doc-15 categories plus 4 nested-document datasets exist and produce JSON-safe data", () => {
+  assert.equal(DATASET_NAMES.length, 28);
   for (const name of DATASET_NAMES) {
     const ds = generate(name, 20, 3);
     assert.deepEqual(JSON.parse(JSON.stringify(ds.data)), ds.data, name);

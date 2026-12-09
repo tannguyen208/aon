@@ -3,10 +3,10 @@
 Releases after `0.1.0-alpha.0` are documented in GitHub Releases, generated from Conventional Commit messages.
 
 ## 0.1.0-alpha.2
-- Sub-tables: arrays of objects inside table cells, `items[]{sku,qty,price:decimal}` with cells like `[S1,2,10.50|S2,1,3.00]`, nestable (ADR-015). Order documents: −30% → −48% tokens vs compact JSON; org chart: −4% → −39%.
+- Sub-tables: arrays of objects inside table cells, `items[]{sku,qty,price:decimal}` with cells like `[S1,2,10.50|S2,1,3.00]`, nestable (ADR-015). E005 at n=1000 vs compact JSON: orders-nested −47.3%, org-chart −38.8%.
 
 ## 0.1.0-alpha.1
-- Nested column groups (`shipping{method,address{city,country=VN}}`) with codecs on leaf columns (ADR-014). Order-document example: −21% → −30% tokens vs compact JSON. Manifests: −9% → −18%.
+- Nested column groups (`shipping{method,address{city,country=VN}}`) with codecs on leaf columns (ADR-014). E005 at n=1000 vs compact JSON: k8s-manifests −18.1%.
 - First release published by GitHub Actions through npm Trusted Publishing (with provenance).
 
 ## 0.1.0-alpha.0

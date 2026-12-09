@@ -14,14 +14,14 @@ Column groups `owner{login,type}` only accepted *flat* objects. Any object neste
 ## Alternatives considered
 - Dotted column names (`shipping.address.city`): ambiguous with keys that contain dots.
 - JSON cells only: repeat keys on every row (the status quo).
-- Tables inside cells for arrays of objects: still open. This is the next step for org-chart-like data.
+- Tables inside cells for arrays of objects: done separately in ADR-015 (sub-tables).
 
-## Evidence (playground examples, o200k, vs compact JSON)
-| example | before | after |
-|---|---|---|
-| order documents | −20% to −21% | −29% to −30% |
-| deployment manifests | −6% to −9% | −13% to −18% |
-| GeoJSON, org chart | unchanged | unchanged (arrays of objects or row-dependent shapes) |
+## Evidence
+E005 (`research/experiments/E005-library-token-study`, n=1000, o200k, vs compact JSON, library 0.1.0-alpha.2):
+- **k8s-manifests: −18.1%.** The `metadata` and `selector` groups nest, and constant leaves take no cells.
+- Datasets dominated by arrays of objects improve mainly through sub-tables (ADR-015).
+
+Earlier figures quoted while developing this feature came from an uncommitted scratch script and are not cited.
 
 ## Consequences
 - Format 0.1 grammar: `group-spec = key "{" spec {"," spec} "}"`, where a spec is a leaf spec or a group. Documents written by 0.1.0-alpha.0 decode unchanged.

@@ -4,7 +4,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import YAML from "../../../bench/node_modules/yaml/dist/index.js";
+import YAML from "yaml";
 import { DATASET_NAMES, generate } from "../../../bench/datasets/generators.ts";
 import { offlineTokenizers } from "../../../bench/tokenizers/index.ts";
 import { decode, encode, planRefs, type Registry } from "./aon-sketch.ts";

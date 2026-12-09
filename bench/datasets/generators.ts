@@ -398,6 +398,138 @@ export const GENERATORS: Record<string, Gen> = {
       data: { projects, tasks },
     };
   },
+
+  // ── deeply nested documents (added for ADR-014/015 evidence; same shapes as the playground examples) ──
+  "orders-nested": (r, n) => {
+    const streets = ["Le Loi", "Nguyen Hue", "Hai Ba Trung", "Vo Van Kiet", "Dien Bien Phu"];
+    const cities = ["Ho Chi Minh City", "Ha Noi", "Da Nang", "Can Tho"];
+    const products = ["Steel anchor bolt", "Bearing pad", "Expansion joint", "Rebar coupler", "Drainage grate"];
+    return {
+      meta: { name: "", shape: "nested" },
+      data: {
+        orders: Array.from({ length: n }, (_, i) => ({
+          id: `ORD-${10001 + i}`,
+          placedAt: iso(T0 + i * 3600000 + r.int(0, 3599) * 1000),
+          customer: { id: r.uuid4(), name: name(r), tier: r.pick(["retail", "contractor", "enterprise"]) },
+          shipping: {
+            method: r.pick(["standard", "express"]),
+            address: { line1: `${r.int(1, 200)} ${r.pick(streets)}`, city: r.pick(cities), country: "VN" },
+          },
+          items: Array.from({ length: r.int(1, 3) }, () => ({
+            sku: `SKU-${String(r.int(1, 60)).padStart(4, "0")}`,
+            name: r.pick(products),
+            qty: r.int(1, 5),
+            unitPrice: fixed(r.int(5000, 250000), 2),
+            attrs: { finish: r.pick(["galvanized", "stainless", "painted"]), grade: r.pick(["A", "B"]) },
+          })),
+          discounts: r.bool(0.3) ? [{ code: "TET2026", amount: fixed(r.int(1000, 20000), 2) }] : [],
+          payment: { method: r.pick(["card", "bank", "cod"]), status: r.pick(["paid", "paid", "pending"]) },
+          note: r.bool(0.15) ? "Deliver to site gate B" : null,
+        })),
+      },
+    };
+  },
+
+  "org-chart": (r, n) => {
+    const roles = ["engineer", "senior engineer", "inspector", "drafter", "surveyor"];
+    const skills = ["AutoCAD", "Revit", "SAP2000", "MIDAS", "Python", "GIS", "BIM"];
+    let left = n;
+    const departments = [];
+    for (let d = 0; left > 0; d++) {
+      const teams = [];
+      for (let t = 0; t < 2 && left > 0; t++) {
+        const size = Math.min(left, r.int(3, 6));
+        left -= size;
+        teams.push({
+          name: `${["Design", "Inspection", "Survey", "Maintenance"][(d + t) % 4]} ${d + 1}.${t + 1}`,
+          lead: name(r),
+          members: Array.from({ length: size }, () => ({
+            name: name(r),
+            role: r.pick(roles),
+            skills: Array.from({ length: r.int(1, 3) }, () => r.pick(skills)),
+            ...(r.bool(0.4) ? { certifications: [{ name: "PE License", expires: `202${r.int(7, 9)}-0${r.int(1, 9)}-01` }] } : {}),
+          })),
+          projects: Array.from({ length: r.int(1, 2) }, (_, p) => ({
+            code: `BR-${100 + d * 10 + t * 2 + p}`,
+            status: r.pick(["active", "on-hold", "done"]),
+            milestones: [
+              { name: "Design review", due: "2026-03-15", done: r.bool(0.7) },
+              { name: "Load test", due: "2026-06-30", done: r.bool(0.3) },
+            ],
+          })),
+        });
+      }
+      departments.push({
+        name: `Division ${d + 1}`,
+        head: { name: name(r), office: r.pick(["HCM", "HN", "DN"]) },
+        budget: fixed(r.int(50000000, 900000000), 2),
+        teams,
+      });
+    }
+    return { meta: { name: "", shape: "nested" }, data: { company: "Delta Bridges JSC", fiscalYear: 2026, departments } };
+  },
+
+  "k8s-manifests": (r, n) => {
+    const apps = ["api", "worker", "scheduler", "gateway", "inspector-ui", "report", "auth", "billing"];
+    const items = Array.from({ length: Math.max(2, Math.ceil(n / 4)) }, (_, i) => {
+      const app = `${apps[i % apps.length]}${i >= apps.length ? `-${Math.floor(i / apps.length) + 1}` : ""}`;
+      return {
+        apiVersion: "apps/v1",
+        kind: "Deployment",
+        metadata: { name: app, namespace: "bridge-monitoring", labels: { app, tier: r.pick(["backend", "frontend"]) } },
+        spec: {
+          replicas: r.int(1, 4),
+          selector: { matchLabels: { app } },
+          template: {
+            metadata: { labels: { app } },
+            spec: {
+              containers: [
+                {
+                  name: app,
+                  image: `registry.example.com/${app}:1.${r.int(0, 9)}.${r.int(0, 20)}`,
+                  ports: [{ containerPort: 8080 }],
+                  env: [
+                    { name: "LOG_LEVEL", value: r.pick(["info", "debug"]) },
+                    { name: "REGION", value: "ap-southeast-1" },
+                  ],
+                  resources: { requests: { cpu: "250m", memory: "256Mi" }, limits: { cpu: "1", memory: `${r.pick([512, 1024])}Mi` } },
+                },
+              ],
+            },
+          },
+        },
+      };
+    });
+    return { meta: { name: "", shape: "nested" }, data: { items } };
+  },
+
+  geojson: (r, n) => {
+    const coord = () => [Number((106.6 + r.int(0, 199999) / 1e6).toFixed(6)), Number((10.7 + r.int(0, 199999) / 1e6).toFixed(6))];
+    return {
+      meta: { name: "", shape: "nested" },
+      data: {
+        type: "FeatureCollection",
+        name: "Bridge B-12 inventory",
+        features: Array.from({ length: n }, (_, i) => {
+          const line = r.bool(0.3);
+          return {
+            type: "Feature",
+            id: `F-${String(i + 1).padStart(3, "0")}`,
+            geometry: line
+              ? { type: "LineString", coordinates: Array.from({ length: r.int(2, 4) }, coord) }
+              : { type: "Point", coordinates: coord() },
+            properties: {
+              name: line ? `Girder line ${i + 1}` : `Pier ${i + 1}`,
+              kind: line ? "girder" : r.pick(["pier", "abutment", "bearing"]),
+              elevation: Number((10 + r.int(-200, 900) / 100).toFixed(2)),
+              inspected: r.bool(0.8),
+              tags: r.bool(0.5) ? ["load-rated"] : [],
+            },
+          };
+        }),
+      },
+    };
+  },
 };
 
 export const DATASET_NAMES = Object.keys(GENERATORS);

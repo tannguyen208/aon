@@ -1,7 +1,7 @@
 # Pre-registration — E003 pilot AI evaluation (AON-004)
 
 Status: **DRAFT. Freeze before the first paid call.** Changes after freezing must be logged in §9 with a reason.
-Harness: `bench/ai-eval/` (commit to be recorded at freeze). The AON emitter is the E002 research sketch until `packages/aon` exists.
+Harness: `bench/ai-eval/` (commit to be recorded at freeze). The AON emitter is the published library `@aon-format/aon` (workspace build); record its version at freeze.
 
 ## 1. Question
 Is AON non-inferior in answer accuracy to the best plain baseline, and does it have a lower cost per correct answer (CPCA)?

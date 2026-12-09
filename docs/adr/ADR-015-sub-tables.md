@@ -24,12 +24,16 @@ After ADR-014, objects nested in table rows lost their repeated keys. Arrays of 
 - Indented child blocks under each row: breaks the one-row-per-line table model and costs indentation tokens (E001).
 - Separate normalized tables with foreign keys: changes the document structure; possible later as an optimizer option.
 
-## Evidence (playground examples, o200k, vs compact JSON)
-| example | 0.1.0-alpha.1 | 0.1.0-alpha.2 |
-|---|---|---|
-| order documents (items, discounts) | −29% to −30% | −45% to −48% |
-| org chart (teams → members → certifications, projects → milestones) | −2% to −4% | −33% to −39% |
-| manifests, GeoJSON | unchanged | unchanged (arrays inside groups; coordinate arrays) |
+## Evidence
+E005 (`research/experiments/E005-library-token-study`, n=1000, o200k, vs compact JSON, library 0.1.0-alpha.2, round-trip exact):
+
+| dataset | aon |
+|---|---:|
+| orders-nested (line items, discounts) | −47.3% |
+| org-chart (teams → members → certifications, projects → milestones) | −38.8% |
+| geojson (coordinate arrays, row-dependent geometry) | −15.7% (sub-tables do not apply) |
+
+Before/after comparisons quoted during development came from an uncommitted scratch script and are not cited.
 
 ## Consequences
 - Grammar: `spec = … | key "[]{" spec {"," spec} "}"`; cell `"[" [row {"|" row}] "]"`.

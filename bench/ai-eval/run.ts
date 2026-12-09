@@ -3,13 +3,15 @@
 //   node ai-eval/run.ts --provider anthropic --model claude-opus-5-5 --estimate --exact   # exact Claude input tokens (needs credentials)
 //   node ai-eval/run.ts --provider anthropic --model claude-opus-5-5 --price-in 4 --price-out 20   # real run (costs money)
 // Options: --datasets a,b --formats f1,f2 --n 100 --questions 50 --trials 3 --seed 42 --concurrency 4 --effort medium --out results/raw/<name>
-// The AON emitter here is the E002 research sketch until packages/aon exists (then switch the import).
+// AON output comes from the published library (workspace package @aon-format/aon; run `npm run build` at the repo root first).
+// planRefs (alias plan for the equal-preprocessing baselines) still comes from the E002 sketch, which uses the same algorithm.
 import { mkdirSync, writeFileSync, appendFileSync } from "node:fs";
 import { join } from "node:path";
 import YAML from "yaml";
 import { getEncoding } from "js-tiktoken";
 import { generate } from "../datasets/generators.ts";
-import { encode as aonEncode, planRefs } from "../../research/experiments/E002-token-study/aon-sketch.ts";
+import { encode as aonEncode } from "@aon-format/aon";
+import { planRefs } from "../../research/experiments/E002-token-study/aon-sketch.ts";
 import { generateQuestions, EVAL_DATASETS, type Question } from "./questions.ts";
 import { grade, type Outcome } from "./grade.ts";
 import { anthropicProvider, anthropicCountTokens, mockProvider, type Provider } from "./providers.ts";
@@ -116,12 +118,10 @@ function render(format: string, data: J): { text: string; primer: string } | nul
         : { text: t, primer: "Each block: table name, header row, data rows. Values like C12 refer to the row whose `ref` is C12." };
     }
     case "aon":
-      return { text: aonEncode(data, { profile: "text", codecs: true, refs: false, types: true }).text, primer: AON_PRIMER };
+      return { text: aonEncode(data, { refs: false }), primer: AON_PRIMER };
     case "aon-refs": {
       const a = aliasText(data);
-      return a === data
-        ? null
-        : { text: aonEncode(data, { profile: "text", codecs: true, refs: true, types: true }).text, primer: AON_PRIMER };
+      return a === data ? null : { text: aonEncode(data), primer: AON_PRIMER };
     }
     default:
       throw new Error(`unknown format ${format}`);

@@ -15,7 +15,7 @@ c3d4e5f6-a7b8-4c9d-8e0f-1a2b3c4d5e6f,Chi,Engineering
 This is real output of `encode()`. Columns where every row has the same value (`active`) or a verified sequence (`joined`, one day apart) take no cells. `decode()` returns the original objects exactly.
 
 ## Why AON
-- **Fewer tokens without loss.** On 24 synthetic datasets measured with 6 tokenizers from 5 families, AON uses **0.64–0.68×** the tokens of the better of compact JSON and CSV (geometric mean, n = 1000). It wins on 23 of 24 datasets and ties on random hex. The high-compression `machine` target reaches **0.48–0.54×**. [Results](research/experiments/E002-token-study/summary.md)
+- **Fewer tokens without loss.** On 24 synthetic datasets measured with 6 tokenizers from 5 families, AON uses **0.64–0.68×** the tokens of the better of compact JSON and CSV (geometric mean, n = 1000). It wins on 23 of 24 datasets and ties on random hex. The high-compression `machine` target reaches **0.48–0.54×**. [Results](research/experiments/E005-library-token-study/summary.md)
 - **Exact round-trip.** Codecs are applied only after every value has been verified. Decimal scale, `-0` and `NaN` are preserved. Key order is preserved.
 - **Reversible references.** Repeated foreign-key UUIDs become short aliases that decode back exactly. An optional context profile keeps ids in a hash-pinned, tenant-scoped registry.
 - **Safe to decode.** Strict grammar, stable error codes, resource limits checked before allocation, no code execution.
