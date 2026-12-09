@@ -240,6 +240,24 @@ describe("spec examples — valid", () => {
     });
   });
 
+  it("E51 a sub-table inside a column group (ADR-016)", () => {
+    expect(decode("apps: @table(2) name,spec{replicas,containers[]{image,port}}\napi,2,[api:1.0,8080|sidecar:2,9090]\nweb,1,[]")).toEqual({
+      apps: [
+        {
+          name: "api",
+          spec: {
+            replicas: 2,
+            containers: [
+              { image: "api:1.0", port: 8080 },
+              { image: "sidecar:2", port: 9090 },
+            ],
+          },
+        },
+        { name: "web", spec: { replicas: 1, containers: [] } },
+      ],
+    });
+  });
+
   it("E12 IEEE specials keep -0 and NaN", () => {
     const v = decode("readings: @table(4) v:f64\n-0\nNaN\nInf\n1.5") as { readings: { v: number }[] };
     expect(Object.is(v.readings[0]!.v, -0)).toBe(true);

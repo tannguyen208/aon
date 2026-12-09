@@ -78,6 +78,7 @@ const value = fc.letrec((tie) => ({
     tie("table"),
     tie("nestedTable"),
     tie("subTable"),
+    tie("groupWithSub"),
   ),
   table: fc
     .integer({ min: 1, max: 6 })
@@ -97,6 +98,22 @@ const value = fc.letrec((tie) => ({
         },
         { requiredKeys: ["id"] },
       ),
+      { minLength: n, maxLength: n },
+    ),
+  ),
+  // Groups that contain arrays of objects (exercises sub-tables inside column groups, ADR-016).
+  groupWithSub: fc.integer({ min: 1, max: 4 }).chain((n) =>
+    fc.array(
+      fc.record({
+        id: leaf,
+        g: fc.record({
+          x: leaf,
+          list: fc.oneof(
+            fc.constant(null),
+            fc.array(fc.dictionary(fc.constantFrom("p", "q"), fc.oneof(leaf, tricky), { minKeys: 1, maxKeys: 2 }), { maxLength: 3 }),
+          ),
+        }),
+      }),
       { minLength: n, maxLength: n },
     ),
   ),

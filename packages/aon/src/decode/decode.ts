@@ -384,7 +384,7 @@ class Decoder {
       // Column group (ADR-014): sub-specs are leaves (with optional type/codec/prefix) or nested groups.
       const sub = this.splitTop(gm[1]!, ",").map((x) => this.spec(x, n, line));
       for (const c of sub)
-        if (c.kind !== "cell" && c.kind !== "gen" && c.kind !== "group")
+        if (c.kind !== "cell" && c.kind !== "gen" && c.kind !== "group" && c.kind !== "subtable")
           this.fail("AON_E_SYNTAX_HEADER", "labels and references are not allowed inside a column group", line);
         else if (c.kind === "cell" && c.keyed) this.fail("AON_E_SYNTAX_HEADER", "@key is not allowed inside a column group", line);
       if (sub.length === 0) this.fail("AON_E_SYNTAX_HEADER", "a column group needs at least one field", line);
@@ -679,6 +679,13 @@ class Decoder {
       }
       if (s.kind === "group") {
         defineProp(g, s.key, this.group(s.sub, cells, cur, row, line));
+        continue;
+      }
+      if (s.kind === "subtable") {
+        // ADR-016: a sub-table inside a column group takes one cell
+        const c = cells[cur.i++]!;
+        if (c === "~") continue;
+        defineProp(g, s.key, c === "null" ? null : this.subtable(s.sub, c, line, 1));
         continue;
       }
       if (s.kind !== "cell") this.fail("AON_E_SYNTAX_HEADER", "invalid field inside a column group", line);

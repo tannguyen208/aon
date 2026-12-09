@@ -6172,15 +6172,15 @@
    "dataset": "k8s-manifests",
    "n": 100,
    "format": "aon-norefs",
-   "bytes": 11308,
+   "bytes": 4350,
    "tokens": {
-    "o200k_base": 3329,
-    "cl100k_base": 3178,
-    "llama3": 3178,
-    "qwen2.5": 3390,
-    "mistral-nemo": 3730,
-    "deepseek-v3": 3538,
-    "gemini:gemini-3.8-flash": 3553
+    "o200k_base": 1705,
+    "cl100k_base": 1680,
+    "llama3": 1680,
+    "qwen2.5": 1892,
+    "mistral-nemo": 1942,
+    "deepseek-v3": 1756,
+    "gemini:gemini-3.8-flash": 1981
    },
    "roundtrip": true
   },
@@ -6188,15 +6188,15 @@
    "dataset": "k8s-manifests",
    "n": 100,
    "format": "aon",
-   "bytes": 11308,
+   "bytes": 4350,
    "tokens": {
-    "o200k_base": 3329,
-    "cl100k_base": 3178,
-    "llama3": 3178,
-    "qwen2.5": 3390,
-    "mistral-nemo": 3730,
-    "deepseek-v3": 3538,
-    "gemini:gemini-3.8-flash": 3553
+    "o200k_base": 1705,
+    "cl100k_base": 1680,
+    "llama3": 1680,
+    "qwen2.5": 1892,
+    "mistral-nemo": 1942,
+    "deepseek-v3": 1756,
+    "gemini:gemini-3.8-flash": 1981
    },
    "roundtrip": true
   },
@@ -6204,15 +6204,15 @@
    "dataset": "k8s-manifests",
    "n": 100,
    "format": "aon-machine",
-   "bytes": 11308,
+   "bytes": 4350,
    "tokens": {
-    "o200k_base": 3329,
-    "cl100k_base": 3178,
-    "llama3": 3178,
-    "qwen2.5": 3390,
-    "mistral-nemo": 3730,
-    "deepseek-v3": 3538,
-    "gemini:gemini-3.8-flash": 3553
+    "o200k_base": 1705,
+    "cl100k_base": 1680,
+    "llama3": 1680,
+    "qwen2.5": 1892,
+    "mistral-nemo": 1942,
+    "deepseek-v3": 1756,
+    "gemini:gemini-3.8-flash": 1981
    },
    "roundtrip": true
   },
@@ -6265,15 +6265,15 @@
    "dataset": "k8s-manifests",
    "n": 1000,
    "format": "aon-norefs",
-   "bytes": 114172,
+   "bytes": 42864,
    "tokens": {
-    "o200k_base": 33841,
-    "cl100k_base": 32340,
-    "llama3": 32340,
-    "qwen2.5": 35524,
-    "mistral-nemo": 38928,
-    "deepseek-v3": 35924,
-    "gemini:gemini-3.8-flash": 37121
+    "o200k_base": 17142,
+    "cl100k_base": 16892,
+    "llama3": 16892,
+    "qwen2.5": 20076,
+    "mistral-nemo": 20547,
+    "deepseek-v3": 17605,
+    "gemini:gemini-3.8-flash": 20924
    },
    "roundtrip": true
   },
@@ -6281,15 +6281,15 @@
    "dataset": "k8s-manifests",
    "n": 1000,
    "format": "aon",
-   "bytes": 114172,
+   "bytes": 42864,
    "tokens": {
-    "o200k_base": 33841,
-    "cl100k_base": 32340,
-    "llama3": 32340,
-    "qwen2.5": 35524,
-    "mistral-nemo": 38928,
-    "deepseek-v3": 35924,
-    "gemini:gemini-3.8-flash": 37121
+    "o200k_base": 17142,
+    "cl100k_base": 16892,
+    "llama3": 16892,
+    "qwen2.5": 20076,
+    "mistral-nemo": 20547,
+    "deepseek-v3": 17605,
+    "gemini:gemini-3.8-flash": 20924
    },
    "roundtrip": true
   },
@@ -6297,15 +6297,15 @@
    "dataset": "k8s-manifests",
    "n": 1000,
    "format": "aon-machine",
-   "bytes": 114172,
+   "bytes": 42864,
    "tokens": {
-    "o200k_base": 33841,
-    "cl100k_base": 32340,
-    "llama3": 32340,
-    "qwen2.5": 35524,
-    "mistral-nemo": 38928,
-    "deepseek-v3": 35924,
-    "gemini:gemini-3.8-flash": 37121
+    "o200k_base": 17142,
+    "cl100k_base": 16892,
+    "llama3": 16892,
+    "qwen2.5": 20076,
+    "mistral-nemo": 20547,
+    "deepseek-v3": 17605,
+    "gemini:gemini-3.8-flash": 20924
    },
    "roundtrip": true
   },

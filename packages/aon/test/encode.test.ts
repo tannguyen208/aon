@@ -93,6 +93,29 @@ describe("encode", () => {
     expect(decode(out)).toEqual(data);
   });
 
+  it("puts sub-tables inside column groups (ADR-016)", () => {
+    const data = {
+      items: ["api", "web", "auth"].map((app, i) => ({
+        kind: "Deployment",
+        metadata: { name: app, labels: { app } },
+        spec: {
+          replicas: i + 1,
+          template: {
+            spec: {
+              containers: [
+                { name: app, image: `r/${app}:1.${i}`, ports: [{ containerPort: 8080 + i }], env: [{ name: "LOG", value: "info" }] },
+              ],
+            },
+          },
+        },
+      })),
+    };
+    const out = encode(data);
+    expect(out).toContain("spec{replicas=seq(1,1),template{spec{containers[]{name,image,ports[]{containerPort},env[]{name,value}}}}}");
+    expect(out).not.toContain('"containerPort"');
+    expect(decode(out)).toEqual(data);
+  });
+
   it("falls back to JSON cells when nested shapes differ between rows", () => {
     const data = { t: [{ g: { a: { b: 1 } } }, { g: { a: 2 } }, { g: { a: { b: 3 } } }] };
     const out = encode(data);

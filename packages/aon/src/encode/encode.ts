@@ -106,15 +106,19 @@ function tableColumns(rows: readonly AONValue[]): string[] | null {
   return order;
 }
 
-/** Shape of a column group: ordered sub-keys, each a leaf (primitive in every row) or a nested group. */
-type GroupShape = { key: string; sub?: GroupShape }[];
+/**
+ * Shape of a column group: ordered sub-keys, each a leaf (primitive in every row), a nested group, or —
+ * only for top-level table groups — a sub-table of arrays of objects (ADR-016).
+ */
+type GroupShape = { key: string; sub?: GroupShape; table?: { spec: string; shape: SubShape } }[];
 const MAX_GROUP_DEPTH = 8;
 
 /**
  * Column-group shape when every value is a non-empty plain object with the same key order, and every
- * sub-value is either primitive in all rows or itself a group (recursively, ADR-014). Otherwise null.
+ * sub-value is primitive in all rows, itself a group (ADR-014), or — when `st` is given — a sub-table
+ * (ADR-016). Without `st` (plain groups inside sub-tables, special-number checks) sub-tables are not allowed.
  */
-function groupShape(vals: readonly (AONValue | undefined)[], depth = 0): GroupShape | null {
+function groupShape(vals: readonly (AONValue | undefined)[], st?: State, depth = 0): GroupShape | null {
   if (depth >= MAX_GROUP_DEPTH || vals.length === 0) return null;
   const first = vals[0];
   if (!isPlainObject(first)) return null;
@@ -125,12 +129,18 @@ function groupShape(vals: readonly (AONValue | undefined)[], depth = 0): GroupSh
   const shape: GroupShape = [];
   for (const k of keys) {
     const child = vals.map((v) => own(v as AONObject, k));
-    if (child.every((x) => isPrimitive(x))) shape.push({ key: k });
-    else {
-      const sub = groupShape(child, depth + 1);
-      if (!sub) return null;
-      shape.push({ key: k, sub });
+    if (child.every((x) => isPrimitive(x))) {
+      shape.push({ key: k });
+      continue;
     }
+    const sub = groupShape(child, st, depth + 1);
+    if (sub) {
+      shape.push({ key: k, sub });
+      continue;
+    }
+    const table = st ? subtableShape(child, st, 1) : null;
+    if (!table) return null;
+    shape.push({ key: k, table });
   }
   return shape;
 }
@@ -150,6 +160,12 @@ function emitGroup(
       const inner = emitGroup(entry.key, child, entry.sub, st);
       parts.push(inner.spec);
       cells.push(...inner.cells);
+      continue;
+    }
+    if (entry.table) {
+      const t = entry.table;
+      parts.push(formatKey(entry.key) + t.spec);
+      cells.push((i) => subtableCell(child[i], t.shape));
       continue;
     }
     const col = analyzeColumn(entry.key, child, { codecs: st.s.codecs, types: st.s.types, machine: st.s.machine, isOwnerId: false });
@@ -292,7 +308,7 @@ function emitTable(rows: AONObject[], cols: string[], head: string, rowDepth: nu
         cells.push((r) => subtableCell(own(r, c), sub.shape));
         continue;
       }
-      const shape = groupShape(vals);
+      const shape = groupShape(vals, st);
       if (shape) {
         const g = emitGroup(c, vals as AONValue[], shape, st);
         specs.push(g.spec);

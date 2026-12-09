@@ -3,6 +3,7 @@
 Releases after `0.1.0-alpha.0` are documented in GitHub Releases, generated from Conventional Commit messages.
 
 ## Unreleased
+- Sub-tables inside column groups (`spec{template{spec{containers[]{…}}}}`, ADR-016). k8s-manifests goes from −18.1% to −58.5% tokens vs compact JSON (E005, n=1000, o200k).
 - Faster decoding: about 31–35% of `JSON.parse` throughput (was about 12%; `bench/perf`). Properties are assigned normally, with `defineProperty` only for `__proto__`, and datetime sequences no longer run a regex per row. Encoding is slightly faster, at about 9–10% of `JSON.stringify` (target 25%, not met yet). Encoder output is unchanged byte for byte.
 
 ## 0.1.0-alpha.2

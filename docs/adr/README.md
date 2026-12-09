@@ -20,3 +20,4 @@ An ADR that affects the format needs a conformance fixture update. A breaking sy
 | [013](ADR-013-codecs-and-max-profile.md) | Structure codecs + aon-max profile | Proposed (tokens: E002; accuracy pending) |
 | [014](ADR-014-nested-column-groups.md) | Nested column groups with leaf codecs | Accepted (0.1.0-alpha.1) |
 | [015](ADR-015-sub-tables.md) | Sub-tables: arrays of objects inside table cells | Accepted (0.1.0-alpha.2) |
+| [016](ADR-016-sub-tables-in-groups.md) | Sub-tables inside column groups | Accepted (0.1.0-alpha.3) |
