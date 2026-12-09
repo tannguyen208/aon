@@ -47,6 +47,32 @@ describe("decoder limits", () => {
       expect(JSON.stringify(v)).toContain("__proto__".slice(0, 2));
     }
   });
+  it("T5 a setter planted on Object.prototype is never triggered by decoding", () => {
+    let hits = 0;
+    Object.defineProperty(Object.prototype, "aonPlanted", {
+      configurable: true,
+      set() {
+        hits++;
+      },
+      get() {
+        return undefined;
+      },
+    });
+    try {
+      for (const d of [
+        "aonPlanted: 1",
+        "t: @table(2) aonPlanted,b\n1,x\n2,y",
+        'j: @json {"aonPlanted":3}',
+        "g: @table(1) a{aonPlanted}\n4",
+      ]) {
+        const v = decode(d) as Record<string, unknown>;
+        expect(JSON.stringify(v)).toContain("aonPlanted");
+      }
+      expect(hits).toBe(0);
+    } finally {
+      delete (Object.prototype as Record<string, unknown>).aonPlanted;
+    }
+  });
   it("T6 duplicate keys are rejected (objects, JSON, keyed tables)", () => {
     expect(code(() => decode("a: 1\na: 2"))).toBe("AON_E_DUPLICATE_KEY");
     expect(code(() => decode('a: @json {"x":1,"x":2}'))).toBe("AON_E_DUPLICATE_KEY");
@@ -93,5 +119,11 @@ describe("encoder input validation", () => {
     expect(code(() => encode({ a: 1n } as never))).toBe("AON_E_UNSUPPORTED_VALUE");
     expect(code(() => encode({ a: new Map() } as never))).toBe("AON_E_UNSUPPORTED_VALUE");
     expect(code(() => encode([1, , 3] as never))).toBe("AON_E_UNSUPPORTED_VALUE");
+  });
+  it("very large tables do not overflow the call stack", () => {
+    const rows = Array.from({ length: 300_000 }, (_, i) => ({ id: (i * 7) % 1000003, name: `n${i % 97}` }));
+    const out = encode({ rows });
+    expect(out.split("\n").length).toBe(300_001);
+    expect((decode(out) as { rows: unknown[] }).rows.length).toBe(300_000);
   });
 });

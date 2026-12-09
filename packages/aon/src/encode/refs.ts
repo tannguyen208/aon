@@ -36,14 +36,24 @@ export function planRefs(root: AONValue, profile: "text" | "context"): RefPlan {
   const fkByName = new Map<string, Map<string, string>>();
   const referenced = new Set<string>();
   for (const [name, rows] of tables) {
-    const cols = new Set(rows.flatMap((r) => Object.keys(r)));
+    const cols = new Set<string>();
+    for (const r of rows) for (const k of Object.keys(r)) cols.add(k);
     for (const col of cols) {
       if (candidates.has(name) && col === "id") continue;
-      const vals = rows.map((r) => own(r, col)).filter((v) => v !== undefined && v !== null);
-      if (vals.length === 0 || !vals.every((v) => typeof v === "string" && idOwner.has(v))) continue;
-      const owners = new Set(vals.map((v) => idOwner.get(v as string)!));
-      if (owners.size !== 1) continue;
-      const owner = [...owners][0]!;
+      // One pass, stopping at the first value that is not an id of the same single owner table.
+      let owner: string | undefined;
+      let ok = true;
+      for (const r of rows) {
+        const v = own(r, col);
+        if (v === undefined || v === null) continue;
+        const o = typeof v === "string" ? idOwner.get(v) : undefined;
+        if (o === undefined || (owner !== undefined && o !== owner)) {
+          ok = false;
+          break;
+        }
+        owner = o;
+      }
+      if (!ok || owner === undefined) continue;
       referenced.add(owner);
       if (!fkByName.has(name)) fkByName.set(name, new Map());
       fkByName.get(name)!.set(col, owner);

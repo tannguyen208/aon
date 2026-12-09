@@ -1,7 +1,7 @@
 // Column codec selection. Every codec is chosen only after EXACT verification over all values — never
 // inferred from samples (AGENTS.md prohibited pattern 3). Unverifiable columns fall back to raw cells.
 import type { AONValue } from "../types.ts";
-import { DECIMAL_RE, ISO_MS_RE, ISO_S_RE, UUID_RE, formatKey, formatScalar } from "../shared/text.ts";
+import { DECIMAL_RE, ISO_MS_RE, ISO_S_RE, UUID_RE, formatKey, formatScalar, isoFromMs } from "../shared/text.ts";
 import { hexToBase64Url, uuidToBase58 } from "../shared/binary.ts";
 
 export interface ColumnPlan {
@@ -20,24 +20,25 @@ export interface ColumnContext {
   isOwnerId: boolean;
 }
 
-const isoFormat = (ms: number, withMs: boolean) => {
-  const s = new Date(ms).toISOString();
-  return withMs ? s : s.length === 24 ? s.slice(0, 19) + "Z" : s.replace(/\.\d{3}Z$/, "Z");
-};
 const stepText = (ms: number) => (ms % 1000 === 0 ? `${ms / 1000}s` : `${ms}ms`);
 const seqArgs = (p: [number, number, number]) => `${p[0]},${p[1]}${p[2] > 1 ? "," + p[2] : ""}`;
 const cellsLength = (cells: string[]) => cells.reduce((s, x) => s + x.length + 1, 0);
 
 /** v_i = a + ⌊i/k⌋·d over all values; returns [a, d, k] or null. */
 export function seqParams(nums: readonly number[]): [number, number, number] | null {
-  if (nums.length < 3) return null;
+  return seqParamsBy(nums.length, (i) => nums[i]!);
+}
+/** seqParams over values produced on demand: stops at the first mismatch without computing the rest. */
+function seqParamsBy(n: number, at: (i: number) => number): [number, number, number] | null {
+  if (n < 3) return null;
+  const a = at(0);
   let k = 1;
-  while (k < nums.length && nums[k] === nums[0]) k++;
-  if (k === nums.length) return null;
-  const a = nums[0]!;
-  const d = nums[k]! - a;
-  for (let i = 0; i < nums.length; i++) if (nums[i] !== a + Math.floor(i / k) * d) return null;
-  if (!Number.isSafeInteger(a + Math.floor((nums.length - 1) / k) * d)) return null;
+  let vk = 0;
+  while (k < n && (vk = at(k)) === a) k++;
+  if (k === n) return null;
+  const d = vk - a;
+  for (let i = 0; i < n; i++) if (at(i) !== a + Math.floor(i / k) * d) return null;
+  if (!Number.isSafeInteger(a + Math.floor((n - 1) / k) * d)) return null;
   return [a, d, k];
 }
 
@@ -61,10 +62,11 @@ export function analyzeColumn(name: string, vals: readonly (AONValue | undefined
 
     if (vals.every((v) => typeof v === "string")) {
       const s = vals as string[];
-      const withMs = s.every((x) => ISO_MS_RE.test(x));
-      if (withMs || s.every((x) => ISO_S_RE.test(x))) {
-        const p = seqParams(s.map((x) => Date.parse(x)));
-        if (p && s.every((x, i) => x === isoFormat(p[0] + Math.floor(i / p[2]) * p[1], withMs)))
+      // Sequence test first (it stops at the first mismatch), then the format checks: same result, less work.
+      const p = seqParamsBy(n, (i) => Date.parse(s[i]!));
+      const withMs = p !== null && s.every((x) => ISO_MS_RE.test(x));
+      if (p && (withMs || s.every((x) => ISO_S_RE.test(x)))) {
+        if (s.every((x, i) => x === isoFromMs(p[0] + Math.floor(i / p[2]) * p[1], withMs)))
           return { spec: `${key}:datetime=seq(${s[0]},${stepText(p[1])}${p[2] > 1 ? "," + p[2] : ""})` };
       }
       for (let period = 2; period <= Math.min(64, Math.floor(n / 2)); period++) {
@@ -148,8 +150,15 @@ function fmtCodec(key: string, s: readonly string[]): ColumnPlan | null {
   while (/\d$/.test(pre)) pre = pre.slice(0, -1);
   while (/^\d/.test(suf)) suf = suf.slice(1);
   if (pre.includes("{") || pre.includes("}") || suf.includes("{") || suf.includes("}")) return null;
-  const mids = s.map((x) => x.slice(pre.length, x.length - suf.length));
-  if (!mids.every((m) => /^\d{1,15}$/.test(m))) return null;
+  // Cheap rejection first: the numeric middles must form a sequence, and that test stops at the first
+  // mismatch. Every check below still runs on success, so the result is the same.
+  if (!seqParamsBy(s.length, (i) => Number(s[i]!.slice(pre.length, s[i]!.length - suf.length)))) return null;
+  const mids: string[] = new Array(s.length);
+  for (let i = 0; i < s.length; i++) {
+    const m = s[i]!.slice(pre.length, s[i]!.length - suf.length);
+    if (!/^\d{1,15}$/.test(m)) return null; // stop at the first non-numeric middle
+    mids[i] = m;
+  }
   const width = mids[0]!.length;
   const padded = mids.every((m) => m.length === width) && mids.some((m) => m.length > 1 && m.startsWith("0"));
   if (!padded && !mids.every((m) => m === String(Number(m)))) return null;

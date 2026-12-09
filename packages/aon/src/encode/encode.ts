@@ -34,24 +34,34 @@ function validateInput(v: unknown, maxDepth: number): void {
   const fail = (code: "AON_E_LIMIT_DEPTH" | "AON_E_UNSUPPORTED_VALUE" | "AON_E_CYCLE", msg: string): never => {
     throw new AONError(code, msg, { path: keys.length ? "/" + keys.join("/") : "" });
   };
-  const special = new WeakMap<object, boolean>();
-  specialCache = special;
-  const walk = (x: unknown, depth: number): boolean => {
-    if (x === null) return false;
+  // Per container: code = 2·L + S, where L is a lower bound on the length of JSON.stringify(container) and S
+  // says whether it holds −0/NaN/±Infinity anywhere inside. Used to skip work that cannot change the output.
+  const info = new WeakMap<object, number>();
+  infoCache = info;
+  // Only property values are ever looked up (emitEntries values, table and group columns); array elements are not
+  // stored, which keeps the WeakMap small. A missing entry only means "compute it", never a different result.
+  const walk = (x: unknown, depth: number, store: boolean): number => {
+    if (x === null) return 8;
     const t = typeof x;
-    if (t === "number") return !Number.isFinite(x as number) || Object.is(x, -0);
-    if (t === "string" || t === "boolean") return false;
+    if (t === "string") return ((x as string).length + 2) * 2;
+    if (t === "number") return !Number.isFinite(x as number) || Object.is(x, -0) ? 3 : 2;
+    if (t === "boolean") return x ? 8 : 10;
     if (depth > maxDepth) fail("AON_E_LIMIT_DEPTH", `input nesting exceeds ${maxDepth}`);
     if (t !== "object") fail("AON_E_UNSUPPORTED_VALUE", `unsupported value of type ${t}`);
     const o = x as object;
     for (let i = 0; i < stack.length; i++) if (stack[i] === o) fail("AON_E_CYCLE", "circular reference");
     stack.push(o);
-    let has = false;
+    let has = 0;
+    let len = 2;
+    let count = 0;
     if (Array.isArray(o)) {
       for (let i = 0; i < o.length; i++) {
         keys.push(i);
         if (!(i in o)) fail("AON_E_UNSUPPORTED_VALUE", "sparse array hole");
-        if (walk(o[i], depth + 1)) has = true;
+        const c = walk(o[i], depth + 1, false);
+        has |= c % 2;
+        len += Math.floor(c / 2);
+        count++;
         keys.pop();
       }
     } else if (isPlainObject(o)) {
@@ -60,17 +70,22 @@ function validateInput(v: unknown, maxDepth: number): void {
         const val = (o as Record<string, unknown>)[k];
         keys.push(k);
         if (val === undefined) fail("AON_E_UNSUPPORTED_VALUE", "undefined value (omit the key instead)");
-        if (walk(val, depth + 1)) has = true;
+        const c = walk(val, depth + 1, true);
+        has |= c % 2;
+        len += Math.floor(c / 2) + k.length + 3; // "key": (escapes only make it longer)
+        count++;
         keys.pop();
       }
     } else {
       fail("AON_E_UNSUPPORTED_VALUE", `unsupported object (${Object.prototype.toString.call(o)}); convert it to plain data first`);
     }
     stack.pop();
-    special.set(o, has);
-    return has;
+    if (count > 1) len += count - 1; // commas
+    const code = len * 2 + has;
+    if (store) info.set(o, code);
+    return code;
   };
-  walk(v, 0);
+  walk(v, 0, false);
 }
 
 /** Table-eligible: non-empty objects, consistent key order, not too sparse. */
@@ -178,7 +193,7 @@ function emitGroup(
     if (entry.sub) {
       const inner = emitGroup(entry.key, child, entry.sub, st);
       parts.push(inner.spec);
-      cells.push(...inner.cells);
+      appendAll(cells, inner.cells);
       continue;
     }
     if (entry.table) {
@@ -317,8 +332,8 @@ function emitTable(rows: AONObject[], cols: string[], head: string, rowDepth: nu
     const fk = fks?.get(c);
     if (fk) {
       specs.push(`${formatKey(c)}:ref(${fk.prefix})`);
-      cells.push((r) => {
-        const v = own(r, c);
+      cells.push((_, i) => {
+        const v = vals[i];
         return v === undefined ? "~" : v === null ? "null" : `${fk.prefix}${fk.index.get(v as string)}`;
       });
       continue;
@@ -327,7 +342,7 @@ function emitTable(rows: AONObject[], cols: string[], head: string, rowDepth: nu
       const sub = subtableShape(vals, st);
       if (sub) {
         specs.push(formatKey(c) + sub.spec);
-        cells.push((r) => subtableCell(own(r, c), sub.shape));
+        cells.push((_, i) => subtableCell(vals[i], sub.shape));
         continue;
       }
       const shape = groupShape(vals, st);
@@ -337,7 +352,10 @@ function emitTable(rows: AONObject[], cols: string[], head: string, rowDepth: nu
         for (const f of g.cells) cells.push((_, i) => f(i));
       } else {
         specs.push(formatKey(c));
-        cells.push((r) => ((v) => (v === undefined ? "~" : isPrimitive(v) ? formatScalar(v, "cell") : JSON.stringify(v)))(own(r, c)));
+        cells.push((_, i) => {
+          const v = vals[i];
+          return v === undefined ? "~" : isPrimitive(v) ? formatScalar(v, "cell") : JSON.stringify(v);
+        });
       }
       continue;
     }
@@ -354,14 +372,23 @@ function emitTable(rows: AONObject[], cols: string[], head: string, rowDepth: nu
       cells.push((_, i) => a[i]!);
     } else if (col.cell) {
       const f = col.cell;
-      cells.push((r) => {
-        const v = own(r, c);
+      cells.push((_, i) => {
+        const v = vals[i];
         return v === undefined ? "~" : f(v);
       });
     }
   }
   out.push(`${head}@table(${rows.length})${specs.length ? " " + specs.join(",") : ""}`);
-  if (cells.length) for (let i = 0; i < rows.length; i++) out.push(indent(rowDepth) + cells.map((f) => f(rows[i]!, i)).join(","));
+  if (cells.length) {
+    const pad = indent(rowDepth);
+    const m = cells.length;
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i]!;
+      let line = pad + cells[0]!(r, i);
+      for (let j = 1; j < m; j++) line += "," + cells[j]!(r, i);
+      out.push(line);
+    }
+  }
 }
 
 function emitArray(arr: AONValue[], head: string, depth: number, st: State, path: string, out: string[], rowDepth: number): void {
@@ -383,7 +410,7 @@ function emitItem(v: AONValue, d: number, st: State, out: string[]): void {
   const sub: string[] = [];
   emitEntries(v as AONObject, d + 1, st, "", sub);
   sub[0] = dash + sub[0]!.slice((d + 1) * 2);
-  out.push(...sub);
+  appendAll(out, sub);
 }
 
 function emitEntries(o: AONObject, d: number, st: State, parentPath: string, out: string[]): void {
@@ -412,24 +439,27 @@ function emitEntries(o: AONObject, d: number, st: State, parentPath: string, out
     }
     const carriesRefs = st.s.refs && (st.plan.owners.has(path) || st.plan.fk.has(path));
     if (st.s.jsonFallback && !carriesRefs && !containsSpecialNumbers(v)) {
-      const alt = head + "@json " + JSON.stringify(v);
-      if (alt.length + 1 < lines.reduce((a, l) => a + l.length + 1, 0)) {
+      const aonLen = lines.reduce((a, l) => a + l.length + 1, 0);
+      // Skip JSON.stringify when even a lower bound on its length shows @json cannot be shorter (same decision).
+      const lb = infoCache?.get(v);
+      const alt = lb !== undefined && head.length + 6 + Math.floor(lb / 2) + 1 >= aonLen ? "" : head + "@json " + JSON.stringify(v);
+      if (alt && alt.length + 1 < aonLen) {
         out.push(alt);
         continue;
       }
     }
-    out.push(...lines);
+    appendAll(out, lines);
   }
 }
 
 /** −0, NaN and ±Infinity cannot be represented inside `@json` (JSON value model). */
 // Filled by validateInput during its single pass: container → whether it holds −0/NaN/±Infinity anywhere inside.
-let specialCache: WeakMap<object, boolean> | null = null;
+let infoCache: WeakMap<object, number> | null = null;
 function containsSpecialNumbers(v: AONValue): boolean {
   if (typeof v === "number") return !Number.isFinite(v) || Object.is(v, -0);
   if (v === null || typeof v !== "object") return false;
-  const cached = specialCache?.get(v);
-  if (cached !== undefined) return cached;
+  const cached = infoCache?.get(v);
+  if (cached !== undefined) return cached % 2 === 1;
   return Array.isArray(v) ? v.some(containsSpecialNumbers) : Object.values(v).some(containsSpecialNumbers);
 }
 
@@ -469,7 +499,18 @@ const header = (nonCore: Set<string>, extra: string[] = []): string[] => {
  */
 export function encode(value: AONValue, options: EncodeOptions = {}): string {
   const { body, st } = run(value, settingsFrom(options, "text", options.refs ?? true), options.maxDepth ?? 64);
-  return [...header(st.nonCore), ...body].join("\n");
+  return joinOutput(header(st.nonCore), body);
+}
+
+/** out.push(...items) without spreading: spreading a very large array overflows the call stack. */
+function appendAll<T>(out: T[], items: readonly T[]): void {
+  for (let i = 0; i < items.length; i++) out.push(items[i]!);
+}
+
+/** header lines + body lines, newline-separated (without copying the body array). */
+function joinOutput(h: string[], body: string[]): string {
+  if (h.length === 0) return body.join("\n");
+  return body.length ? h.join("\n") + "\n" + body.join("\n") : h.join("\n");
 }
 
 /**
@@ -483,5 +524,5 @@ export function encodeContext(value: AONValue, options: ContextEncodeOptions): C
   const head = Object.keys(st.registry).length
     ? header(st.nonCore, ["profile=context", `registry=${registry.id}`, `rhash=${registry.hash}`])
     : header(st.nonCore);
-  return { payload: [...head, ...body].join("\n"), registry };
+  return { payload: joinOutput(head, body), registry };
 }

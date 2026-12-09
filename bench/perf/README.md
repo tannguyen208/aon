@@ -15,13 +15,13 @@ node --cpu-prof --cpu-prof-dir=prof bench/perf/profile.ts orders-nested 1000 enc
 - **Caveat:** numbers depend on the machine; `summary.md` records it. Native JSON is C++ inside V8, and AON is portable TypeScript (ADR-005).
 
 ## Status (2026-12-09, see summary.md)
-- **Decode: about 31–35% of `JSON.parse`** (target ≥ 25%: met). The main gains came from:
-  - assigning properties normally, with `defineProperty` only for `__proto__`;
-  - removing a regex from the per-row datetime sequence.
-- **Encode: about 10–11% of `JSON.stringify`** (target ≥ 25%: **not met**). The time is spread over:
-  - table eligibility checks (`tableColumns`, called again for groups and sub-tables);
-  - input validation;
-  - codec detection per column (`fmt`, `cycle`, `prefix`);
-  - building both the AON form and the `@json` alternative for every subtree.
-
-  Next steps: single-pass column statistics, memoized table analysis, and a cheaper length estimate for the `@json` comparison.
+- **Decode: about 37–41% of `JSON.parse`** (target ≥ 25%: met). Was about 12% before this work. The main gains came from:
+  - plain property assignment, with `defineProperty` kept for keys that exist on `Object.prototype`;
+  - a fast ISO formatter for datetime sequences (`toISOString` runs once per UTC day).
+- **Encode: about 15–16% of `JSON.stringify`** (target ≥ 25%: **not met**). Was about 8% before this work. The main gains came from:
+  - **Skipping `JSON.stringify` for `@json`:** the `@json` alternative is no longer stringified when a lower bound on its length, computed during input validation, already shows it cannot be shorter.
+  - **Lazy checks:** sequence, `fmt` and foreign-key checks stop at the first mismatch.
+  - **Fewer passes:** single-pass table analysis and reuse of formatted cells.
+  - **Fast datetime formatting:** the same ISO formatter as decode.
+- **Remaining cost:** the profile is now flat. Most time goes to per-column codec detection and per-cell quoting checks. Reaching 25% likely needs a column analysis that classifies each value once, plus cell writers without closures.
+- **Bug found and fixed:** tables of about 120k+ rows threw `Maximum call stack size exceeded` (`push(...lines)`). A regression test now covers 300k rows.

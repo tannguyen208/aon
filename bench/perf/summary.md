@@ -6,12 +6,12 @@ MB/s are measured against the JSON size of the same data, so all four columns co
 
 | dataset | n | JSON size | encode MB/s (JSON.stringify) | encode ratio | decode MB/s (JSON.parse) | decode ratio | p95 encode / decode ms |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| users-uuidv4 | 1000 | 193 KB | 60.7 (715.1) | 8% | 192.3 (473.2) | 41% | 3.8 / 1.4 |
-| logs | 10000 | 1106 KB | 70.5 (567.8) | 12% | 212.1 (445.6) | 48% | 17.7 / 6.3 |
-| timeseries | 10000 | 378 KB | 28.4 (380.4) | 7% | 46.5 (334.3) | 14% | 14.2 / 10.2 |
-| nested-api | 1000 | 168 KB | 12.1 (105.8) | 11% | 15.8 (52.4) | 30% | 44.0 / 29.6 |
-| orders-nested | 1000 | 563 KB | 10.1 (109.7) | 9% | 21.6 (45.5) | 48% | 121.9 / 59.6 |
-| org-chart | 1000 | 172 KB | 8.4 (58.2) | 14% | 7.0 (34.8) | 20% | 42.2 / 48.9 |
-| irregular-objects | 1000 | 46 KB | 12.7 (120.8) | 11% | 23.2 (54.2) | 43% | 13.7 / 8.2 |
+| users-uuidv4 | 1000 | 193 KB | 94.2 (704.4) | 13% | 184.3 (482.0) | 38% | 2.6 / 1.3 |
+| logs | 10000 | 1106 KB | 103.4 (549.1) | 19% | 193.2 (453.2) | 43% | 12.2 / 8.8 |
+| timeseries | 10000 | 378 KB | 59.1 (367.4) | 16% | 119.1 (336.4) | 35% | 7.5 / 4.6 |
+| nested-api | 1000 | 168 KB | 77.7 (452.0) | 17% | 92.0 (229.5) | 40% | 2.7 / 2.1 |
+| orders-nested | 1000 | 563 KB | 80.3 (465.2) | 17% | 132.1 (229.1) | 58% | 37.4 / 24.2 |
+| org-chart | 1000 | 172 KB | 17.3 (128.3) | 13% | 13.7 (50.3) | 27% | 34.7 / 44.4 |
+| irregular-objects | 1000 | 46 KB | 11.9 (81.2) | 15% | 13.6 (38.5) | 35% | 11.5 / 9.3 |
 
-Geometric mean ratio — encode: **10%** of JSON.stringify, decode: **32%** of JSON.parse.
+Geometric mean ratio — encode: **16%** of JSON.stringify, decode: **39%** of JSON.parse.

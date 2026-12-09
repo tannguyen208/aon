@@ -17,7 +17,7 @@ AON (codename) is an adaptive, lossless, token-aware, reference-aware serializat
 - Errors: always `AONError` with a code from doc 05 §8. Add new codes only with a spec update.
 - Iterative algorithms for anything driven by input depth. No recursion over untrusted structure.
 - Hot loops: no per-cell closures, no regex with backtracking on unbounded input, no `+=` string building inside nested loops without benchmark evidence.
-- Assign object properties from parsed input with `Object.defineProperty`, never `obj[key] = value`.
+- Assign object properties from parsed input through `defineProp` (`shared/text.ts`), never a bare `obj[key] = value`. It uses `Object.defineProperty` for every key that exists on `Object.prototype` (`__proto__`, or anything planted by pollution), and plain assignment for every other key on fresh `{}` objects (no setter can intercept those).
 
 ## 4. Dependency rules
 - `packages/aon`: **zero runtime dependencies.** Adding one requires an ADR.

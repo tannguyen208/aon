@@ -3,6 +3,10 @@
 Releases after `0.1.0-alpha.0` are documented in GitHub Releases, generated from Conventional Commit messages.
 
 ## Unreleased
+- **Faster encoding** (geometric mean on `bench/perf`, encoder output unchanged byte for byte): about 15–16% of `JSON.stringify` throughput, up from about 10%.
+- **Faster decoding of datetime sequences:** decode is now about 37–41% of `JSON.parse` overall.
+- **Fix:** encoding a table with more than about 120k rows no longer throws `RangeError: Maximum call stack size exceeded`.
+- **Hardening:** decoding never triggers a setter planted on `Object.prototype`. Keys that exist there are always defined with `Object.defineProperty`.
 
 ## 0.1.0-alpha.3
 - Sub-tables inside column groups (`spec{template{spec{containers[]{…}}}}`, ADR-016). k8s-manifests goes from −18.1% to −58.5% tokens vs compact JSON (E005, n=1000, o200k).

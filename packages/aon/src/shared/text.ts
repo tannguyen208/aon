@@ -77,9 +77,39 @@ export const formatKey = (k: string): string => (BAREKEY_RE.test(k) ? k : JSON.s
 
 /** Own-property assignment that never triggers setters (prototype-pollution safe, AGENTS.md §3). */
 export function defineProp(o: Record<string, unknown>, k: string, v: unknown): void {
-  // On a plain object only "__proto__" has an inherited setter (it would change the prototype). Every other key,
-  // including "constructor" and "prototype", becomes an own data property with ordinary assignment — which is
-  // several times faster than Object.defineProperty on the decode hot path.
-  if (k === "__proto__") Object.defineProperty(o, k, { value: v, enumerable: true, writable: true, configurable: true });
+  // `o` is always a fresh `{}` from the decoder. Assignment can only hit a setter (or a read-only property) that
+  // is inherited, i.e. one that exists on Object.prototype: "__proto__", or an accessor added by prototype
+  // pollution elsewhere in the process. Those keys go through defineProperty; any other key cannot be
+  // intercepted, and plain assignment is several times faster on the decode hot path.
+  if (k in Object.prototype) Object.defineProperty(o, k, { value: v, enumerable: true, writable: true, configurable: true });
   else o[k] = v;
+}
+
+// ── fast ISO-8601 formatting for datetime sequences ──
+// Same text as Date#toISOString (optionally without milliseconds), but toISOString runs only when the UTC day
+// changes; the time of day is plain arithmetic. Non-integer or out-of-range input takes the original path,
+// so it formats or throws exactly as before.
+let isoDay = NaN;
+let isoDayPrefix = "";
+const pad2 = (n: number) => (n < 10 ? "0" : "") + n;
+export function isoFromMs(ms: number, withMs: boolean): string {
+  if (!Number.isInteger(ms) || Math.abs(ms) > 8.64e15) {
+    const s = new Date(ms).toISOString();
+    return withMs ? s : s.replace(/\.\d{3}Z$/, "Z");
+  }
+  const day = Math.floor(ms / 86400000);
+  if (day !== isoDay) {
+    const s = new Date(day * 86400000).toISOString();
+    isoDayPrefix = s.slice(0, s.indexOf("T") + 1);
+    isoDay = day;
+  }
+  let r = ms - day * 86400000;
+  const h = Math.floor(r / 3600000);
+  r -= h * 3600000;
+  const m = Math.floor(r / 60000);
+  r -= m * 60000;
+  const sec = Math.floor(r / 1000);
+  const frac = r - sec * 1000;
+  const t = isoDayPrefix + pad2(h) + ":" + pad2(m) + ":" + pad2(sec);
+  return withMs ? t + "." + (frac < 10 ? "00" : frac < 100 ? "0" : "") + frac + "Z" : t + "Z";
 }

@@ -3,7 +3,7 @@
 import { AONError, excerpt, type AONErrorCode } from "../errors.ts";
 import { resolveLimits, type DecodeLimits } from "../limits.ts";
 import type { AONObject, AONValue, ContextDecodeOptions, DecodeOptions, RegistrySnapshot } from "../types.ts";
-import { ISO_MS_RE, KEYENTRY_RE, NUMBER_RE, UUID_RE, defineProp } from "../shared/text.ts";
+import { ISO_MS_RE, KEYENTRY_RE, NUMBER_RE, UUID_RE, defineProp, isoFromMs } from "../shared/text.ts";
 import { parseStrictJSON, scanJSONValue } from "../shared/json.ts";
 import { base64UrlToHex, uuidFromBase58 } from "../shared/binary.ts";
 import { verifyRegistry } from "../registry.ts";
@@ -454,10 +454,7 @@ class Decoder {
       const withMs = ISO_MS_RE.test(start!);
       const stepMs = step!.endsWith("ms") ? Number(step!.slice(0, -2)) : Number(step!.slice(0, -1)) * 1000;
       const f = seqFn([String(Date.parse(start!)), String(stepMs), ...(k ? [k] : [])]);
-      return (i) => {
-        const s = new Date(f(i)).toISOString();
-        return withMs ? s : s.length === 24 ? s.slice(0, 19) + "Z" : s.replace(/\.\d{3}Z$/, "Z");
-      };
+      return (i) => isoFromMs(f(i), withMs);
     }
     if (fn === "seq") return seqFn(this.splitTop(inner, ","));
     if (fn === "cycle") {
