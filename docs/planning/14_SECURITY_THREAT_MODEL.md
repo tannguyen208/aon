@@ -30,6 +30,17 @@ Attackers: a malicious payload author, a malicious tenant in a multi-tenant serv
 | T20 | Supply chain | — | 0 runtime deps; lockfile; provenance-signed npm publish; 2FA; CodeQL | release checklist |
 
 ## 3. Default limits (decoder)
+**Implemented in 0.1 [V]** (`packages/aon/src/limits.ts`):
+- `maxDocumentLength` 16 Mi characters;
+- `maxLineLength` 1 Mi;
+- `maxDepth` 64 (hard ceiling 1000);
+- `maxArrayLength` 1M;
+- `maxTotalValues` 10M;
+- `maxStringLength` 1 Mi;
+- `maxExpandedLength` 64 Mi characters (string data produced by codecs, prefixes and references; this replaces `maxDecodedBytes` / `maxExpansionRatio`).
+
+The other limits below are **targets [T]**, not implemented yet. See `docs/security/REVIEW-2026-12-09.md`.
+
 ```ts
 { maxDocumentBytes: 16_777_216, maxLineLength: 1_048_576, maxDepth: 64, maxArrayLength: 1_000_000,
   maxTotalValues: 10_000_000, maxDecodedBytes: 67_108_864, maxStringLength: 1_048_576, maxKeyLength: 1024,

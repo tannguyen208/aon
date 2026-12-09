@@ -12,16 +12,17 @@
     "bench"
   ],
   "scripts": {
-    "build": "npm run build --workspace @aon-format/aon",
-    "test": "npm run test --workspace @aon-format/aon",
+    "build": "npm run build --workspace @aon-format/aon && npm run build --workspace @aon-format/cli",
+    "test": "npm run test --workspace @aon-format/aon && npm run test --workspace @aon-format/cli",
     "test:bench": "npm test --workspace @aon-format/bench",
-    "test:types": "tsc --noEmit -p packages/aon",
+    "test:types": "tsc --noEmit -p packages/aon && tsc --noEmit -p packages/cli",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check:package": "npm run build && publint packages/aon && attw --pack packages/aon --profile esm-only",
-    "check:deps": "node scripts/check-no-runtime-deps.mjs"
+    "check:package": "npm run build && publint packages/aon && attw --pack packages/aon --profile esm-only && publint packages/cli && attw --pack packages/cli --profile esm-only",
+    "check:deps": "node scripts/check-no-runtime-deps.mjs",
+    "fuzz": "AON_FUZZ_MS=600000 npm exec --workspace @aon-format/aon -- vitest run test/fuzz.test.ts"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",

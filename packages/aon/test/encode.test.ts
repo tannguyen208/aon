@@ -116,6 +116,15 @@ describe("encode", () => {
     expect(decode(out)).toEqual(data);
   });
 
+  it("quotes header-embedded constants and cycle values that contain brackets or quotes (fuzz finding)", () => {
+    for (const s of ["Re)port 1", "a(b", "x]y", "{z", 'q"r', "p|q", "(ok)"]) {
+      const constCol = { t: [0, 1, 2].map((i) => ({ i, c: s, d: "tail" })) };
+      expect(decode(encode(constCol))).toEqual(constCol);
+      const cycleCol = { t: [0, 1, 2, 3].map((i) => ({ i, c: i % 2 ? s : "plain", d: "tail" })) };
+      expect(decode(encode(cycleCol))).toEqual(cycleCol);
+    }
+  });
+
   it("falls back to JSON cells when nested shapes differ between rows", () => {
     const data = { t: [{ g: { a: { b: 1 } } }, { g: { a: 2 } }, { g: { a: { b: 3 } } }] };
     const out = encode(data);

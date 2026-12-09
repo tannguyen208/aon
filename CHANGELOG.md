@@ -4,6 +4,15 @@ Releases after `0.1.0-alpha.0` are documented in GitHub Releases, generated from
 
 ## Unreleased
 
+## 0.1.0-alpha.5
+- **Security (T1), fixed:** a small document could expand to gigabytes of string data through long `fmt` templates, constants, `cycle` values or `prefix=`. A new decoder limit `maxExpandedLength` (default 64 Mi characters) bounds it; exceeding it is `AON_E_LIMIT_TOTAL_VALUES`.
+- **Security (T2), fixed:** `maxDepth` now has a hard ceiling of 1000 (decoder limits and encoder option), so deep input can no longer overflow the call stack when the limit is raised. A larger value is a `TypeError`.
+- **Fix:** constants and `cycle` values in a table header are quoted when they contain brackets, quotes or `|`. Before, a value such as `Re)port 1` produced a header that decoded wrongly. Found by the new mutation fuzzer.
+- **Fix:** a malformed string in `prefix="…"` or a `fmt` template now throws `AONError` instead of a native `SyntaxError`.
+- **New:** decoder mutation fuzzer (`packages/aon/test/fuzz.test.ts`). It runs for 4 s in CI; `AON_FUZZ_MS=600000` runs it for 10 minutes.
+- **New:** CLI package `@aon-format/cli` (`aon encode | decode | validate | stats`). It is not published yet.
+- **Docs:** internal security review (`docs/security/REVIEW-2026-12-09.md`), streaming design (ADR-017, proposed), spec 1.0 readiness gates (doc 23).
+
 ## 0.1.0-alpha.4
 - **Faster encoding** (geometric mean on `bench/perf`, encoder output unchanged byte for byte): about 15–16% of `JSON.stringify` throughput, up from about 10%.
 - **Faster decoding of datetime sequences:** decode is now about 37–41% of `JSON.parse` overall.

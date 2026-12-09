@@ -53,7 +53,7 @@ export function analyzeColumn(name: string, vals: readonly (AONValue | undefined
 
   if (ctx.codecs && allPresent && n >= 2 && !ctx.isOwnerId) {
     const v0 = vals[0]!;
-    if (vals.every((v) => sameValue(v, v0))) return { spec: `${key}=${formatScalar(v0, "cell")}` };
+    if (vals.every((v) => sameValue(v, v0))) return { spec: `${key}=${formatScalar(v0, "spec")}` };
 
     if (vals.every((v) => Number.isSafeInteger(v) && !Object.is(v, -0))) {
       const p = seqParams(vals as number[]);
@@ -75,7 +75,7 @@ export function analyzeColumn(name: string, vals: readonly (AONValue | undefined
           return {
             spec: `${key}=cycle(${s
               .slice(0, period)
-              .map((x) => formatScalar(x, "cell"))
+              .map((x) => formatScalar(x, "spec"))
               .join(",")})`,
           };
       }

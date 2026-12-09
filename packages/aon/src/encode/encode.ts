@@ -1,5 +1,6 @@
 // AON Text encoder (doc 05). Produces canonical, deterministic output for a given (input, options).
 import { AONError } from "../errors.ts";
+import { checkMaxDepth } from "../limits.ts";
 import type { AONObject, AONValue, ContextEncodeOptions, ContextEncodeResult, EncodeOptions } from "../types.ts";
 import { formatKey, formatScalar, isPlainObject, isPrimitive, own } from "../shared/text.ts";
 import { createRegistry } from "../registry.ts";
@@ -498,7 +499,7 @@ const header = (nonCore: Set<string>, extra: string[] = []): string[] => {
  * // Binh
  */
 export function encode(value: AONValue, options: EncodeOptions = {}): string {
-  const { body, st } = run(value, settingsFrom(options, "text", options.refs ?? true), options.maxDepth ?? 64);
+  const { body, st } = run(value, settingsFrom(options, "text", options.refs ?? true), checkMaxDepth(options.maxDepth ?? 64));
   return joinOutput(header(st.nonCore), body);
 }
 
@@ -519,7 +520,7 @@ function joinOutput(h: string[], body: string[]): string {
  */
 export function encodeContext(value: AONValue, options: ContextEncodeOptions): ContextEncodeResult {
   if (!options?.scope?.tenant) throw new TypeError("encodeContext: options.scope.tenant is required");
-  const { body, st } = run(value, settingsFrom(options, "context", true), options.maxDepth ?? 64);
+  const { body, st } = run(value, settingsFrom(options, "context", true), checkMaxDepth(options.maxDepth ?? 64));
   const registry = createRegistry(st.registry, options.scope, options.registryId);
   const head = Object.keys(st.registry).length
     ? header(st.nonCore, ["profile=context", `registry=${registry.id}`, `rhash=${registry.hash}`])

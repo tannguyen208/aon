@@ -1,0 +1,52 @@
+{
+  "name": "@aon-format/cli",
+  "version": "0.1.0-alpha.0",
+  "description": "Command-line tool for AON (Adaptive Object Notation): convert JSON ⇄ AON, validate, compare sizes",
+  "license": "MIT",
+  "type": "module",
+  "author": "AON contributors",
+  "homepage": "https://tannguyen208.github.io/aon/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tannguyen208/aon.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/tannguyen208/aon/issues"
+  },
+  "keywords": [
+    "aon",
+    "cli",
+    "json",
+    "llm",
+    "serialization"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "aon": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@aon-format/aon": "0.1.0-alpha.5"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest run"
+  }
+}

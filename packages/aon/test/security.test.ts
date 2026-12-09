@@ -19,6 +19,20 @@ describe("decoder limits", () => {
       code(() => decode("x: @table(900000) a=1,b=2,c=3,d=4,e=5,f=6,g=7,h=8,i=9,j=10,k=11,l=12", { limits: { maxTotalValues: 1_000_000 } })),
     ).toBe("AON_E_LIMIT_TOTAL_VALUES");
   });
+  it("T1 string expansion through codecs, prefix and constants is bounded (maxExpandedLength)", () => {
+    const big = "x".repeat(100_000);
+    const rows = 2_000; // 0.1 MB of document → 200 M characters without the limit
+    const bombs = [
+      `t: @table(${rows}) c=fmt("${big}{}",seq(1,1))`,
+      `t: @table(${rows}) c="${big}"`,
+      `t: @table(${rows}) c=cycle("${big}","y")`,
+      `t: @table(${rows}) c prefix="${big}"\n` + Array.from({ length: rows }, (_, i) => `a${i}`).join("\n"),
+      `t: @table(${rows}) g{c prefix="${big}"}\n` + Array.from({ length: rows }, (_, i) => `a${i}`).join("\n"),
+    ];
+    for (const d of bombs) expect(code(() => decode(d, { limits: { maxExpandedLength: 10_000_000 } }))).toBe("AON_E_LIMIT_TOTAL_VALUES");
+    // ordinary documents stay far below the default
+    expect(decode(`t: @table(${rows}) c="${"x".repeat(100)}"`)).toBeTruthy();
+  });
   it("T2 deep nesting is bounded (indentation and JSON)", () => {
     const deep = Array.from({ length: 70 }, (_, i) => `${"  ".repeat(i)}k:`).join("\n") + `\n${"  ".repeat(70)}v: 1`;
     expect(code(() => decode(deep))).toBe("AON_E_LIMIT_DEPTH");
@@ -26,6 +40,17 @@ describe("decoder limits", () => {
     const cyc: Record<string, unknown> = {};
     cyc.self = cyc;
     expect(code(() => encode(cyc as never))).toBe("AON_E_CYCLE");
+  });
+  it("T2 maxDepth has a hard ceiling (1000) so deep input never overflows the call stack", () => {
+    expect(() => decode("a: 1", { limits: { maxDepth: 1_000_000 } })).toThrow(TypeError);
+    expect(() => encode({ a: 1 }, { maxDepth: 1_000_000 })).toThrow(TypeError);
+    const N = 1000;
+    let arr: unknown = 1;
+    for (let i = 0; i < N - 1; i++) arr = [arr];
+    let obj: unknown = { x: 1 };
+    for (let i = 0; i < N - 1; i++) obj = { k: obj };
+    for (const v of [arr, obj]) expect(decode(encode(v as never, { maxDepth: N }), { limits: { maxDepth: N } })).toEqual(v);
+    expect(code(() => decode(`j: @json ${"[".repeat(5000)}${"]".repeat(5000)}`, { limits: { maxDepth: N } }))).toBe("AON_E_LIMIT_DEPTH");
   });
   it("T3 document and line size limits", () => {
     expect(code(() => decode("a: " + "x".repeat(200), { limits: { maxLineLength: 100 } }))).toBe("AON_E_LIMIT_LINE_LENGTH");

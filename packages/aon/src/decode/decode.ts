@@ -55,6 +55,8 @@ class Decoder {
   readonly namespaces = new Map<string, readonly string[]>();
   readonly pending: PendingRef[] = [];
   totalValues = 0;
+  /** characters of string values that codecs, prefixes and references add beyond the document text (T1) */
+  expanded = 0;
   context = false;
   headerRegistry?: { id: string; rhash: string };
 
@@ -178,6 +180,19 @@ class Decoder {
     if (n > this.limits.maxArrayLength)
       this.fail("AON_E_LIMIT_ARRAY_LENGTH", `declared count ${n} exceeds maxArrayLength ${this.limits.maxArrayLength}`, line);
     return n;
+  }
+  /** Counts a generated value against maxExpandedLength and returns it (T1: `fmt`/`prefix`/constant bombs). */
+  expand<T>(v: T, line: Line | number): T {
+    if (typeof v === "string") {
+      this.expanded += v.length;
+      if (this.expanded > this.limits.maxExpandedLength)
+        this.fail(
+          "AON_E_LIMIT_TOTAL_VALUES",
+          `codecs, prefixes and references expand beyond maxExpandedLength ${this.limits.maxExpandedLength} characters`,
+          line,
+        );
+    }
+    return v;
   }
   addValues(n: number, line: Line): void {
     this.totalValues += n;
@@ -394,7 +409,7 @@ class Decoder {
     const pm = /^(.*?) prefix=("(?:[^"\\]|\\.)*")$/.exec(rest);
     if (pm) {
       rest = pm[1]!;
-      pre = JSON.parse(pm[2]!) as string;
+      pre = this.quoted(pm[2]!, "AON_E_SYNTAX_HEADER", "prefix", line);
     }
     let type: string | undefined;
     let dict: AONValue[] | undefined;
@@ -465,7 +480,7 @@ class Decoder {
     if (fn === "fmt") {
       const [tpl, sq] = this.splitTop(inner, ",");
       if (!tpl?.startsWith('"') || !sq) invalid('fmt("template",seq(a,d[,k]))');
-      const t = JSON.parse(tpl!) as string;
+      const t = this.quoted(tpl!, "AON_E_CODEC_INVALID", "fmt template", line);
       const holes = t.match(/\{(:0\d{1,2})?\}/g);
       if (!holes || holes.length !== 1) invalid("fmt template needs exactly one {} placeholder");
       const sm = /^seq\((.*)\)$/.exec(sq!);
@@ -539,6 +554,17 @@ class Decoder {
     return (i) => (map.has(i) ? map.get(i)! : dflt);
   }
 
+  /** A JSON string literal from the header; malformed input is an AONError, never a native SyntaxError. */
+  quoted(raw: string, code: AONErrorCode, what: string, line: Line | number): string {
+    try {
+      const v = JSON.parse(raw) as unknown;
+      if (typeof v === "string") return v;
+    } catch {
+      // fall through
+    }
+    return this.fail(code, `invalid ${what} string ${excerpt(raw, 40)}`, line);
+  }
+
   key(raw: string, line: Line): string {
     if (raw.startsWith('"')) {
       try {
@@ -587,8 +613,8 @@ class Decoder {
           continue;
         }
         if (s.kind === "gen") {
-          if (idxKeyedGen === s) rowKeys.push(String(s.gen(i)));
-          else defineProp(o, s.key, s.gen(i));
+          if (idxKeyedGen === s) rowKeys.push(String(this.expand(s.gen(i), rowLine)));
+          else defineProp(o, s.key, this.expand(s.gen(i), rowLine));
           continue;
         }
         if (s.kind === "group") {
@@ -606,7 +632,7 @@ class Decoder {
           if (c !== `${s.prefix}${i + 1}`) this.fail("AON_E_CODEC_INVALID", `label must be ${s.prefix}${i + 1}`, rowLine);
           const ids = this.contextIds(s.prefix, rowLine);
           if (ids[i] === undefined) this.fail("AON_E_ALIAS_UNDEFINED", `registry has no ${c}`, rowLine);
-          defineProp(o, s.key, ids[i]);
+          defineProp(o, s.key, this.expand(ids[i], rowLine));
           continue;
         }
         if (c === "~") continue;
@@ -622,18 +648,18 @@ class Decoder {
         if (s.type === "dict") {
           if (!INT_LIT.test(c) || Number(c) >= s.dict!.length)
             this.fail("AON_E_TYPE", "dict cell must be an index into the dictionary", rowLine);
-          defineProp(o, s.key, s.dict![Number(c)]);
+          defineProp(o, s.key, this.expand(s.dict![Number(c)], rowLine));
           continue;
         }
         if (s.keyed) {
           const k = s.type ? this.typed(c, s.type, rowLine) : c.startsWith('"') ? this.scalar(c, rowLine, "cell") : c;
-          rowKeys.push((s.pre ?? "") + (typeof k === "string" ? k : c));
+          rowKeys.push(this.expand(s.pre ?? "", rowLine) + (typeof k === "string" ? k : c));
           continue;
         }
         if (s.pre !== undefined) {
           const rest = this.scalar(c, rowLine, "cell");
           if (typeof rest !== "string") this.fail("AON_E_TYPE", "prefix column cells must be strings", rowLine);
-          defineProp(o, s.key, s.pre + rest);
+          defineProp(o, s.key, this.expand(s.pre, rowLine) + rest);
           continue;
         }
         defineProp(o, s.key, this.typed(c, s.type, rowLine));
@@ -671,7 +697,7 @@ class Decoder {
     const g: Record<string, unknown> = {};
     for (const s of sub) {
       if (s.kind === "gen") {
-        defineProp(g, s.key, s.gen(row));
+        defineProp(g, s.key, this.expand(s.gen(row), line));
         continue;
       }
       if (s.kind === "group") {
@@ -697,7 +723,7 @@ class Decoder {
       if (s.pre !== undefined) {
         const rest = this.scalar(c, line, "cell");
         if (typeof rest !== "string") this.fail("AON_E_TYPE", "prefix column cells must be strings", line);
-        defineProp(g, s.key, s.pre + rest);
+        defineProp(g, s.key, this.expand(s.pre, line) + rest);
         continue;
       }
       defineProp(g, s.key, this.typed(c, s.type, line));
@@ -870,7 +896,7 @@ class Decoder {
       const ids = this.namespaces.get(m[1]!);
       const id = ids?.[Number(m[2]) - 1];
       if (id === undefined) this.fail("AON_E_ALIAS_UNDEFINED", `alias ${p.alias} is not defined`, p.line);
-      defineProp(p.target, p.key, id);
+      defineProp(p.target, p.key, this.expand(id, p.line));
     }
     return v!;
   }

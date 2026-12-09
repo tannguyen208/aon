@@ -81,3 +81,13 @@ jobs:
             const d = { users: [{ id: 1, name: 'An' }, { id: 2, name: 'Binh' }, { id: 3, name: 'Chi' }] };
             if (JSON.stringify(decode(encode(d))) !== JSON.stringify(d)) process.exit(1);
             console.log('node', process.version, 'ok');"
+      - name: CLI on the oldest supported Node (built from this commit, linked to the core tarball)
+        working-directory: ${{ runner.temp }}
+        run: |
+          npm pack "$GITHUB_WORKSPACE/packages/cli" --pack-destination . >/dev/null
+          npm install ./aon-format-aon-*.tgz ./aon-format-cli-*.tgz
+          echo '{"u":[{"id":1,"n":"An"},{"id":2,"n":"Binh"},{"id":3,"n":"Chi"}]}' > in.json
+          npx aon encode in.json -o x.aon
+          npx aon validate x.aon
+          npx aon decode x.aon --indent 0 | grep -q '"Binh"'
+          echo "cli ok"

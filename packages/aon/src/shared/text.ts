@@ -12,7 +12,8 @@ export const ISO_S_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
 const CONTROL_RE = /[\u0000-\u001f\u007f]/;
 
 /** "sub" = a cell inside a nested sub-table (ADR-015): `|`, brackets and braces are structural there too. */
-export type Position = "value" | "cell" | "item" | "sub";
+/** Where a scalar is written. "spec": inside a table header (`=const`, `cycle(…)`), where brackets and quotes nest. */
+export type Position = "value" | "cell" | "item" | "sub" | "spec";
 
 export const isPlainObject = (v: unknown): v is Record<string, AONValue> =>
   typeof v === "object" &&
@@ -39,6 +40,7 @@ export function formatString(s: string, pos: Position, delim = ","): string {
       CONTROL_RE.test(s) ||
       (pos === "cell" && s.includes(delim)) ||
       (pos === "sub" && /[,|[\]{}"]/.test(s)) ||
+      (pos === "spec" && /[,|()[\]{}"]/.test(s)) ||
       (pos === "item" && KEYENTRY_RE.test(s));
     return needs ? JSON.stringify(s) : s;
   }
@@ -55,6 +57,7 @@ export function formatString(s: string, pos: Position, delim = ","): string {
     CONTROL_RE.test(s) ||
     (pos === "cell" && s.includes(delim)) ||
     (pos === "sub" && /[,|[\]{}"]/.test(s)) ||
+    (pos === "spec" && /[,|()[\]{}"]/.test(s)) ||
     (pos === "item" && KEYENTRY_RE.test(s));
   return needsQuotes ? JSON.stringify(s) : s;
 }

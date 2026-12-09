@@ -7,14 +7,15 @@ Priorities: P0 foundation · P1 initial release · P2 optimization · P3 optiona
 The owner chose to ship a library alpha before gate G0 (note in docs/adr/README.md). Done so far:
 - **Phase 0:** research (01/02), token studies E001, E002 and **E005** (library, 28 datasets, 6 tokenizers), seeded dataset generators, offline tokenizer adapters, AI evaluation harness with tests, PREREG draft.
 - **Phase 1–2 (alpha scope):**
-  - `@aon-format/aon` 0.1.0-alpha.4 on npm (encoder, strict bounded decoder, references, context profile, codecs, nested groups, sub-tables, sub-tables inside groups; decode ≈ 37–41% / encode ≈ 15–16% of native JSON throughput);
-  - 169 tests (spec examples, property, security);
+  - `@aon-format/aon` 0.1.0-alpha.5 on npm (encoder, strict bounded decoder, references, context profile, codecs, nested groups, sub-tables, sub-tables inside groups; decode ≈ 37–41% / encode ≈ 15–16% of native JSON throughput);
+  - 180 library tests (spec examples, property, security, decoder mutation fuzzing) and 9 CLI tests;
+  - CLI `packages/cli` (not yet published), internal security review (`docs/security/REVIEW-2026-12-09.md`), throughput benchmark `bench/perf`;
   - CI, Release through npm Trusted Publishing with provenance, GitHub Pages website and playground.
 - **Not done yet:**
   - **E003 accuracy pilot and E004 grammar ablation (G0 evidence)**;
-  - Claude/Gemini token counts;
-  - performance benchmarks;
-  - streaming, CLI, spec 1.0, external security review.
+  - Claude token counts (Gemini done in E005);
+  - encode throughput target (≥ 25%);
+  - streaming (ADR-017 proposed), spec 1.0 (gates in doc 23), external security review.
 
 ## Parallel execution lanes
 | Lane | Owns | Tasks |

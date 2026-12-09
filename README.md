@@ -24,6 +24,7 @@ This is real output of `encode()`. Columns where every row has the same value (`
 | Path | Description |
 |---|---|
 | [`packages/aon`](packages/aon) | `@aon-format/aon`: the library (zero runtime dependencies) |
+| [`packages/cli`](packages/cli) | `@aon-format/cli`: the `aon` command (encode, decode, validate, stats); not yet on npm |
 | [`site`](site) · [`playground`](playground) | Website: home / get started and the browser playground. `node site/build.mjs` → static site in `site/dist/` |
 | [`bench`](bench) | Dataset generators, tokenizer adapters, AI evaluation harness (private) |
 | [`research`](research) | Disposable experiments (E001, E002) with reproducible results |
@@ -61,7 +62,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and the agent rules in [AGENTS.md](AGENTS
 - [x] Phase 0: research, standalone grammar, token study (E001/E002), evaluation harness
 - [x] Library alpha: encoder/decoder, codecs, references, context profile, limits
 - [ ] Accuracy pilot (E003) and grammar ablation (E004). Medium codecs that cost accuracy move to the `machine` target.
-- [ ] Spec 1.0, CLI, streaming, docs site
+- [x] Docs site and playground; CLI (`packages/cli`); internal security review ([report](docs/security/REVIEW-2026-12-09.md))
+- [ ] Streaming ([ADR-017](docs/adr/ADR-017-streaming.md), proposed)
+- [ ] Spec 1.0: see the gates in [doc 23](docs/planning/23_SPEC_1_0_READINESS.md)
 
 ## License
 [MIT](LICENSE)

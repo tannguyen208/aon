@@ -140,6 +140,7 @@ The tags are `%uuid(…)`, `%dec(…)`, `%big(…)`, `%f64(NaN|Inf|-Inf)`, `%dt(
 4. **Semantic validation, before any allocation:**
    - every declared count ≤ `maxArrayLength`;
    - the sum of all counts plus codec expansions ≤ `maxTotalValues`;
+   - the total characters of string values not written out in the document (codec values, `prefix=`, dictionary entries, alias and registry references) ≤ `maxExpandedLength` (default 64 Mi), else `AON_E_LIMIT_TOTAL_VALUES`;
    - row and cell counts match;
    - codec rules hold;
    - every alias namespace is defined and every alias resolves;
