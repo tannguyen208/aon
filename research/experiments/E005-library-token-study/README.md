@@ -2,7 +2,7 @@
 
 `run.ts` repeats the E002 study with the real library (`@aon-format/aon`, workspace build) instead of the research sketch. It also covers 4 nested-document datasets added for ADR-014/015 evidence.
 
-Run from the repo root: `npm run build && node research/experiments/E005-library-token-study/run.ts --n 100,1000`. This writes `results.json` (every row) and `summary.md` (generated tables). It needs `node bench/tokenizers/fetch-vendor.ts` once.
+Run from the repo root: `npm run build && node research/experiments/E005-library-token-study/run.ts --n 100,1000 [--gemini gemini-3.8-flash]`. The Gemini option needs `GEMINI_API_KEY` in `bench/.env`; counting is free. This writes `results.json` (every row) and `summary.md` (generated tables). It needs `node bench/tokenizers/fetch-vendor.ts` once.
 
 ## What is compared (AGENTS.md B2/B3)
 - **`aon-norefs`:** syntax and codecs only, against the best plain baseline min(compact JSON, CSV).
@@ -16,6 +16,9 @@ Every AON output is decoded again and compared exactly with the input.
 - **Round-trip:** 0 failures (28 datasets × 2 sizes × 4 AON variants).
 - **Original 24 datasets, n=1000, geometric mean of `aon-norefs` / min(compact JSON, CSV):** 0.636–0.677, with 23/24 wins. This confirms the E002 sketch figures for the library.
 - **Machine target:** 0.478–0.538.
+- **Gemini (exact, `countTokens` API, `gemini-3.8-flash`, added 2026-12-09 with `--gemini gemini-3.8-flash`):** 0.639× the best plain baseline, 0.502× compact JSON, 23/24 wins, machine target 0.477×.
+  - Gemini needs 1.29× the o200k tokens for the UUID-heavy users table (JSON) and 1.48× for random hex, so table and codec savings are larger on Gemini (timeseries −80.2%, boolean −49.5%).
+  - Savings on nested documents are a little smaller (orders-nested −41.8%, org-chart −31.9%).
 - **Fallback check:** no dataset exceeds compact JSON + 1% on any tokenizer.
 - **References vs equally preprocessed baselines (o200k):** relational-fk −1.1%, knowledge-graph −5.2%, multi-turn-agent −10.8%.
 - **Context profile vs equally preprocessed baselines (o200k):** −3.0%, −8.8%, −26.9%.

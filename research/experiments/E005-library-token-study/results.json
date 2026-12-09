@@ -10,7 +10,8 @@
   "llama3",
   "qwen2.5",
   "mistral-nemo",
-  "deepseek-v3"
+  "deepseek-v3",
+  "gemini:gemini-3.8-flash"
  ],
  "library": "@aon-format/aon (workspace build)",
  "node": "v24.22.1",
@@ -27,7 +28,8 @@
     "llama3": 7309,
     "qwen2.5": 9100,
     "mistral-nemo": 9360,
-    "deepseek-v3": 7558
+    "deepseek-v3": 7558,
+    "gemini:gemini-3.8-flash": 9305
    }
   },
   {
@@ -41,7 +43,8 @@
     "llama3": 10014,
     "qwen2.5": 11805,
     "mistral-nemo": 11965,
-    "deepseek-v3": 10162
+    "deepseek-v3": 10162,
+    "gemini:gemini-3.8-flash": 13013
    }
   },
   {
@@ -55,7 +58,8 @@
     "llama3": 8373,
     "qwen2.5": 10179,
     "mistral-nemo": 10164,
-    "deepseek-v3": 8511
+    "deepseek-v3": 8511,
+    "gemini:gemini-3.8-flash": 10405
    }
   },
   {
@@ -69,7 +73,8 @@
     "llama3": 5364,
     "qwen2.5": 7155,
     "mistral-nemo": 7231,
-    "deepseek-v3": 5690
+    "deepseek-v3": 5690,
+    "gemini:gemini-3.8-flash": 7619
    }
   },
   {
@@ -83,7 +88,8 @@
     "llama3": 4591,
     "qwen2.5": 6094,
     "mistral-nemo": 6170,
-    "deepseek-v3": 4617
+    "deepseek-v3": 4617,
+    "gemini:gemini-3.8-flash": 6160
    },
    "roundtrip": true
   },
@@ -98,7 +104,8 @@
     "llama3": 4591,
     "qwen2.5": 6094,
     "mistral-nemo": 6170,
-    "deepseek-v3": 4617
+    "deepseek-v3": 4617,
+    "gemini:gemini-3.8-flash": 6160
    },
    "roundtrip": true
   },
@@ -113,7 +120,8 @@
     "llama3": 3887,
     "qwen2.5": 4532,
     "mistral-nemo": 4640,
-    "deepseek-v3": 3853
+    "deepseek-v3": 3853,
+    "gemini:gemini-3.8-flash": 4382
    },
    "roundtrip": true
   },
@@ -128,7 +136,8 @@
     "llama3": 2530,
     "qwen2.5": 3223,
     "mistral-nemo": 3284,
-    "deepseek-v3": 2534
+    "deepseek-v3": 2534,
+    "gemini:gemini-3.8-flash": 3199
    },
    "roundtrip": true
   },
@@ -143,7 +152,8 @@
     "llama3": 5214,
     "qwen2.5": 6189,
     "mistral-nemo": 6432,
-    "deepseek-v3": 5440
+    "deepseek-v3": 5440,
+    "gemini:gemini-3.8-flash": 6303
    }
   },
   {
@@ -157,7 +167,8 @@
     "llama3": 3269,
     "qwen2.5": 4244,
     "mistral-nemo": 4303,
-    "deepseek-v3": 3572
+    "deepseek-v3": 3572,
+    "gemini:gemini-3.8-flash": 4617
    }
   },
   {
@@ -171,7 +182,8 @@
     "llama3": 72956,
     "qwen2.5": 91725,
     "mistral-nemo": 94171,
-    "deepseek-v3": 75296
+    "deepseek-v3": 75296,
+    "gemini:gemini-3.8-flash": 93815
    }
   },
   {
@@ -185,7 +197,8 @@
     "llama3": 99961,
     "qwen2.5": 118730,
     "mistral-nemo": 120176,
-    "deepseek-v3": 101300
+    "deepseek-v3": 101300,
+    "gemini:gemini-3.8-flash": 130823
    }
   },
   {
@@ -199,7 +212,8 @@
     "llama3": 83728,
     "qwen2.5": 102625,
     "mistral-nemo": 102449,
-    "deepseek-v3": 85052
+    "deepseek-v3": 85052,
+    "gemini:gemini-3.8-flash": 104955
    }
   },
   {
@@ -213,7 +227,8 @@
     "llama3": 53478,
     "qwen2.5": 72247,
     "mistral-nemo": 72789,
-    "deepseek-v3": 56666
+    "deepseek-v3": 56666,
+    "gemini:gemini-3.8-flash": 76829
    }
   },
   {
@@ -227,7 +242,8 @@
     "llama3": 45505,
     "qwen2.5": 60386,
     "mistral-nemo": 60928,
-    "deepseek-v3": 45693
+    "deepseek-v3": 45693,
+    "gemini:gemini-3.8-flash": 60970
    },
    "roundtrip": true
   },
@@ -242,7 +258,8 @@
     "llama3": 45505,
     "qwen2.5": 60386,
     "mistral-nemo": 60928,
-    "deepseek-v3": 45693
+    "deepseek-v3": 45693,
+    "gemini:gemini-3.8-flash": 60970
    },
    "roundtrip": true
   },
@@ -257,7 +274,8 @@
     "llama3": 38604,
     "qwen2.5": 45107,
     "mistral-nemo": 46011,
-    "deepseek-v3": 38247
+    "deepseek-v3": 38247,
+    "gemini:gemini-3.8-flash": 43476
    },
    "roundtrip": true
   },
@@ -272,7 +290,8 @@
     "llama3": 24688,
     "qwen2.5": 32529,
     "mistral-nemo": 32890,
-    "deepseek-v3": 24665
+    "deepseek-v3": 24665,
+    "gemini:gemini-3.8-flash": 32112
    },
    "roundtrip": true
   },
@@ -287,7 +306,8 @@
     "llama3": 52103,
     "qwen2.5": 63826,
     "mistral-nemo": 66087,
-    "deepseek-v3": 54229
+    "deepseek-v3": 54229,
+    "gemini:gemini-3.8-flash": 64910
    }
   },
   {
@@ -301,7 +321,8 @@
     "llama3": 32625,
     "qwen2.5": 44348,
     "mistral-nemo": 44705,
-    "deepseek-v3": 35599
+    "deepseek-v3": 35599,
+    "gemini:gemini-3.8-flash": 47924
    }
   },
   {
@@ -315,7 +336,8 @@
     "llama3": 7058,
     "qwen2.5": 8973,
     "mistral-nemo": 9221,
-    "deepseek-v3": 7303
+    "deepseek-v3": 7303,
+    "gemini:gemini-3.8-flash": 9238
    }
   },
   {
@@ -329,7 +351,8 @@
     "llama3": 9763,
     "qwen2.5": 11678,
     "mistral-nemo": 11826,
-    "deepseek-v3": 9907
+    "deepseek-v3": 9907,
+    "gemini:gemini-3.8-flash": 12946
    }
   },
   {
@@ -343,7 +366,8 @@
     "llama3": 8174,
     "qwen2.5": 10098,
     "mistral-nemo": 10081,
-    "deepseek-v3": 8306
+    "deepseek-v3": 8306,
+    "gemini:gemini-3.8-flash": 10392
    }
   },
   {
@@ -357,7 +381,8 @@
     "llama3": 5122,
     "qwen2.5": 7037,
     "mistral-nemo": 7099,
-    "deepseek-v3": 5449
+    "deepseek-v3": 5449,
+    "gemini:gemini-3.8-flash": 7552
    }
   },
   {
@@ -371,7 +396,8 @@
     "llama3": 4349,
     "qwen2.5": 5976,
     "mistral-nemo": 6038,
-    "deepseek-v3": 4376
+    "deepseek-v3": 4376,
+    "gemini:gemini-3.8-flash": 6093
    },
    "roundtrip": true
   },
@@ -386,7 +412,8 @@
     "llama3": 4349,
     "qwen2.5": 5976,
     "mistral-nemo": 6038,
-    "deepseek-v3": 4376
+    "deepseek-v3": 4376,
+    "gemini:gemini-3.8-flash": 6093
    },
    "roundtrip": true
   },
@@ -401,7 +428,8 @@
     "llama3": 3729,
     "qwen2.5": 4374,
     "mistral-nemo": 4463,
-    "deepseek-v3": 3700
+    "deepseek-v3": 3700,
+    "gemini:gemini-3.8-flash": 4238
    },
    "roundtrip": true
   },
@@ -416,7 +444,8 @@
     "llama3": 2520,
     "qwen2.5": 3226,
     "mistral-nemo": 3271,
-    "deepseek-v3": 2527
+    "deepseek-v3": 2527,
+    "gemini:gemini-3.8-flash": 3192
    },
    "roundtrip": true
   },
@@ -431,7 +460,8 @@
     "llama3": 5195,
     "qwen2.5": 6179,
     "mistral-nemo": 6408,
-    "deepseek-v3": 5419
+    "deepseek-v3": 5419,
+    "gemini:gemini-3.8-flash": 6290
    }
   },
   {
@@ -445,7 +475,8 @@
     "llama3": 3259,
     "qwen2.5": 4243,
     "mistral-nemo": 4286,
-    "deepseek-v3": 3565
+    "deepseek-v3": 3565,
+    "gemini:gemini-3.8-flash": 4604
    }
   },
   {
@@ -459,7 +490,8 @@
     "llama3": 70735,
     "qwen2.5": 91072,
     "mistral-nemo": 93486,
-    "deepseek-v3": 73047
+    "deepseek-v3": 73047,
+    "gemini:gemini-3.8-flash": 93537
    }
   },
   {
@@ -473,7 +505,8 @@
     "llama3": 97740,
     "qwen2.5": 118077,
     "mistral-nemo": 119491,
-    "deepseek-v3": 99051
+    "deepseek-v3": 99051,
+    "gemini:gemini-3.8-flash": 130545
    }
   },
   {
@@ -487,7 +520,8 @@
     "llama3": 81885,
     "qwen2.5": 102358,
     "mistral-nemo": 102139,
-    "deepseek-v3": 83168
+    "deepseek-v3": 83168,
+    "gemini:gemini-3.8-flash": 105012
    }
   },
   {
@@ -501,7 +535,8 @@
     "llama3": 51264,
     "qwen2.5": 71601,
     "mistral-nemo": 72112,
-    "deepseek-v3": 54407
+    "deepseek-v3": 54407,
+    "gemini:gemini-3.8-flash": 76551
    }
   },
   {
@@ -515,7 +550,8 @@
     "llama3": 43291,
     "qwen2.5": 59740,
     "mistral-nemo": 60251,
-    "deepseek-v3": 43434
+    "deepseek-v3": 43434,
+    "gemini:gemini-3.8-flash": 60692
    },
    "roundtrip": true
   },
@@ -530,7 +566,8 @@
     "llama3": 43291,
     "qwen2.5": 59740,
     "mistral-nemo": 60251,
-    "deepseek-v3": 43434
+    "deepseek-v3": 43434,
+    "gemini:gemini-3.8-flash": 60692
    },
    "roundtrip": true
   },
@@ -545,7 +582,8 @@
     "llama3": 36840,
     "qwen2.5": 43169,
     "mistral-nemo": 43997,
-    "deepseek-v3": 36584
+    "deepseek-v3": 36584,
+    "gemini:gemini-3.8-flash": 41873
    },
    "roundtrip": true
   },
@@ -560,7 +598,8 @@
     "llama3": 24633,
     "qwen2.5": 32480,
     "mistral-nemo": 32860,
-    "deepseek-v3": 24625
+    "deepseek-v3": 24625,
+    "gemini:gemini-3.8-flash": 32111
    },
    "roundtrip": true
   },
@@ -575,7 +614,8 @@
     "llama3": 52045,
     "qwen2.5": 63770,
     "mistral-nemo": 66051,
-    "deepseek-v3": 54205
+    "deepseek-v3": 54205,
+    "gemini:gemini-3.8-flash": 64911
    }
   },
   {
@@ -589,7 +629,8 @@
     "llama3": 32574,
     "qwen2.5": 44299,
     "mistral-nemo": 44677,
-    "deepseek-v3": 35565
+    "deepseek-v3": 35565,
+    "gemini:gemini-3.8-flash": 47925
    }
   },
   {
@@ -603,7 +644,8 @@
     "llama3": 9590,
     "qwen2.5": 12651,
     "mistral-nemo": 13091,
-    "deepseek-v3": 10128
+    "deepseek-v3": 10128,
+    "gemini:gemini-3.8-flash": 13041
    }
   },
   {
@@ -617,7 +659,8 @@
     "llama3": 11893,
     "qwen2.5": 14954,
     "mistral-nemo": 15262,
-    "deepseek-v3": 12300
+    "deepseek-v3": 12300,
+    "gemini:gemini-3.8-flash": 16201
    }
   },
   {
@@ -631,7 +674,8 @@
     "llama3": 10629,
     "qwen2.5": 13694,
     "mistral-nemo": 13962,
-    "deepseek-v3": 11020
+    "deepseek-v3": 11020,
+    "gemini:gemini-3.8-flash": 14083
    }
   },
   {
@@ -645,7 +689,8 @@
     "llama3": 8360,
     "qwen2.5": 11421,
     "mistral-nemo": 11522,
-    "deepseek-v3": 8458
+    "deepseek-v3": 8458,
+    "gemini:gemini-3.8-flash": 11878
    }
   },
   {
@@ -659,7 +704,8 @@
     "llama3": 8349,
     "qwen2.5": 11396,
     "mistral-nemo": 11489,
-    "deepseek-v3": 8439
+    "deepseek-v3": 8439,
+    "gemini:gemini-3.8-flash": 11844
    },
    "roundtrip": true
   },
@@ -674,7 +720,8 @@
     "llama3": 4169,
     "qwen2.5": 5448,
     "mistral-nemo": 5505,
-    "deepseek-v3": 4235
+    "deepseek-v3": 4235,
+    "gemini:gemini-3.8-flash": 5824
    },
    "roundtrip": true
   },
@@ -689,7 +736,8 @@
     "llama3": 3420,
     "qwen2.5": 3874,
     "mistral-nemo": 3972,
-    "deepseek-v3": 3426
+    "deepseek-v3": 3426,
+    "gemini:gemini-3.8-flash": 4000
    },
    "roundtrip": true
   },
@@ -704,7 +752,8 @@
     "llama3": 5626,
     "qwen2.5": 6919,
     "mistral-nemo": 7318,
-    "deepseek-v3": 6132
+    "deepseek-v3": 6132,
+    "gemini:gemini-3.8-flash": 7069
    }
   },
   {
@@ -718,7 +767,8 @@
     "llama3": 4174,
     "qwen2.5": 5467,
     "mistral-nemo": 5532,
-    "deepseek-v3": 4247
+    "deepseek-v3": 4247,
+    "gemini:gemini-3.8-flash": 5850
    }
   },
   {
@@ -732,7 +782,8 @@
     "llama3": 1438,
     "qwen2.5": 1658,
     "mistral-nemo": 1689,
-    "deepseek-v3": 1470
+    "deepseek-v3": 1470,
+    "gemini:gemini-3.8-flash": 1879
    },
    "roundtrip": true
   },
@@ -747,7 +798,8 @@
     "llama3": 2794,
     "qwen2.5": 3022,
     "mistral-nemo": 3392,
-    "deepseek-v3": 3266
+    "deepseek-v3": 3266,
+    "gemini:gemini-3.8-flash": 3021
    }
   },
   {
@@ -761,7 +813,8 @@
     "llama3": 1405,
     "qwen2.5": 1633,
     "mistral-nemo": 1670,
-    "deepseek-v3": 1443
+    "deepseek-v3": 1443,
+    "gemini:gemini-3.8-flash": 1858
    }
   },
   {
@@ -775,7 +828,8 @@
     "llama3": 96554,
     "qwen2.5": 126596,
     "mistral-nemo": 130940,
-    "deepseek-v3": 101948
+    "deepseek-v3": 101948,
+    "gemini:gemini-3.8-flash": 129789
    }
   },
   {
@@ -789,7 +843,8 @@
     "llama3": 119467,
     "qwen2.5": 149509,
     "mistral-nemo": 152551,
-    "deepseek-v3": 123560
+    "deepseek-v3": 123560,
+    "gemini:gemini-3.8-flash": 161209
    }
   },
   {
@@ -803,7 +858,8 @@
     "llama3": 106942,
     "qwen2.5": 137008,
     "mistral-nemo": 139708,
-    "deepseek-v3": 110881
+    "deepseek-v3": 110881,
+    "gemini:gemini-3.8-flash": 140241
    }
   },
   {
@@ -817,7 +873,8 @@
     "llama3": 84154,
     "qwen2.5": 114196,
     "mistral-nemo": 115147,
-    "deepseek-v3": 85150
+    "deepseek-v3": 85150,
+    "gemini:gemini-3.8-flash": 118006
    }
   },
   {
@@ -831,7 +888,8 @@
     "llama3": 83694,
     "qwen2.5": 113544,
     "mistral-nemo": 114397,
-    "deepseek-v3": 84592
+    "deepseek-v3": 84592,
+    "gemini:gemini-3.8-flash": 117255
    },
    "roundtrip": true
   },
@@ -846,7 +904,8 @@
     "llama3": 41205,
     "qwen2.5": 56038,
     "mistral-nemo": 56475,
-    "deepseek-v3": 41665
+    "deepseek-v3": 41665,
+    "gemini:gemini-3.8-flash": 59483
    },
    "roundtrip": true
   },
@@ -861,7 +920,8 @@
     "llama3": 33486,
     "qwen2.5": 39421,
     "mistral-nemo": 40257,
-    "deepseek-v3": 33374
+    "deepseek-v3": 33374,
+    "gemini:gemini-3.8-flash": 40580
    },
    "roundtrip": true
   },
@@ -876,7 +936,8 @@
     "llama3": 56302,
     "qwen2.5": 71327,
     "mistral-nemo": 75243,
-    "deepseek-v3": 61243
+    "deepseek-v3": 61243,
+    "gemini:gemini-3.8-flash": 72605
    }
   },
   {
@@ -890,7 +951,8 @@
     "llama3": 41659,
     "qwen2.5": 56684,
     "mistral-nemo": 57219,
-    "deepseek-v3": 42216
+    "deepseek-v3": 42216,
+    "gemini:gemini-3.8-flash": 60226
    }
   },
   {
@@ -904,7 +966,8 @@
     "llama3": 13454,
     "qwen2.5": 18437,
     "mistral-nemo": 18614,
-    "deepseek-v3": 13646
+    "deepseek-v3": 13646,
+    "gemini:gemini-3.8-flash": 20506
    },
    "roundtrip": true
   },
@@ -919,7 +982,8 @@
     "llama3": 27857,
     "qwen2.5": 33026,
     "mistral-nemo": 36675,
-    "deepseek-v3": 32526
+    "deepseek-v3": 32526,
+    "gemini:gemini-3.8-flash": 32989
    }
   },
   {
@@ -933,7 +997,8 @@
     "llama3": 13876,
     "qwen2.5": 19045,
     "mistral-nemo": 19316,
-    "deepseek-v3": 14162
+    "deepseek-v3": 14162,
+    "gemini:gemini-3.8-flash": 21206
    }
   },
   {
@@ -947,7 +1012,8 @@
     "llama3": 5352,
     "qwen2.5": 6750,
     "mistral-nemo": 7034,
-    "deepseek-v3": 5587
+    "deepseek-v3": 5587,
+    "gemini:gemini-3.8-flash": 6797
    }
   },
   {
@@ -961,7 +1027,8 @@
     "llama3": 8057,
     "qwen2.5": 9455,
     "mistral-nemo": 9639,
-    "deepseek-v3": 8191
+    "deepseek-v3": 8191,
+    "gemini:gemini-3.8-flash": 10505
    }
   },
   {
@@ -975,7 +1042,8 @@
     "llama3": 6480,
     "qwen2.5": 7878,
     "mistral-nemo": 7997,
-    "deepseek-v3": 6696
+    "deepseek-v3": 6696,
+    "gemini:gemini-3.8-flash": 8080
    }
   },
   {
@@ -989,7 +1057,8 @@
     "llama3": 3494,
     "qwen2.5": 4892,
     "mistral-nemo": 4995,
-    "deepseek-v3": 3646
+    "deepseek-v3": 3646,
+    "gemini:gemini-3.8-flash": 5012
    }
   },
   {
@@ -1003,7 +1072,8 @@
     "llama3": 2657,
     "qwen2.5": 3460,
     "mistral-nemo": 3547,
-    "deepseek-v3": 2793
+    "deepseek-v3": 2793,
+    "gemini:gemini-3.8-flash": 3543
    },
    "roundtrip": true
   },
@@ -1018,7 +1088,8 @@
     "llama3": 2657,
     "qwen2.5": 3460,
     "mistral-nemo": 3547,
-    "deepseek-v3": 2793
+    "deepseek-v3": 2793,
+    "gemini:gemini-3.8-flash": 3543
    },
    "roundtrip": true
   },
@@ -1033,7 +1104,8 @@
     "llama3": 2494,
     "qwen2.5": 3359,
     "mistral-nemo": 3449,
-    "deepseek-v3": 2631
+    "deepseek-v3": 2631,
+    "gemini:gemini-3.8-flash": 3443
    },
    "roundtrip": true
   },
@@ -1048,7 +1120,8 @@
     "llama3": 53480,
     "qwen2.5": 67467,
     "mistral-nemo": 70296,
-    "deepseek-v3": 55805
+    "deepseek-v3": 55805,
+    "gemini:gemini-3.8-flash": 67956
    }
   },
   {
@@ -1062,7 +1135,8 @@
     "llama3": 80485,
     "qwen2.5": 94472,
     "mistral-nemo": 96301,
-    "deepseek-v3": 81809
+    "deepseek-v3": 81809,
+    "gemini:gemini-3.8-flash": 104964
    }
   },
   {
@@ -1076,7 +1150,8 @@
     "llama3": 64777,
     "qwen2.5": 78764,
     "mistral-nemo": 79923,
-    "deepseek-v3": 66966
+    "deepseek-v3": 66966,
+    "gemini:gemini-3.8-flash": 80766
    }
   },
   {
@@ -1090,7 +1165,8 @@
     "llama3": 34791,
     "qwen2.5": 48778,
     "mistral-nemo": 49799,
-    "deepseek-v3": 36306
+    "deepseek-v3": 36306,
+    "gemini:gemini-3.8-flash": 49971
    }
   },
   {
@@ -1104,7 +1180,8 @@
     "llama3": 26196,
     "qwen2.5": 34188,
     "mistral-nemo": 35020,
-    "deepseek-v3": 27522
+    "deepseek-v3": 27522,
+    "gemini:gemini-3.8-flash": 35003
    },
    "roundtrip": true
   },
@@ -1119,7 +1196,8 @@
     "llama3": 26196,
     "qwen2.5": 34188,
     "mistral-nemo": 35020,
-    "deepseek-v3": 27522
+    "deepseek-v3": 27522,
+    "gemini:gemini-3.8-flash": 35003
    },
    "roundtrip": true
   },
@@ -1134,7 +1212,8 @@
     "llama3": 24414,
     "qwen2.5": 33014,
     "mistral-nemo": 33849,
-    "deepseek-v3": 25741
+    "deepseek-v3": 25741,
+    "gemini:gemini-3.8-flash": 33830
    },
    "roundtrip": true
   },
@@ -1149,7 +1228,8 @@
     "llama3": 5202,
     "qwen2.5": 6270,
     "mistral-nemo": 6997,
-    "deepseek-v3": 5899
+    "deepseek-v3": 5899,
+    "gemini:gemini-3.8-flash": 6439
    }
   },
   {
@@ -1163,7 +1243,8 @@
     "llama3": 9981,
     "qwen2.5": 11049,
     "mistral-nemo": 11298,
-    "deepseek-v3": 10230
+    "deepseek-v3": 10230,
+    "gemini:gemini-3.8-flash": 12785
    }
   },
   {
@@ -1177,7 +1258,8 @@
     "llama3": 6995,
     "qwen2.5": 8063,
     "mistral-nemo": 8264,
-    "deepseek-v3": 7154
+    "deepseek-v3": 7154,
+    "gemini:gemini-3.8-flash": 8534
    }
   },
   {
@@ -1191,7 +1273,8 @@
     "llama3": 2206,
     "qwen2.5": 2790,
     "mistral-nemo": 2865,
-    "deepseek-v3": 2281
+    "deepseek-v3": 2281,
+    "gemini:gemini-3.8-flash": 2882
    },
    "roundtrip": true
   },
@@ -1206,7 +1289,8 @@
     "llama3": 2206,
     "qwen2.5": 2790,
     "mistral-nemo": 2865,
-    "deepseek-v3": 2281
+    "deepseek-v3": 2281,
+    "gemini:gemini-3.8-flash": 2882
    },
    "roundtrip": true
   },
@@ -1221,7 +1305,8 @@
     "llama3": 2206,
     "qwen2.5": 2790,
     "mistral-nemo": 2865,
-    "deepseek-v3": 2281
+    "deepseek-v3": 2281,
+    "gemini:gemini-3.8-flash": 2882
    },
    "roundtrip": true
   },
@@ -1236,7 +1321,8 @@
     "llama3": 52312,
     "qwen2.5": 63979,
     "mistral-nemo": 71294,
-    "deepseek-v3": 59320
+    "deepseek-v3": 59320,
+    "gemini:gemini-3.8-flash": 65671
    }
   },
   {
@@ -1250,7 +1336,8 @@
     "llama3": 100195,
     "qwen2.5": 111862,
     "mistral-nemo": 114409,
-    "deepseek-v3": 102742
+    "deepseek-v3": 102742,
+    "gemini:gemini-3.8-flash": 129267
    }
   },
   {
@@ -1264,7 +1351,8 @@
     "llama3": 70424,
     "qwen2.5": 82091,
     "mistral-nemo": 84092,
-    "deepseek-v3": 71932
+    "deepseek-v3": 71932,
+    "gemini:gemini-3.8-flash": 86785
    }
   },
   {
@@ -1278,7 +1366,8 @@
     "llama3": 21895,
     "qwen2.5": 27678,
     "mistral-nemo": 28461,
-    "deepseek-v3": 22678
+    "deepseek-v3": 22678,
+    "gemini:gemini-3.8-flash": 28604
    },
    "roundtrip": true
   },
@@ -1293,7 +1382,8 @@
     "llama3": 21895,
     "qwen2.5": 27678,
     "mistral-nemo": 28461,
-    "deepseek-v3": 22678
+    "deepseek-v3": 22678,
+    "gemini:gemini-3.8-flash": 28604
    },
    "roundtrip": true
   },
@@ -1308,7 +1398,8 @@
     "llama3": 21895,
     "qwen2.5": 27678,
     "mistral-nemo": 28461,
-    "deepseek-v3": 22678
+    "deepseek-v3": 22678,
+    "gemini:gemini-3.8-flash": 28604
    },
    "roundtrip": true
   },
@@ -1323,7 +1414,8 @@
     "llama3": 1364,
     "qwen2.5": 1513,
     "mistral-nemo": 1701,
-    "deepseek-v3": 1507
+    "deepseek-v3": 1507,
+    "gemini:gemini-3.8-flash": 1450
    }
   },
   {
@@ -1337,7 +1429,8 @@
     "llama3": 2817,
     "qwen2.5": 2966,
     "mistral-nemo": 3041,
-    "deepseek-v3": 2892
+    "deepseek-v3": 2892,
+    "gemini:gemini-3.8-flash": 3460
    }
   },
   {
@@ -1351,7 +1444,8 @@
     "llama3": 1878,
     "qwen2.5": 2027,
     "mistral-nemo": 2107,
-    "deepseek-v3": 1954
+    "deepseek-v3": 1954,
+    "gemini:gemini-3.8-flash": 2062
    }
   },
   {
@@ -1365,7 +1459,8 @@
     "llama3": 793,
     "qwen2.5": 854,
     "mistral-nemo": 1016,
-    "deepseek-v3": 1070
+    "deepseek-v3": 1070,
+    "gemini:gemini-3.8-flash": 900
    },
    "roundtrip": true
   },
@@ -1380,7 +1475,8 @@
     "llama3": 793,
     "qwen2.5": 854,
     "mistral-nemo": 1016,
-    "deepseek-v3": 1070
+    "deepseek-v3": 1070,
+    "gemini:gemini-3.8-flash": 900
    },
    "roundtrip": true
   },
@@ -1395,7 +1491,8 @@
     "llama3": 793,
     "qwen2.5": 854,
     "mistral-nemo": 1016,
-    "deepseek-v3": 1070
+    "deepseek-v3": 1070,
+    "gemini:gemini-3.8-flash": 900
    },
    "roundtrip": true
   },
@@ -1410,7 +1507,8 @@
     "llama3": 13618,
     "qwen2.5": 16050,
     "mistral-nemo": 17893,
-    "deepseek-v3": 15061
+    "deepseek-v3": 15061,
+    "gemini:gemini-3.8-flash": 15373
    }
   },
   {
@@ -1424,7 +1522,8 @@
     "llama3": 28084,
     "qwen2.5": 30516,
     "mistral-nemo": 31234,
-    "deepseek-v3": 28802
+    "deepseek-v3": 28802,
+    "gemini:gemini-3.8-flash": 35479
    }
   },
   {
@@ -1438,7 +1537,8 @@
     "llama3": 18728,
     "qwen2.5": 21160,
     "mistral-nemo": 21965,
-    "deepseek-v3": 19494
+    "deepseek-v3": 19494,
+    "gemini:gemini-3.8-flash": 21494
    }
   },
   {
@@ -1452,7 +1552,8 @@
     "llama3": 7699,
     "qwen2.5": 8243,
     "mistral-nemo": 9844,
-    "deepseek-v3": 10426
+    "deepseek-v3": 10426,
+    "gemini:gemini-3.8-flash": 8705
    },
    "roundtrip": true
   },
@@ -1467,7 +1568,8 @@
     "llama3": 7699,
     "qwen2.5": 8243,
     "mistral-nemo": 9844,
-    "deepseek-v3": 10426
+    "deepseek-v3": 10426,
+    "gemini:gemini-3.8-flash": 8705
    },
    "roundtrip": true
   },
@@ -1482,7 +1584,8 @@
     "llama3": 7699,
     "qwen2.5": 8243,
     "mistral-nemo": 9844,
-    "deepseek-v3": 10426
+    "deepseek-v3": 10426,
+    "gemini:gemini-3.8-flash": 8705
    },
    "roundtrip": true
   },
@@ -1497,7 +1600,8 @@
     "llama3": 1697,
     "qwen2.5": 1984,
     "mistral-nemo": 2084,
-    "deepseek-v3": 1698
+    "deepseek-v3": 1698,
+    "gemini:gemini-3.8-flash": 1984
    }
   },
   {
@@ -1511,7 +1615,8 @@
     "llama3": 3202,
     "qwen2.5": 3489,
     "mistral-nemo": 3489,
-    "deepseek-v3": 3202
+    "deepseek-v3": 3202,
+    "gemini:gemini-3.8-flash": 3993
    }
   },
   {
@@ -1525,7 +1630,8 @@
     "llama3": 2395,
     "qwen2.5": 2682,
     "mistral-nemo": 2682,
-    "deepseek-v3": 2395
+    "deepseek-v3": 2395,
+    "gemini:gemini-3.8-flash": 2684
    }
   },
   {
@@ -1539,7 +1645,8 @@
     "llama3": 699,
     "qwen2.5": 986,
     "mistral-nemo": 986,
-    "deepseek-v3": 799
+    "deepseek-v3": 799,
+    "gemini:gemini-3.8-flash": 1190
    }
   },
   {
@@ -1553,7 +1660,8 @@
     "llama3": 511,
     "qwen2.5": 710,
     "mistral-nemo": 710,
-    "deepseek-v3": 611
+    "deepseek-v3": 611,
+    "gemini:gemini-3.8-flash": 913
    },
    "roundtrip": true
   },
@@ -1568,7 +1676,8 @@
     "llama3": 511,
     "qwen2.5": 710,
     "mistral-nemo": 710,
-    "deepseek-v3": 611
+    "deepseek-v3": 611,
+    "gemini:gemini-3.8-flash": 913
    },
    "roundtrip": true
   },
@@ -1583,7 +1692,8 @@
     "llama3": 511,
     "qwen2.5": 710,
     "mistral-nemo": 710,
-    "deepseek-v3": 611
+    "deepseek-v3": 611,
+    "gemini:gemini-3.8-flash": 913
    },
    "roundtrip": true
   },
@@ -1598,7 +1708,8 @@
     "llama3": 16909,
     "qwen2.5": 20788,
     "mistral-nemo": 21788,
-    "deepseek-v3": 16910
+    "deepseek-v3": 16910,
+    "gemini:gemini-3.8-flash": 20788
    }
   },
   {
@@ -1612,7 +1723,8 @@
     "llama3": 31914,
     "qwen2.5": 35793,
     "mistral-nemo": 35793,
-    "deepseek-v3": 31914
+    "deepseek-v3": 31914,
+    "gemini:gemini-3.8-flash": 40797
    }
   },
   {
@@ -1626,7 +1738,8 @@
     "llama3": 23907,
     "qwen2.5": 27786,
     "mistral-nemo": 27786,
-    "deepseek-v3": 23907
+    "deepseek-v3": 23907,
+    "gemini:gemini-3.8-flash": 27788
    }
   },
   {
@@ -1640,7 +1753,8 @@
     "llama3": 6911,
     "qwen2.5": 10790,
     "mistral-nemo": 10790,
-    "deepseek-v3": 7911
+    "deepseek-v3": 7911,
+    "gemini:gemini-3.8-flash": 12794
    }
   },
   {
@@ -1654,7 +1768,8 @@
     "llama3": 4924,
     "qwen2.5": 6915,
     "mistral-nemo": 6915,
-    "deepseek-v3": 5924
+    "deepseek-v3": 5924,
+    "gemini:gemini-3.8-flash": 8918
    },
    "roundtrip": true
   },
@@ -1669,7 +1784,8 @@
     "llama3": 4924,
     "qwen2.5": 6915,
     "mistral-nemo": 6915,
-    "deepseek-v3": 5924
+    "deepseek-v3": 5924,
+    "gemini:gemini-3.8-flash": 8918
    },
    "roundtrip": true
   },
@@ -1684,7 +1800,8 @@
     "llama3": 4924,
     "qwen2.5": 6915,
     "mistral-nemo": 6915,
-    "deepseek-v3": 5924
+    "deepseek-v3": 5924,
+    "gemini:gemini-3.8-flash": 8918
    },
    "roundtrip": true
   },
@@ -1699,7 +1816,8 @@
     "llama3": 4124,
     "qwen2.5": 5390,
     "mistral-nemo": 5609,
-    "deepseek-v3": 4243
+    "deepseek-v3": 4243,
+    "gemini:gemini-3.8-flash": 5292
    }
   },
   {
@@ -1713,7 +1831,8 @@
     "llama3": 6029,
     "qwen2.5": 7295,
     "mistral-nemo": 7414,
-    "deepseek-v3": 6147
+    "deepseek-v3": 6147,
+    "gemini:gemini-3.8-flash": 7801
    }
   },
   {
@@ -1727,7 +1846,8 @@
     "llama3": 4822,
     "qwen2.5": 6088,
     "mistral-nemo": 6110,
-    "deepseek-v3": 4843
+    "deepseek-v3": 4843,
+    "gemini:gemini-3.8-flash": 6109
    }
   },
   {
@@ -1741,7 +1861,8 @@
     "llama3": 2931,
     "qwen2.5": 4197,
     "mistral-nemo": 4318,
-    "deepseek-v3": 3034
+    "deepseek-v3": 3034,
+    "gemini:gemini-3.8-flash": 4201
    }
   },
   {
@@ -1755,7 +1876,8 @@
     "llama3": 2048,
     "qwen2.5": 2721,
     "mistral-nemo": 2842,
-    "deepseek-v3": 2151
+    "deepseek-v3": 2151,
+    "gemini:gemini-3.8-flash": 2725
    },
    "roundtrip": true
   },
@@ -1770,7 +1892,8 @@
     "llama3": 2048,
     "qwen2.5": 2721,
     "mistral-nemo": 2842,
-    "deepseek-v3": 2151
+    "deepseek-v3": 2151,
+    "gemini:gemini-3.8-flash": 2725
    },
    "roundtrip": true
   },
@@ -1785,7 +1908,8 @@
     "llama3": 2048,
     "qwen2.5": 2721,
     "mistral-nemo": 2842,
-    "deepseek-v3": 2151
+    "deepseek-v3": 2151,
+    "gemini:gemini-3.8-flash": 2725
    },
    "roundtrip": true
   },
@@ -1800,7 +1924,8 @@
     "llama3": 41298,
     "qwen2.5": 53900,
     "mistral-nemo": 56014,
-    "deepseek-v3": 42419
+    "deepseek-v3": 42419,
+    "gemini:gemini-3.8-flash": 52905
    }
   },
   {
@@ -1814,7 +1939,8 @@
     "llama3": 60303,
     "qwen2.5": 72905,
     "mistral-nemo": 74019,
-    "deepseek-v3": 61423
+    "deepseek-v3": 61423,
+    "gemini:gemini-3.8-flash": 77914
    }
   },
   {
@@ -1828,7 +1954,8 @@
     "llama3": 48296,
     "qwen2.5": 60898,
     "mistral-nemo": 61068,
-    "deepseek-v3": 48472
+    "deepseek-v3": 48472,
+    "gemini:gemini-3.8-flash": 61039
    }
   },
   {
@@ -1842,7 +1969,8 @@
     "llama3": 29305,
     "qwen2.5": 41907,
     "mistral-nemo": 43023,
-    "deepseek-v3": 30293
+    "deepseek-v3": 30293,
+    "gemini:gemini-3.8-flash": 41914
    }
   },
   {
@@ -1856,7 +1984,8 @@
     "llama3": 20321,
     "qwen2.5": 27930,
     "mistral-nemo": 29046,
-    "deepseek-v3": 21309
+    "deepseek-v3": 21309,
+    "gemini:gemini-3.8-flash": 27937
    },
    "roundtrip": true
   },
@@ -1871,7 +2000,8 @@
     "llama3": 20321,
     "qwen2.5": 27930,
     "mistral-nemo": 29046,
-    "deepseek-v3": 21309
+    "deepseek-v3": 21309,
+    "gemini:gemini-3.8-flash": 27937
    },
    "roundtrip": true
   },
@@ -1886,7 +2016,8 @@
     "llama3": 20321,
     "qwen2.5": 27930,
     "mistral-nemo": 29046,
-    "deepseek-v3": 21309
+    "deepseek-v3": 21309,
+    "gemini:gemini-3.8-flash": 27937
    },
    "roundtrip": true
   },
@@ -1901,7 +2032,8 @@
     "llama3": 2209,
     "qwen2.5": 3043,
     "mistral-nemo": 3143,
-    "deepseek-v3": 2210
+    "deepseek-v3": 2210,
+    "gemini:gemini-3.8-flash": 3044
    }
   },
   {
@@ -1915,7 +2047,8 @@
     "llama3": 3217,
     "qwen2.5": 4051,
     "mistral-nemo": 4051,
-    "deepseek-v3": 3217
+    "deepseek-v3": 3217,
+    "gemini:gemini-3.8-flash": 4357
    }
   },
   {
@@ -1929,7 +2062,8 @@
     "llama3": 2707,
     "qwen2.5": 3541,
     "mistral-nemo": 3541,
-    "deepseek-v3": 2707
+    "deepseek-v3": 2707,
+    "gemini:gemini-3.8-flash": 3544
    }
   },
   {
@@ -1943,7 +2077,8 @@
     "llama3": 1809,
     "qwen2.5": 2643,
     "mistral-nemo": 2643,
-    "deepseek-v3": 1809
+    "deepseek-v3": 1809,
+    "gemini:gemini-3.8-flash": 2646
    }
   },
   {
@@ -1957,7 +2092,8 @@
     "llama3": 436,
     "qwen2.5": 580,
     "mistral-nemo": 580,
-    "deepseek-v3": 436
+    "deepseek-v3": 436,
+    "gemini:gemini-3.8-flash": 582
    },
    "roundtrip": true
   },
@@ -1972,7 +2108,8 @@
     "llama3": 436,
     "qwen2.5": 580,
     "mistral-nemo": 580,
-    "deepseek-v3": 436
+    "deepseek-v3": 436,
+    "gemini:gemini-3.8-flash": 582
    },
    "roundtrip": true
   },
@@ -1987,7 +2124,8 @@
     "llama3": 436,
     "qwen2.5": 580,
     "mistral-nemo": 580,
-    "deepseek-v3": 436
+    "deepseek-v3": 436,
+    "gemini:gemini-3.8-flash": 582
    },
    "roundtrip": true
   },
@@ -2002,7 +2140,8 @@
     "llama3": 21989,
     "qwen2.5": 30148,
     "mistral-nemo": 31148,
-    "deepseek-v3": 21990
+    "deepseek-v3": 21990,
+    "gemini:gemini-3.8-flash": 30149
    }
   },
   {
@@ -2016,7 +2155,8 @@
     "llama3": 31997,
     "qwen2.5": 40156,
     "mistral-nemo": 40156,
-    "deepseek-v3": 31997
+    "deepseek-v3": 31997,
+    "gemini:gemini-3.8-flash": 43162
    }
   },
   {
@@ -2030,7 +2170,8 @@
     "llama3": 26987,
     "qwen2.5": 35146,
     "mistral-nemo": 35146,
-    "deepseek-v3": 26987
+    "deepseek-v3": 26987,
+    "gemini:gemini-3.8-flash": 35149
    }
   },
   {
@@ -2044,7 +2185,8 @@
     "llama3": 17989,
     "qwen2.5": 26148,
     "mistral-nemo": 26148,
-    "deepseek-v3": 17989
+    "deepseek-v3": 17989,
+    "gemini:gemini-3.8-flash": 26151
    }
   },
   {
@@ -2058,7 +2200,8 @@
     "llama3": 4017,
     "qwen2.5": 5186,
     "mistral-nemo": 5186,
-    "deepseek-v3": 4017
+    "deepseek-v3": 4017,
+    "gemini:gemini-3.8-flash": 5188
    },
    "roundtrip": true
   },
@@ -2073,7 +2216,8 @@
     "llama3": 4017,
     "qwen2.5": 5186,
     "mistral-nemo": 5186,
-    "deepseek-v3": 4017
+    "deepseek-v3": 4017,
+    "gemini:gemini-3.8-flash": 5188
    },
    "roundtrip": true
   },
@@ -2088,7 +2232,8 @@
     "llama3": 4017,
     "qwen2.5": 5186,
     "mistral-nemo": 5186,
-    "deepseek-v3": 4017
+    "deepseek-v3": 4017,
+    "gemini:gemini-3.8-flash": 5188
    },
    "roundtrip": true
   },
@@ -2103,7 +2248,8 @@
     "llama3": 4105,
     "qwen2.5": 5405,
     "mistral-nemo": 5707,
-    "deepseek-v3": 4508
+    "deepseek-v3": 4508,
+    "gemini:gemini-3.8-flash": 5406
    }
   },
   {
@@ -2117,7 +2263,8 @@
     "llama3": 6310,
     "qwen2.5": 7610,
     "mistral-nemo": 7812,
-    "deepseek-v3": 6612
+    "deepseek-v3": 6612,
+    "gemini:gemini-3.8-flash": 8414
    }
   },
   {
@@ -2131,7 +2278,8 @@
     "llama3": 5203,
     "qwen2.5": 6503,
     "mistral-nemo": 6503,
-    "deepseek-v3": 5203
+    "deepseek-v3": 5203,
+    "gemini:gemini-3.8-flash": 6605
    }
   },
   {
@@ -2145,7 +2293,8 @@
     "llama3": 2813,
     "qwen2.5": 4113,
     "mistral-nemo": 4116,
-    "deepseek-v3": 2817
+    "deepseek-v3": 2817,
+    "gemini:gemini-3.8-flash": 4116
    }
   },
   {
@@ -2159,7 +2308,8 @@
     "llama3": 878,
     "qwen2.5": 1200,
     "mistral-nemo": 1202,
-    "deepseek-v3": 880
+    "deepseek-v3": 880,
+    "gemini:gemini-3.8-flash": 1212
    },
    "roundtrip": true
   },
@@ -2174,7 +2324,8 @@
     "llama3": 878,
     "qwen2.5": 1200,
     "mistral-nemo": 1202,
-    "deepseek-v3": 880
+    "deepseek-v3": 880,
+    "gemini:gemini-3.8-flash": 1212
    },
    "roundtrip": true
   },
@@ -2189,7 +2340,8 @@
     "llama3": 696,
     "qwen2.5": 965,
     "mistral-nemo": 970,
-    "deepseek-v3": 699
+    "deepseek-v3": 699,
+    "gemini:gemini-3.8-flash": 978
    },
    "roundtrip": true
   },
@@ -2204,7 +2356,8 @@
     "llama3": 41005,
     "qwen2.5": 53505,
     "mistral-nemo": 56524,
-    "deepseek-v3": 45025
+    "deepseek-v3": 45025,
+    "gemini:gemini-3.8-flash": 53506
    }
   },
   {
@@ -2218,7 +2371,8 @@
     "llama3": 63010,
     "qwen2.5": 75510,
     "mistral-nemo": 77529,
-    "deepseek-v3": 66029
+    "deepseek-v3": 66029,
+    "gemini:gemini-3.8-flash": 83514
    }
   },
   {
@@ -2232,7 +2386,8 @@
     "llama3": 52003,
     "qwen2.5": 64503,
     "mistral-nemo": 64503,
-    "deepseek-v3": 52003
+    "deepseek-v3": 52003,
+    "gemini:gemini-3.8-flash": 65505
    }
   },
   {
@@ -2246,7 +2401,8 @@
     "llama3": 28013,
     "qwen2.5": 40513,
     "mistral-nemo": 40516,
-    "deepseek-v3": 28017
+    "deepseek-v3": 28017,
+    "gemini:gemini-3.8-flash": 40516
    }
   },
   {
@@ -2260,7 +2416,8 @@
     "llama3": 8086,
     "qwen2.5": 11110,
     "mistral-nemo": 11111,
-    "deepseek-v3": 8087
+    "deepseek-v3": 8087,
+    "gemini:gemini-3.8-flash": 11121
    },
    "roundtrip": true
   },
@@ -2275,7 +2432,8 @@
     "llama3": 8086,
     "qwen2.5": 11110,
     "mistral-nemo": 11111,
-    "deepseek-v3": 8087
+    "deepseek-v3": 8087,
+    "gemini:gemini-3.8-flash": 11121
    },
    "roundtrip": true
   },
@@ -2290,7 +2448,8 @@
     "llama3": 6104,
     "qwen2.5": 8525,
     "mistral-nemo": 8529,
-    "deepseek-v3": 6106
+    "deepseek-v3": 6106,
+    "gemini:gemini-3.8-flash": 8537
    },
    "roundtrip": true
   },
@@ -2305,7 +2464,8 @@
     "llama3": 2504,
     "qwen2.5": 3796,
     "mistral-nemo": 3896,
-    "deepseek-v3": 2605
+    "deepseek-v3": 2605,
+    "gemini:gemini-3.8-flash": 3797
    }
   },
   {
@@ -2319,7 +2479,8 @@
     "llama3": 4009,
     "qwen2.5": 5301,
     "mistral-nemo": 5301,
-    "deepseek-v3": 4009
+    "deepseek-v3": 4009,
+    "gemini:gemini-3.8-flash": 5905
    }
   },
   {
@@ -2333,7 +2494,8 @@
     "llama3": 3302,
     "qwen2.5": 4594,
     "mistral-nemo": 4594,
-    "deepseek-v3": 3302
+    "deepseek-v3": 3302,
+    "gemini:gemini-3.8-flash": 4896
    }
   },
   {
@@ -2347,7 +2509,8 @@
     "llama3": 1606,
     "qwen2.5": 2898,
     "mistral-nemo": 2898,
-    "deepseek-v3": 1606
+    "deepseek-v3": 1606,
+    "gemini:gemini-3.8-flash": 2902
    }
   },
   {
@@ -2361,7 +2524,8 @@
     "llama3": 1524,
     "qwen2.5": 2726,
     "mistral-nemo": 2726,
-    "deepseek-v3": 1524
+    "deepseek-v3": 1524,
+    "gemini:gemini-3.8-flash": 2729
    },
    "roundtrip": true
   },
@@ -2376,7 +2540,8 @@
     "llama3": 1524,
     "qwen2.5": 2726,
     "mistral-nemo": 2726,
-    "deepseek-v3": 1524
+    "deepseek-v3": 1524,
+    "gemini:gemini-3.8-flash": 2729
    },
    "roundtrip": true
   },
@@ -2391,7 +2556,8 @@
     "llama3": 663,
     "qwen2.5": 683,
     "mistral-nemo": 686,
-    "deepseek-v3": 664
+    "deepseek-v3": 664,
+    "gemini:gemini-3.8-flash": 685
    },
    "roundtrip": true
   },
@@ -2406,7 +2572,8 @@
     "llama3": 25005,
     "qwen2.5": 38897,
     "mistral-nemo": 39897,
-    "deepseek-v3": 26006
+    "deepseek-v3": 26006,
+    "gemini:gemini-3.8-flash": 38898
    }
   },
   {
@@ -2420,7 +2587,8 @@
     "llama3": 40010,
     "qwen2.5": 53902,
     "mistral-nemo": 53902,
-    "deepseek-v3": 40010
+    "deepseek-v3": 40010,
+    "gemini:gemini-3.8-flash": 59906
    }
   },
   {
@@ -2434,7 +2602,8 @@
     "llama3": 33003,
     "qwen2.5": 46895,
     "mistral-nemo": 46895,
-    "deepseek-v3": 33003
+    "deepseek-v3": 33003,
+    "gemini:gemini-3.8-flash": 49897
    }
   },
   {
@@ -2448,7 +2617,8 @@
     "llama3": 16007,
     "qwen2.5": 29899,
     "mistral-nemo": 29899,
-    "deepseek-v3": 16007
+    "deepseek-v3": 16007,
+    "gemini:gemini-3.8-flash": 29903
    }
   },
   {
@@ -2462,7 +2632,8 @@
     "llama3": 15025,
     "qwen2.5": 27027,
     "mistral-nemo": 27027,
-    "deepseek-v3": 15025
+    "deepseek-v3": 15025,
+    "gemini:gemini-3.8-flash": 27030
    },
    "roundtrip": true
   },
@@ -2477,7 +2648,8 @@
     "llama3": 15025,
     "qwen2.5": 27027,
     "mistral-nemo": 27027,
-    "deepseek-v3": 15025
+    "deepseek-v3": 15025,
+    "gemini:gemini-3.8-flash": 27030
    },
    "roundtrip": true
   },
@@ -2492,7 +2664,8 @@
     "llama3": 6064,
     "qwen2.5": 6084,
     "mistral-nemo": 6087,
-    "deepseek-v3": 6065
+    "deepseek-v3": 6065,
+    "gemini:gemini-3.8-flash": 6086
    },
    "roundtrip": true
   },
@@ -2507,7 +2680,8 @@
     "llama3": 3061,
     "qwen2.5": 3702,
     "mistral-nemo": 3703,
-    "deepseek-v3": 3162
+    "deepseek-v3": 3162,
+    "gemini:gemini-3.8-flash": 3502
    }
   },
   {
@@ -2521,7 +2695,8 @@
     "llama3": 5169,
     "qwen2.5": 5810,
     "mistral-nemo": 5711,
-    "deepseek-v3": 5269
+    "deepseek-v3": 5269,
+    "gemini:gemini-3.8-flash": 6315
    }
   },
   {
@@ -2535,7 +2710,8 @@
     "llama3": 3759,
     "qwen2.5": 4400,
     "mistral-nemo": 4401,
-    "deepseek-v3": 3759
+    "deepseek-v3": 3759,
+    "gemini:gemini-3.8-flash": 4602
    }
   },
   {
@@ -2549,7 +2725,8 @@
     "llama3": 1370,
     "qwen2.5": 2011,
     "mistral-nemo": 2013,
-    "deepseek-v3": 1472
+    "deepseek-v3": 1472,
+    "gemini:gemini-3.8-flash": 2213
    }
   },
   {
@@ -2563,7 +2740,8 @@
     "llama3": 445,
     "qwen2.5": 706,
     "mistral-nemo": 707,
-    "deepseek-v3": 446
+    "deepseek-v3": 446,
+    "gemini:gemini-3.8-flash": 709
    },
    "roundtrip": true
   },
@@ -2578,7 +2756,8 @@
     "llama3": 445,
     "qwen2.5": 706,
     "mistral-nemo": 707,
-    "deepseek-v3": 446
+    "deepseek-v3": 446,
+    "gemini:gemini-3.8-flash": 709
    },
    "roundtrip": true
   },
@@ -2593,7 +2772,8 @@
     "llama3": 263,
     "qwen2.5": 450,
     "mistral-nemo": 453,
-    "deepseek-v3": 265
+    "deepseek-v3": 265,
+    "gemini:gemini-3.8-flash": 454
    },
    "roundtrip": true
   },
@@ -2608,7 +2788,8 @@
     "llama3": 30961,
     "qwen2.5": 38852,
     "mistral-nemo": 38853,
-    "deepseek-v3": 31962
+    "deepseek-v3": 31962,
+    "gemini:gemini-3.8-flash": 36852
    }
   },
   {
@@ -2622,7 +2803,8 @@
     "llama3": 51969,
     "qwen2.5": 59860,
     "mistral-nemo": 58861,
-    "deepseek-v3": 52969
+    "deepseek-v3": 52969,
+    "gemini:gemini-3.8-flash": 64865
    }
   },
   {
@@ -2636,7 +2818,8 @@
     "llama3": 37959,
     "qwen2.5": 45850,
     "mistral-nemo": 45851,
-    "deepseek-v3": 37959
+    "deepseek-v3": 37959,
+    "gemini:gemini-3.8-flash": 47852
    }
   },
   {
@@ -2650,7 +2833,8 @@
     "llama3": 13970,
     "qwen2.5": 21861,
     "mistral-nemo": 21863,
-    "deepseek-v3": 14972
+    "deepseek-v3": 14972,
+    "gemini:gemini-3.8-flash": 23863
    }
   },
   {
@@ -2664,7 +2848,8 @@
     "llama3": 4046,
     "qwen2.5": 6557,
     "mistral-nemo": 6558,
-    "deepseek-v3": 4047
+    "deepseek-v3": 4047,
+    "gemini:gemini-3.8-flash": 6560
    },
    "roundtrip": true
   },
@@ -2679,7 +2864,8 @@
     "llama3": 4046,
     "qwen2.5": 6557,
     "mistral-nemo": 6558,
-    "deepseek-v3": 4047
+    "deepseek-v3": 4047,
+    "gemini:gemini-3.8-flash": 6560
    },
    "roundtrip": true
   },
@@ -2694,7 +2880,8 @@
     "llama3": 2064,
     "qwen2.5": 3866,
     "mistral-nemo": 3869,
-    "deepseek-v3": 2066
+    "deepseek-v3": 2066,
+    "gemini:gemini-3.8-flash": 3870
    },
    "roundtrip": true
   },
@@ -2709,7 +2896,8 @@
     "llama3": 3954,
     "qwen2.5": 5421,
     "mistral-nemo": 5522,
-    "deepseek-v3": 4056
+    "deepseek-v3": 4056,
+    "gemini:gemini-3.8-flash": 5422
    }
   },
   {
@@ -2723,7 +2911,8 @@
     "llama3": 6109,
     "qwen2.5": 7576,
     "mistral-nemo": 7577,
-    "deepseek-v3": 6110
+    "deepseek-v3": 6110,
+    "gemini:gemini-3.8-flash": 8380
    }
   },
   {
@@ -2737,7 +2926,8 @@
     "llama3": 5102,
     "qwen2.5": 6569,
     "mistral-nemo": 6570,
-    "deepseek-v3": 5103
+    "deepseek-v3": 5103,
+    "gemini:gemini-3.8-flash": 6671
    }
   },
   {
@@ -2751,7 +2941,8 @@
     "llama3": 2612,
     "qwen2.5": 4079,
     "mistral-nemo": 4081,
-    "deepseek-v3": 2614
+    "deepseek-v3": 2614,
+    "gemini:gemini-3.8-flash": 4181
    }
   },
   {
@@ -2765,7 +2956,8 @@
     "llama3": 1549,
     "qwen2.5": 2531,
     "mistral-nemo": 2532,
-    "deepseek-v3": 1549
+    "deepseek-v3": 1549,
+    "gemini:gemini-3.8-flash": 2532
    },
    "roundtrip": true
   },
@@ -2780,7 +2972,8 @@
     "llama3": 1549,
     "qwen2.5": 2531,
     "mistral-nemo": 2532,
-    "deepseek-v3": 1549
+    "deepseek-v3": 1549,
+    "gemini:gemini-3.8-flash": 2532
    },
    "roundtrip": true
   },
@@ -2795,7 +2988,8 @@
     "llama3": 1261,
     "qwen2.5": 2190,
     "mistral-nemo": 2195,
-    "deepseek-v3": 1262
+    "deepseek-v3": 1262,
+    "gemini:gemini-3.8-flash": 2193
    },
    "roundtrip": true
   },
@@ -2810,7 +3004,8 @@
     "llama3": 39505,
     "qwen2.5": 55192,
     "mistral-nemo": 56193,
-    "deepseek-v3": 40507
+    "deepseek-v3": 40507,
+    "gemini:gemini-3.8-flash": 55193
    }
   },
   {
@@ -2824,7 +3019,8 @@
     "llama3": 61010,
     "qwen2.5": 76697,
     "mistral-nemo": 76698,
-    "deepseek-v3": 61011
+    "deepseek-v3": 61011,
+    "gemini:gemini-3.8-flash": 84701
    }
   },
   {
@@ -2838,7 +3034,8 @@
     "llama3": 51003,
     "qwen2.5": 66690,
     "mistral-nemo": 66691,
-    "deepseek-v3": 51004
+    "deepseek-v3": 51004,
+    "gemini:gemini-3.8-flash": 67692
    }
   },
   {
@@ -2852,7 +3049,8 @@
     "llama3": 26013,
     "qwen2.5": 41700,
     "mistral-nemo": 41702,
-    "deepseek-v3": 26015
+    "deepseek-v3": 26015,
+    "gemini:gemini-3.8-flash": 42702
    }
   },
   {
@@ -2866,7 +3064,8 @@
     "llama3": 19038,
     "qwen2.5": 29837,
     "mistral-nemo": 29838,
-    "deepseek-v3": 19038
+    "deepseek-v3": 19038,
+    "gemini:gemini-3.8-flash": 29838
    },
    "roundtrip": true
   },
@@ -2881,7 +3080,8 @@
     "llama3": 19038,
     "qwen2.5": 29837,
     "mistral-nemo": 29838,
-    "deepseek-v3": 19038
+    "deepseek-v3": 19038,
+    "gemini:gemini-3.8-flash": 29838
    },
    "roundtrip": true
   },
@@ -2896,7 +3096,8 @@
     "llama3": 15872,
     "qwen2.5": 26010,
     "mistral-nemo": 26015,
-    "deepseek-v3": 15873
+    "deepseek-v3": 15873,
+    "gemini:gemini-3.8-flash": 26013
    },
    "roundtrip": true
   },
@@ -2911,7 +3112,8 @@
     "llama3": 1204,
     "qwen2.5": 1304,
     "mistral-nemo": 1404,
-    "deepseek-v3": 1205
+    "deepseek-v3": 1205,
+    "gemini:gemini-3.8-flash": 1304
    }
   },
   {
@@ -2925,7 +3127,8 @@
     "llama3": 2409,
     "qwen2.5": 2509,
     "mistral-nemo": 2509,
-    "deepseek-v3": 2409
+    "deepseek-v3": 2409,
+    "gemini:gemini-3.8-flash": 2913
    }
   },
   {
@@ -2939,7 +3142,8 @@
     "llama3": 1802,
     "qwen2.5": 1902,
     "mistral-nemo": 1902,
-    "deepseek-v3": 1802
+    "deepseek-v3": 1802,
+    "gemini:gemini-3.8-flash": 1904
    }
   },
   {
@@ -2953,7 +3157,8 @@
     "llama3": 506,
     "qwen2.5": 606,
     "mistral-nemo": 606,
-    "deepseek-v3": 607
+    "deepseek-v3": 607,
+    "gemini:gemini-3.8-flash": 708
    }
   },
   {
@@ -2967,7 +3172,8 @@
     "llama3": 318,
     "qwen2.5": 330,
     "mistral-nemo": 330,
-    "deepseek-v3": 418
+    "deepseek-v3": 418,
+    "gemini:gemini-3.8-flash": 431
    },
    "roundtrip": true
   },
@@ -2982,7 +3188,8 @@
     "llama3": 318,
     "qwen2.5": 330,
     "mistral-nemo": 330,
-    "deepseek-v3": 418
+    "deepseek-v3": 418,
+    "gemini:gemini-3.8-flash": 431
    },
    "roundtrip": true
   },
@@ -2997,7 +3204,8 @@
     "llama3": 318,
     "qwen2.5": 330,
     "mistral-nemo": 330,
-    "deepseek-v3": 418
+    "deepseek-v3": 418,
+    "gemini:gemini-3.8-flash": 431
    },
    "roundtrip": true
   },
@@ -3012,7 +3220,8 @@
     "llama3": 12004,
     "qwen2.5": 13999,
     "mistral-nemo": 14999,
-    "deepseek-v3": 12005
+    "deepseek-v3": 12005,
+    "gemini:gemini-3.8-flash": 13999
    }
   },
   {
@@ -3026,7 +3235,8 @@
     "llama3": 24009,
     "qwen2.5": 26004,
     "mistral-nemo": 26004,
-    "deepseek-v3": 24009
+    "deepseek-v3": 24009,
+    "gemini:gemini-3.8-flash": 30008
    }
   },
   {
@@ -3040,7 +3250,8 @@
     "llama3": 18002,
     "qwen2.5": 19997,
     "mistral-nemo": 19997,
-    "deepseek-v3": 18002
+    "deepseek-v3": 18002,
+    "gemini:gemini-3.8-flash": 19999
    }
   },
   {
@@ -3054,7 +3265,8 @@
     "llama3": 5006,
     "qwen2.5": 7001,
     "mistral-nemo": 7001,
-    "deepseek-v3": 6007
+    "deepseek-v3": 6007,
+    "gemini:gemini-3.8-flash": 8003
    }
   },
   {
@@ -3068,7 +3280,8 @@
     "llama3": 3019,
     "qwen2.5": 3126,
     "mistral-nemo": 3126,
-    "deepseek-v3": 4019
+    "deepseek-v3": 4019,
+    "gemini:gemini-3.8-flash": 4127
    },
    "roundtrip": true
   },
@@ -3083,7 +3296,8 @@
     "llama3": 3019,
     "qwen2.5": 3126,
     "mistral-nemo": 3126,
-    "deepseek-v3": 4019
+    "deepseek-v3": 4019,
+    "gemini:gemini-3.8-flash": 4127
    },
    "roundtrip": true
   },
@@ -3098,7 +3312,8 @@
     "llama3": 3019,
     "qwen2.5": 3126,
     "mistral-nemo": 3126,
-    "deepseek-v3": 4019
+    "deepseek-v3": 4019,
+    "gemini:gemini-3.8-flash": 4127
    },
    "roundtrip": true
   },
@@ -3113,7 +3328,8 @@
     "llama3": 2804,
     "qwen2.5": 2894,
     "mistral-nemo": 2994,
-    "deepseek-v3": 2805
+    "deepseek-v3": 2805,
+    "gemini:gemini-3.8-flash": 2894
    }
   },
   {
@@ -3127,7 +3343,8 @@
     "llama3": 4709,
     "qwen2.5": 4799,
     "mistral-nemo": 4799,
-    "deepseek-v3": 4709
+    "deepseek-v3": 4709,
+    "gemini:gemini-3.8-flash": 5603
    }
   },
   {
@@ -3141,7 +3358,8 @@
     "llama3": 3702,
     "qwen2.5": 3792,
     "mistral-nemo": 3792,
-    "deepseek-v3": 3702
+    "deepseek-v3": 3702,
+    "gemini:gemini-3.8-flash": 3794
    }
   },
   {
@@ -3155,7 +3373,8 @@
     "llama3": 809,
     "qwen2.5": 899,
     "mistral-nemo": 899,
-    "deepseek-v3": 1409
+    "deepseek-v3": 1409,
+    "gemini:gemini-3.8-flash": 1506
    }
   },
   {
@@ -3169,7 +3388,8 @@
     "llama3": 523,
     "qwen2.5": 525,
     "mistral-nemo": 525,
-    "deepseek-v3": 823
+    "deepseek-v3": 823,
+    "gemini:gemini-3.8-flash": 833
    },
    "roundtrip": true
   },
@@ -3184,7 +3404,8 @@
     "llama3": 523,
     "qwen2.5": 525,
     "mistral-nemo": 525,
-    "deepseek-v3": 823
+    "deepseek-v3": 823,
+    "gemini:gemini-3.8-flash": 833
    },
    "roundtrip": true
   },
@@ -3199,7 +3420,8 @@
     "llama3": 523,
     "qwen2.5": 525,
     "mistral-nemo": 525,
-    "deepseek-v3": 823
+    "deepseek-v3": 823,
+    "gemini:gemini-3.8-flash": 833
    },
    "roundtrip": true
   },
@@ -3214,7 +3436,8 @@
     "llama3": 28004,
     "qwen2.5": 29894,
     "mistral-nemo": 30894,
-    "deepseek-v3": 28005
+    "deepseek-v3": 28005,
+    "gemini:gemini-3.8-flash": 29894
    }
   },
   {
@@ -3228,7 +3451,8 @@
     "llama3": 47009,
     "qwen2.5": 48899,
     "mistral-nemo": 48899,
-    "deepseek-v3": 47009
+    "deepseek-v3": 47009,
+    "gemini:gemini-3.8-flash": 56903
    }
   },
   {
@@ -3242,7 +3466,8 @@
     "llama3": 37002,
     "qwen2.5": 38892,
     "mistral-nemo": 38892,
-    "deepseek-v3": 37002
+    "deepseek-v3": 37002,
+    "gemini:gemini-3.8-flash": 38894
    }
   },
   {
@@ -3256,7 +3481,8 @@
     "llama3": 8009,
     "qwen2.5": 9899,
     "mistral-nemo": 9899,
-    "deepseek-v3": 14009
+    "deepseek-v3": 14009,
+    "gemini:gemini-3.8-flash": 15906
    }
   },
   {
@@ -3270,7 +3496,8 @@
     "llama3": 5024,
     "qwen2.5": 5026,
     "mistral-nemo": 5026,
-    "deepseek-v3": 8024
+    "deepseek-v3": 8024,
+    "gemini:gemini-3.8-flash": 8034
    },
    "roundtrip": true
   },
@@ -3285,7 +3512,8 @@
     "llama3": 5024,
     "qwen2.5": 5026,
     "mistral-nemo": 5026,
-    "deepseek-v3": 8024
+    "deepseek-v3": 8024,
+    "gemini:gemini-3.8-flash": 8034
    },
    "roundtrip": true
   },
@@ -3300,7 +3528,8 @@
     "llama3": 5024,
     "qwen2.5": 5026,
     "mistral-nemo": 5026,
-    "deepseek-v3": 8024
+    "deepseek-v3": 8024,
+    "gemini:gemini-3.8-flash": 8034
    },
    "roundtrip": true
   },
@@ -3315,7 +3544,8 @@
     "llama3": 2657,
     "qwen2.5": 2749,
     "mistral-nemo": 2925,
-    "deepseek-v3": 2798
+    "deepseek-v3": 2798,
+    "gemini:gemini-3.8-flash": 2725
    }
   },
   {
@@ -3329,7 +3559,8 @@
     "llama3": 4562,
     "qwen2.5": 4654,
     "mistral-nemo": 4730,
-    "deepseek-v3": 4602
+    "deepseek-v3": 4602,
+    "gemini:gemini-3.8-flash": 5333
    }
   },
   {
@@ -3343,7 +3574,8 @@
     "llama3": 3399,
     "qwen2.5": 3491,
     "mistral-nemo": 3527,
-    "deepseek-v3": 3374
+    "deepseek-v3": 3374,
+    "gemini:gemini-3.8-flash": 3462
    }
   },
   {
@@ -3357,7 +3589,8 @@
     "llama3": 1663,
     "qwen2.5": 1755,
     "mistral-nemo": 1832,
-    "deepseek-v3": 1679
+    "deepseek-v3": 1679,
+    "gemini:gemini-3.8-flash": 1732
    }
   },
   {
@@ -3371,7 +3604,8 @@
     "llama3": 1475,
     "qwen2.5": 1477,
     "mistral-nemo": 1553,
-    "deepseek-v3": 1490
+    "deepseek-v3": 1490,
+    "gemini:gemini-3.8-flash": 1453
    },
    "roundtrip": true
   },
@@ -3386,7 +3620,8 @@
     "llama3": 1475,
     "qwen2.5": 1477,
     "mistral-nemo": 1553,
-    "deepseek-v3": 1490
+    "deepseek-v3": 1490,
+    "gemini:gemini-3.8-flash": 1453
    },
    "roundtrip": true
   },
@@ -3401,7 +3636,8 @@
     "llama3": 1475,
     "qwen2.5": 1477,
     "mistral-nemo": 1553,
-    "deepseek-v3": 1490
+    "deepseek-v3": 1490,
+    "gemini:gemini-3.8-flash": 1453
    },
    "roundtrip": true
   },
@@ -3416,7 +3652,8 @@
     "llama3": 26609,
     "qwen2.5": 28501,
     "mistral-nemo": 30234,
-    "deepseek-v3": 28029
+    "deepseek-v3": 28029,
+    "gemini:gemini-3.8-flash": 28279
    }
   },
   {
@@ -3430,7 +3667,8 @@
     "llama3": 45614,
     "qwen2.5": 47506,
     "mistral-nemo": 48239,
-    "deepseek-v3": 46033
+    "deepseek-v3": 46033,
+    "gemini:gemini-3.8-flash": 54287
    }
   },
   {
@@ -3444,7 +3682,8 @@
     "llama3": 34008,
     "qwen2.5": 35900,
     "mistral-nemo": 36255,
-    "deepseek-v3": 33787
+    "deepseek-v3": 33787,
+    "gemini:gemini-3.8-flash": 35620
    }
   },
   {
@@ -3458,7 +3697,8 @@
     "llama3": 16615,
     "qwen2.5": 18507,
     "mistral-nemo": 19241,
-    "deepseek-v3": 16773
+    "deepseek-v3": 16773,
+    "gemini:gemini-3.8-flash": 18286
    }
   },
   {
@@ -3472,7 +3712,8 @@
     "llama3": 14627,
     "qwen2.5": 14629,
     "mistral-nemo": 15362,
-    "deepseek-v3": 14784
+    "deepseek-v3": 14784,
+    "gemini:gemini-3.8-flash": 14407
    },
    "roundtrip": true
   },
@@ -3487,7 +3728,8 @@
     "llama3": 14627,
     "qwen2.5": 14629,
     "mistral-nemo": 15362,
-    "deepseek-v3": 14784
+    "deepseek-v3": 14784,
+    "gemini:gemini-3.8-flash": 14407
    },
    "roundtrip": true
   },
@@ -3502,7 +3744,8 @@
     "llama3": 14627,
     "qwen2.5": 14629,
     "mistral-nemo": 15362,
-    "deepseek-v3": 14784
+    "deepseek-v3": 14784,
+    "gemini:gemini-3.8-flash": 14407
    },
    "roundtrip": true
   },
@@ -3517,7 +3760,8 @@
     "llama3": 3477,
     "qwen2.5": 3515,
     "mistral-nemo": 3801,
-    "deepseek-v3": 3829
+    "deepseek-v3": 3829,
+    "gemini:gemini-3.8-flash": 3263
    }
   },
   {
@@ -3531,7 +3775,8 @@
     "llama3": 5382,
     "qwen2.5": 5420,
     "mistral-nemo": 5606,
-    "deepseek-v3": 5633
+    "deepseek-v3": 5633,
+    "gemini:gemini-3.8-flash": 5871
    }
   },
   {
@@ -3545,7 +3790,8 @@
     "llama3": 4128,
     "qwen2.5": 4296,
     "mistral-nemo": 4417,
-    "deepseek-v3": 4421
+    "deepseek-v3": 4421,
+    "gemini:gemini-3.8-flash": 3928
    }
   },
   {
@@ -3559,7 +3805,8 @@
     "llama3": 2364,
     "qwen2.5": 2427,
     "mistral-nemo": 2546,
-    "deepseek-v3": 2594
+    "deepseek-v3": 2594,
+    "gemini:gemini-3.8-flash": 2270
    }
   },
   {
@@ -3573,7 +3820,8 @@
     "llama3": 2250,
     "qwen2.5": 2198,
     "mistral-nemo": 2342,
-    "deepseek-v3": 2455
+    "deepseek-v3": 2455,
+    "gemini:gemini-3.8-flash": 1991
    },
    "roundtrip": true
   },
@@ -3588,7 +3836,8 @@
     "llama3": 2250,
     "qwen2.5": 2198,
     "mistral-nemo": 2342,
-    "deepseek-v3": 2455
+    "deepseek-v3": 2455,
+    "gemini:gemini-3.8-flash": 1991
    },
    "roundtrip": true
   },
@@ -3603,7 +3852,8 @@
     "llama3": 2250,
     "qwen2.5": 2198,
     "mistral-nemo": 2342,
-    "deepseek-v3": 2455
+    "deepseek-v3": 2455,
+    "gemini:gemini-3.8-flash": 1991
    },
    "roundtrip": true
   },
@@ -3618,7 +3868,8 @@
     "llama3": 34471,
     "qwen2.5": 35883,
     "mistral-nemo": 38802,
-    "deepseek-v3": 38180
+    "deepseek-v3": 38180,
+    "gemini:gemini-3.8-flash": 33454
    }
   },
   {
@@ -3632,7 +3883,8 @@
     "llama3": 53476,
     "qwen2.5": 54888,
     "mistral-nemo": 56807,
-    "deepseek-v3": 56184
+    "deepseek-v3": 56184,
+    "gemini:gemini-3.8-flash": 59462
    }
   },
   {
@@ -3646,7 +3898,8 @@
     "llama3": 41015,
     "qwen2.5": 43803,
     "mistral-nemo": 44989,
-    "deepseek-v3": 44146
+    "deepseek-v3": 44146,
+    "gemini:gemini-3.8-flash": 40153
    }
   },
   {
@@ -3660,7 +3913,8 @@
     "llama3": 23226,
     "qwen2.5": 24872,
     "mistral-nemo": 26126,
-    "deepseek-v3": 25710
+    "deepseek-v3": 25710,
+    "gemini:gemini-3.8-flash": 23461
    }
   },
   {
@@ -3674,7 +3928,8 @@
     "llama3": 21986,
     "qwen2.5": 21508,
     "mistral-nemo": 22996,
-    "deepseek-v3": 24236
+    "deepseek-v3": 24236,
+    "gemini:gemini-3.8-flash": 19582
    },
    "roundtrip": true
   },
@@ -3689,7 +3944,8 @@
     "llama3": 21986,
     "qwen2.5": 21508,
     "mistral-nemo": 22996,
-    "deepseek-v3": 24236
+    "deepseek-v3": 24236,
+    "gemini:gemini-3.8-flash": 19582
    },
    "roundtrip": true
   },
@@ -3704,7 +3960,8 @@
     "llama3": 21986,
     "qwen2.5": 21508,
     "mistral-nemo": 22996,
-    "deepseek-v3": 24236
+    "deepseek-v3": 24236,
+    "gemini:gemini-3.8-flash": 19582
    },
    "roundtrip": true
   },
@@ -3719,7 +3976,8 @@
     "llama3": 7714,
     "qwen2.5": 11458,
     "mistral-nemo": 11776,
-    "deepseek-v3": 8027
+    "deepseek-v3": 8027,
+    "gemini:gemini-3.8-flash": 11480
    }
   },
   {
@@ -3733,7 +3991,8 @@
     "llama3": 9019,
     "qwen2.5": 12763,
     "mistral-nemo": 12981,
-    "deepseek-v3": 9231
+    "deepseek-v3": 9231,
+    "gemini:gemini-3.8-flash": 13288
    }
   },
   {
@@ -3747,7 +4006,8 @@
     "llama3": 8308,
     "qwen2.5": 12050,
     "mistral-nemo": 12169,
-    "deepseek-v3": 8519
+    "deepseek-v3": 8519,
+    "gemini:gemini-3.8-flash": 12072
    }
   },
   {
@@ -3761,7 +4021,8 @@
     "llama3": 7062,
     "qwen2.5": 10804,
     "mistral-nemo": 10924,
-    "deepseek-v3": 7174
+    "deepseek-v3": 7174,
+    "gemini:gemini-3.8-flash": 10883
    }
   },
   {
@@ -3775,7 +4036,8 @@
     "llama3": 7067,
     "qwen2.5": 10811,
     "mistral-nemo": 10931,
-    "deepseek-v3": 7179
+    "deepseek-v3": 7179,
+    "gemini:gemini-3.8-flash": 10890
    },
    "roundtrip": true
   },
@@ -3790,7 +4052,8 @@
     "llama3": 7067,
     "qwen2.5": 10811,
     "mistral-nemo": 10931,
-    "deepseek-v3": 7179
+    "deepseek-v3": 7179,
+    "gemini:gemini-3.8-flash": 10890
    },
    "roundtrip": true
   },
@@ -3805,7 +4068,8 @@
     "llama3": 6032,
     "qwen2.5": 6255,
     "mistral-nemo": 6480,
-    "deepseek-v3": 5951
+    "deepseek-v3": 5951,
+    "gemini:gemini-3.8-flash": 6088
    },
    "roundtrip": true
   },
@@ -3820,7 +4084,8 @@
     "llama3": 77979,
     "qwen2.5": 115210,
     "mistral-nemo": 118321,
-    "deepseek-v3": 81033
+    "deepseek-v3": 81033,
+    "gemini:gemini-3.8-flash": 115437
    }
   },
   {
@@ -3834,7 +4099,8 @@
     "llama3": 90984,
     "qwen2.5": 128215,
     "mistral-nemo": 130326,
-    "deepseek-v3": 93037
+    "deepseek-v3": 93037,
+    "gemini:gemini-3.8-flash": 133445
    }
   },
   {
@@ -3848,7 +4114,8 @@
     "llama3": 83900,
     "qwen2.5": 121130,
     "mistral-nemo": 122220,
-    "deepseek-v3": 85952
+    "deepseek-v3": 85952,
+    "gemini:gemini-3.8-flash": 121344
    }
   },
   {
@@ -3862,7 +4129,8 @@
     "llama3": 71516,
     "qwen2.5": 108745,
     "mistral-nemo": 109841,
-    "deepseek-v3": 72552
+    "deepseek-v3": 72552,
+    "gemini:gemini-3.8-flash": 109440
    }
   },
   {
@@ -3876,7 +4144,8 @@
     "llama3": 71523,
     "qwen2.5": 108754,
     "mistral-nemo": 109850,
-    "deepseek-v3": 72559
+    "deepseek-v3": 72559,
+    "gemini:gemini-3.8-flash": 109448
    },
    "roundtrip": true
   },
@@ -3891,7 +4160,8 @@
     "llama3": 71523,
     "qwen2.5": 108754,
     "mistral-nemo": 109850,
-    "deepseek-v3": 72559
+    "deepseek-v3": 72559,
+    "gemini:gemini-3.8-flash": 109448
    },
    "roundtrip": true
   },
@@ -3906,7 +4176,8 @@
     "llama3": 59884,
     "qwen2.5": 61912,
     "mistral-nemo": 63932,
-    "deepseek-v3": 58928
+    "deepseek-v3": 58928,
+    "gemini:gemini-3.8-flash": 60395
    },
    "roundtrip": true
   },
@@ -3921,7 +4192,8 @@
     "llama3": 1071,
     "qwen2.5": 1071,
     "mistral-nemo": 1078,
-    "deepseek-v3": 1078
+    "deepseek-v3": 1078,
+    "gemini:gemini-3.8-flash": 1071
    }
   },
   {
@@ -3935,7 +4207,8 @@
     "llama3": 1141,
     "qwen2.5": 1141,
     "mistral-nemo": 1143,
-    "deepseek-v3": 1142
+    "deepseek-v3": 1142,
+    "gemini:gemini-3.8-flash": 1169
    }
   },
   {
@@ -3949,7 +4222,8 @@
     "llama3": 1282,
     "qwen2.5": 1282,
     "mistral-nemo": 1283,
-    "deepseek-v3": 1283
+    "deepseek-v3": 1283,
+    "gemini:gemini-3.8-flash": 1316
    }
   },
   {
@@ -3963,7 +4237,8 @@
     "llama3": 1042,
     "qwen2.5": 1042,
     "mistral-nemo": 1045,
-    "deepseek-v3": 1044
+    "deepseek-v3": 1044,
+    "gemini:gemini-3.8-flash": 1044
    }
   },
   {
@@ -3977,7 +4252,8 @@
     "llama3": 1035,
     "qwen2.5": 1035,
     "mistral-nemo": 1037,
-    "deepseek-v3": 1036
+    "deepseek-v3": 1036,
+    "gemini:gemini-3.8-flash": 1035
    },
    "roundtrip": true
   },
@@ -3992,7 +4268,8 @@
     "llama3": 1035,
     "qwen2.5": 1035,
     "mistral-nemo": 1037,
-    "deepseek-v3": 1036
+    "deepseek-v3": 1036,
+    "gemini:gemini-3.8-flash": 1035
    },
    "roundtrip": true
   },
@@ -4007,7 +4284,8 @@
     "llama3": 1035,
     "qwen2.5": 1035,
     "mistral-nemo": 1037,
-    "deepseek-v3": 1036
+    "deepseek-v3": 1036,
+    "gemini:gemini-3.8-flash": 1035
    },
    "roundtrip": true
   },
@@ -4022,7 +4300,8 @@
     "llama3": 10667,
     "qwen2.5": 10749,
     "mistral-nemo": 10813,
-    "deepseek-v3": 10729
+    "deepseek-v3": 10729,
+    "gemini:gemini-3.8-flash": 10743
    }
   },
   {
@@ -4036,7 +4315,8 @@
     "llama3": 11322,
     "qwen2.5": 11404,
     "mistral-nemo": 11418,
-    "deepseek-v3": 11333
+    "deepseek-v3": 11333,
+    "gemini:gemini-3.8-flash": 11651
    }
   },
   {
@@ -4050,7 +4330,8 @@
     "llama3": 12814,
     "qwen2.5": 12896,
     "mistral-nemo": 12897,
-    "deepseek-v3": 12815
+    "deepseek-v3": 12815,
+    "gemini:gemini-3.8-flash": 13151
    }
   },
   {
@@ -4064,7 +4345,8 @@
     "llama3": 10360,
     "qwen2.5": 10442,
     "mistral-nemo": 10457,
-    "deepseek-v3": 10364
+    "deepseek-v3": 10364,
+    "gemini:gemini-3.8-flash": 10446
    }
   },
   {
@@ -4078,7 +4360,8 @@
     "llama3": 10091,
     "qwen2.5": 10092,
     "mistral-nemo": 10106,
-    "deepseek-v3": 10102
+    "deepseek-v3": 10102,
+    "gemini:gemini-3.8-flash": 10086
    },
    "roundtrip": true
   },
@@ -4093,7 +4376,8 @@
     "llama3": 10091,
     "qwen2.5": 10092,
     "mistral-nemo": 10106,
-    "deepseek-v3": 10102
+    "deepseek-v3": 10102,
+    "gemini:gemini-3.8-flash": 10086
    },
    "roundtrip": true
   },
@@ -4108,7 +4392,8 @@
     "llama3": 10091,
     "qwen2.5": 10092,
     "mistral-nemo": 10106,
-    "deepseek-v3": 10102
+    "deepseek-v3": 10102,
+    "gemini:gemini-3.8-flash": 10086
    },
    "roundtrip": true
   },
@@ -4123,7 +4408,8 @@
     "llama3": 3585,
     "qwen2.5": 3752,
     "mistral-nemo": 4225,
-    "deepseek-v3": 3942
+    "deepseek-v3": 3942,
+    "gemini:gemini-3.8-flash": 3854
    }
   },
   {
@@ -4137,7 +4423,8 @@
     "llama3": 4887,
     "qwen2.5": 5054,
     "mistral-nemo": 5427,
-    "deepseek-v3": 5143
+    "deepseek-v3": 5143,
+    "gemini:gemini-3.8-flash": 5653
    }
   },
   {
@@ -4151,7 +4438,8 @@
     "llama3": 4095,
     "qwen2.5": 4262,
     "mistral-nemo": 4538,
-    "deepseek-v3": 4355
+    "deepseek-v3": 4355,
+    "gemini:gemini-3.8-flash": 4370
    }
   },
   {
@@ -4165,7 +4453,8 @@
     "llama3": 2824,
     "qwen2.5": 2991,
     "mistral-nemo": 3361,
-    "deepseek-v3": 3087
+    "deepseek-v3": 3087,
+    "gemini:gemini-3.8-flash": 3254
    }
   },
   {
@@ -4179,7 +4468,8 @@
     "llama3": 2394,
     "qwen2.5": 2471,
     "mistral-nemo": 2549,
-    "deepseek-v3": 2355
+    "deepseek-v3": 2355,
+    "gemini:gemini-3.8-flash": 2384
    },
    "roundtrip": true
   },
@@ -4194,7 +4484,8 @@
     "llama3": 2394,
     "qwen2.5": 2471,
     "mistral-nemo": 2549,
-    "deepseek-v3": 2355
+    "deepseek-v3": 2355,
+    "gemini:gemini-3.8-flash": 2384
    },
    "roundtrip": true
   },
@@ -4209,7 +4500,8 @@
     "llama3": 2394,
     "qwen2.5": 2471,
     "mistral-nemo": 2549,
-    "deepseek-v3": 2355
+    "deepseek-v3": 2355,
+    "gemini:gemini-3.8-flash": 2384
    },
    "roundtrip": true
   },
@@ -4224,7 +4516,8 @@
     "llama3": 35994,
     "qwen2.5": 38651,
     "mistral-nemo": 43416,
-    "deepseek-v3": 39543
+    "deepseek-v3": 39543,
+    "gemini:gemini-3.8-flash": 39600
    }
   },
   {
@@ -4238,7 +4531,8 @@
     "llama3": 48976,
     "qwen2.5": 51633,
     "mistral-nemo": 55398,
-    "deepseek-v3": 51524
+    "deepseek-v3": 51524,
+    "gemini:gemini-3.8-flash": 57555
    }
   },
   {
@@ -4252,7 +4546,8 @@
     "llama3": 41124,
     "qwen2.5": 43781,
     "mistral-nemo": 46548,
-    "deepseek-v3": 43722
+    "deepseek-v3": 43722,
+    "gemini:gemini-3.8-flash": 44788
    }
   },
   {
@@ -4266,7 +4561,8 @@
     "llama3": 28424,
     "qwen2.5": 31081,
     "mistral-nemo": 34880,
-    "deepseek-v3": 31005
+    "deepseek-v3": 31005,
+    "gemini:gemini-3.8-flash": 33580
    }
   },
   {
@@ -4280,7 +4576,8 @@
     "llama3": 23968,
     "qwen2.5": 24735,
     "mistral-nemo": 25504,
-    "deepseek-v3": 23521
+    "deepseek-v3": 23521,
+    "gemini:gemini-3.8-flash": 23730
    },
    "roundtrip": true
   },
@@ -4295,7 +4592,8 @@
     "llama3": 23968,
     "qwen2.5": 24735,
     "mistral-nemo": 25504,
-    "deepseek-v3": 23521
+    "deepseek-v3": 23521,
+    "gemini:gemini-3.8-flash": 23730
    },
    "roundtrip": true
   },
@@ -4310,7 +4608,8 @@
     "llama3": 23968,
     "qwen2.5": 24735,
     "mistral-nemo": 25504,
-    "deepseek-v3": 23521
+    "deepseek-v3": 23521,
+    "gemini:gemini-3.8-flash": 23730
    },
    "roundtrip": true
   },
@@ -4325,7 +4624,8 @@
     "llama3": 1631,
     "qwen2.5": 1936,
     "mistral-nemo": 2041,
-    "deepseek-v3": 1836
+    "deepseek-v3": 1836,
+    "gemini:gemini-3.8-flash": 2064
    }
   },
   {
@@ -4339,7 +4639,8 @@
     "llama3": 2736,
     "qwen2.5": 3041,
     "mistral-nemo": 3047,
-    "deepseek-v3": 2842
+    "deepseek-v3": 2842,
+    "gemini:gemini-3.8-flash": 3473
    }
   },
   {
@@ -4353,7 +4654,8 @@
     "llama3": 2029,
     "qwen2.5": 2334,
     "mistral-nemo": 2340,
-    "deepseek-v3": 2135
+    "deepseek-v3": 2135,
+    "gemini:gemini-3.8-flash": 2464
    }
   },
   {
@@ -4367,7 +4669,8 @@
     "llama3": 943,
     "qwen2.5": 1250,
     "mistral-nemo": 1257,
-    "deepseek-v3": 951
+    "deepseek-v3": 951,
+    "gemini:gemini-3.8-flash": 1379
    },
    "roundtrip": true
   },
@@ -4382,7 +4685,8 @@
     "llama3": 943,
     "qwen2.5": 1250,
     "mistral-nemo": 1257,
-    "deepseek-v3": 951
+    "deepseek-v3": 951,
+    "gemini:gemini-3.8-flash": 1379
    },
    "roundtrip": true
   },
@@ -4397,7 +4701,8 @@
     "llama3": 943,
     "qwen2.5": 1250,
     "mistral-nemo": 1257,
-    "deepseek-v3": 951
+    "deepseek-v3": 951,
+    "gemini:gemini-3.8-flash": 1379
    },
    "roundtrip": true
   },
@@ -4412,7 +4717,8 @@
     "llama3": 16275,
     "qwen2.5": 20131,
     "mistral-nemo": 21208,
-    "deepseek-v3": 18349
+    "deepseek-v3": 18349,
+    "gemini:gemini-3.8-flash": 21459
    }
   },
   {
@@ -4426,7 +4732,8 @@
     "llama3": 27280,
     "qwen2.5": 31136,
     "mistral-nemo": 31214,
-    "deepseek-v3": 28355
+    "deepseek-v3": 28355,
+    "gemini:gemini-3.8-flash": 35468
    }
   },
   {
@@ -4440,7 +4747,8 @@
     "llama3": 20273,
     "qwen2.5": 24129,
     "mistral-nemo": 24207,
-    "deepseek-v3": 21348
+    "deepseek-v3": 21348,
+    "gemini:gemini-3.8-flash": 25459
    }
   },
   {
@@ -4454,7 +4762,8 @@
     "llama3": 9288,
     "qwen2.5": 13146,
     "mistral-nemo": 13225,
-    "deepseek-v3": 9365
+    "deepseek-v3": 9365,
+    "gemini:gemini-3.8-flash": 14475
    },
    "roundtrip": true
   },
@@ -4469,7 +4778,8 @@
     "llama3": 9288,
     "qwen2.5": 13146,
     "mistral-nemo": 13225,
-    "deepseek-v3": 9365
+    "deepseek-v3": 9365,
+    "gemini:gemini-3.8-flash": 14475
    },
    "roundtrip": true
   },
@@ -4484,7 +4794,8 @@
     "llama3": 9288,
     "qwen2.5": 13146,
     "mistral-nemo": 13225,
-    "deepseek-v3": 9365
+    "deepseek-v3": 9365,
+    "gemini:gemini-3.8-flash": 14475
    },
    "roundtrip": true
   },
@@ -4499,7 +4810,8 @@
     "llama3": 6882,
     "qwen2.5": 9015,
     "mistral-nemo": 9258,
-    "deepseek-v3": 7126
+    "deepseek-v3": 7126,
+    "gemini:gemini-3.8-flash": 9234
    }
   },
   {
@@ -4513,7 +4825,8 @@
     "llama3": 8633,
     "qwen2.5": 10766,
     "mistral-nemo": 10874,
-    "deepseek-v3": 8742
+    "deepseek-v3": 8742,
+    "gemini:gemini-3.8-flash": 11660
    }
   },
   {
@@ -4527,7 +4840,8 @@
     "llama3": 7555,
     "qwen2.5": 9688,
     "mistral-nemo": 9767,
-    "deepseek-v3": 7664
+    "deepseek-v3": 7664,
+    "gemini:gemini-3.8-flash": 9916
    }
   },
   {
@@ -4541,7 +4855,8 @@
     "llama3": 6067,
     "qwen2.5": 8200,
     "mistral-nemo": 8310,
-    "deepseek-v3": 6178
+    "deepseek-v3": 6178,
+    "gemini:gemini-3.8-flash": 8438
    }
   },
   {
@@ -4555,7 +4870,8 @@
     "llama3": 5992,
     "qwen2.5": 8103,
     "mistral-nemo": 8213,
-    "deepseek-v3": 6103
+    "deepseek-v3": 6103,
+    "gemini:gemini-3.8-flash": 8340
    },
    "roundtrip": true
   },
@@ -4570,7 +4886,8 @@
     "llama3": 1822,
     "qwen2.5": 2307,
     "mistral-nemo": 2348,
-    "deepseek-v3": 1838
+    "deepseek-v3": 1838,
+    "gemini:gemini-3.8-flash": 2451
    },
    "roundtrip": true
   },
@@ -4585,7 +4902,8 @@
     "llama3": 1739,
     "qwen2.5": 2199,
     "mistral-nemo": 2242,
-    "deepseek-v3": 1756
+    "deepseek-v3": 1756,
+    "gemini:gemini-3.8-flash": 2337
    },
    "roundtrip": true
   },
@@ -4600,7 +4918,8 @@
     "llama3": 2865,
     "qwen2.5": 3372,
     "mistral-nemo": 3546,
-    "deepseek-v3": 3013
+    "deepseek-v3": 3013,
+    "gemini:gemini-3.8-flash": 3404
    }
   },
   {
@@ -4614,7 +4933,8 @@
     "llama3": 1893,
     "qwen2.5": 2400,
     "mistral-nemo": 2441,
-    "deepseek-v3": 1909
+    "deepseek-v3": 1909,
+    "gemini:gemini-3.8-flash": 2542
    }
   },
   {
@@ -4628,7 +4948,8 @@
     "llama3": 1045,
     "qwen2.5": 1231,
     "mistral-nemo": 1264,
-    "deepseek-v3": 1048
+    "deepseek-v3": 1048,
+    "gemini:gemini-3.8-flash": 1340
    },
    "roundtrip": true
   },
@@ -4643,7 +4964,8 @@
     "llama3": 1983,
     "qwen2.5": 2181,
     "mistral-nemo": 2345,
-    "deepseek-v3": 2118
+    "deepseek-v3": 2118,
+    "gemini:gemini-3.8-flash": 2182
    }
   },
   {
@@ -4657,7 +4979,8 @@
     "llama3": 1085,
     "qwen2.5": 1283,
     "mistral-nemo": 1314,
-    "deepseek-v3": 1087
+    "deepseek-v3": 1087,
+    "gemini:gemini-3.8-flash": 1386
    }
   },
   {
@@ -4671,7 +4994,8 @@
     "llama3": 68009,
     "qwen2.5": 89779,
     "mistral-nemo": 92002,
-    "deepseek-v3": 69971
+    "deepseek-v3": 69971,
+    "gemini:gemini-3.8-flash": 92120
    }
   },
   {
@@ -4685,7 +5009,8 @@
     "llama3": 85360,
     "qwen2.5": 107130,
     "mistral-nemo": 108018,
-    "deepseek-v3": 85987
+    "deepseek-v3": 85987,
+    "gemini:gemini-3.8-flash": 116146
    }
   },
   {
@@ -4699,7 +5024,8 @@
     "llama3": 74638,
     "qwen2.5": 96408,
     "mistral-nemo": 97036,
-    "deepseek-v3": 75240
+    "deepseek-v3": 75240,
+    "gemini:gemini-3.8-flash": 98749
    }
   },
   {
@@ -4713,7 +5039,8 @@
     "llama3": 59808,
     "qwen2.5": 81578,
     "mistral-nemo": 82468,
-    "deepseek-v3": 60437
+    "deepseek-v3": 60437,
+    "gemini:gemini-3.8-flash": 84124
    }
   },
   {
@@ -4727,7 +5054,8 @@
     "llama3": 58834,
     "qwen2.5": 80048,
     "mistral-nemo": 80938,
-    "deepseek-v3": 59463
+    "deepseek-v3": 59463,
+    "gemini:gemini-3.8-flash": 82593
    },
    "roundtrip": true
   },
@@ -4742,7 +5070,8 @@
     "llama3": 17537,
     "qwen2.5": 24507,
     "mistral-nemo": 24838,
-    "deepseek-v3": 17624
+    "deepseek-v3": 17624,
+    "gemini:gemini-3.8-flash": 25920
    },
    "roundtrip": true
   },
@@ -4757,7 +5086,8 @@
     "llama3": 16619,
     "qwen2.5": 23029,
     "mistral-nemo": 23362,
-    "deepseek-v3": 16707
+    "deepseek-v3": 16707,
+    "gemini:gemini-3.8-flash": 24371
    },
    "roundtrip": true
   },
@@ -4772,7 +5102,8 @@
     "llama3": 28244,
     "qwen2.5": 35770,
     "mistral-nemo": 37434,
-    "deepseek-v3": 29663
+    "deepseek-v3": 29663,
+    "gemini:gemini-3.8-flash": 36106
    }
   },
   {
@@ -4786,7 +5117,8 @@
     "llama3": 18507,
     "qwen2.5": 26033,
     "mistral-nemo": 26364,
-    "deepseek-v3": 18594
+    "deepseek-v3": 18594,
+    "gemini:gemini-3.8-flash": 27444
    }
   },
   {
@@ -4800,7 +5132,8 @@
     "llama3": 9749,
     "qwen2.5": 13666,
     "mistral-nemo": 13915,
-    "deepseek-v3": 9754
+    "deepseek-v3": 9754,
+    "gemini:gemini-3.8-flash": 14676
    },
    "roundtrip": true
   },
@@ -4815,7 +5148,8 @@
     "llama3": 19683,
     "qwen2.5": 24148,
     "mistral-nemo": 25726,
-    "deepseek-v3": 21018
+    "deepseek-v3": 21018,
+    "gemini:gemini-3.8-flash": 24149
    }
   },
   {
@@ -4829,7 +5163,8 @@
     "llama3": 10685,
     "qwen2.5": 15150,
     "mistral-nemo": 15395,
-    "deepseek-v3": 10687
+    "deepseek-v3": 10687,
+    "gemini:gemini-3.8-flash": 16153
    }
   },
   {
@@ -4843,7 +5178,8 @@
     "llama3": 985,
     "qwen2.5": 1069,
     "mistral-nemo": 1193,
-    "deepseek-v3": 1072
+    "deepseek-v3": 1072,
+    "gemini:gemini-3.8-flash": 1084
    }
   },
   {
@@ -4857,7 +5193,8 @@
     "llama3": 1917,
     "qwen2.5": 2001,
     "mistral-nemo": 2032,
-    "deepseek-v3": 1932
+    "deepseek-v3": 1932,
+    "gemini:gemini-3.8-flash": 2410
    }
   },
   {
@@ -4871,7 +5208,8 @@
     "llama3": 1393,
     "qwen2.5": 1483,
     "mistral-nemo": 1514,
-    "deepseek-v3": 1413
+    "deepseek-v3": 1413,
+    "gemini:gemini-3.8-flash": 1567
    }
   },
   {
@@ -4885,7 +5223,8 @@
     "llama3": 494,
     "qwen2.5": 578,
     "mistral-nemo": 615,
-    "deepseek-v3": 519
+    "deepseek-v3": 519,
+    "gemini:gemini-3.8-flash": 646
    }
   },
   {
@@ -4899,7 +5238,8 @@
     "llama3": 397,
     "qwen2.5": 393,
     "mistral-nemo": 450,
-    "deepseek-v3": 429
+    "deepseek-v3": 429,
+    "gemini:gemini-3.8-flash": 487
    },
    "roundtrip": true
   },
@@ -4914,7 +5254,8 @@
     "llama3": 397,
     "qwen2.5": 393,
     "mistral-nemo": 450,
-    "deepseek-v3": 429
+    "deepseek-v3": 429,
+    "gemini:gemini-3.8-flash": 487
    },
    "roundtrip": true
   },
@@ -4929,7 +5270,8 @@
     "llama3": 397,
     "qwen2.5": 393,
     "mistral-nemo": 450,
-    "deepseek-v3": 429
+    "deepseek-v3": 429,
+    "gemini:gemini-3.8-flash": 487
    },
    "roundtrip": true
   },
@@ -4944,7 +5286,8 @@
     "llama3": 9632,
     "qwen2.5": 11473,
     "mistral-nemo": 12669,
-    "deepseek-v3": 10518
+    "deepseek-v3": 10518,
+    "gemini:gemini-3.8-flash": 11587
    }
   },
   {
@@ -4958,7 +5301,8 @@
     "llama3": 18973,
     "qwen2.5": 20814,
     "mistral-nemo": 21068,
-    "deepseek-v3": 19128
+    "deepseek-v3": 19128,
+    "gemini:gemini-3.8-flash": 24867
    }
   },
   {
@@ -4972,7 +5316,8 @@
     "llama3": 13723,
     "qwen2.5": 15613,
     "mistral-nemo": 15869,
-    "deepseek-v3": 13938
+    "deepseek-v3": 13938,
+    "gemini:gemini-3.8-flash": 16463
    }
   },
   {
@@ -4986,7 +5331,8 @@
     "llama3": 4751,
     "qwen2.5": 6592,
     "mistral-nemo": 6892,
-    "deepseek-v3": 4960
+    "deepseek-v3": 4960,
+    "gemini:gemini-3.8-flash": 7260
    }
   },
   {
@@ -5000,7 +5346,8 @@
     "llama3": 3664,
     "qwen2.5": 3617,
     "mistral-nemo": 4169,
-    "deepseek-v3": 4016
+    "deepseek-v3": 4016,
+    "gemini:gemini-3.8-flash": 4570
    },
    "roundtrip": true
   },
@@ -5015,7 +5362,8 @@
     "llama3": 3664,
     "qwen2.5": 3617,
     "mistral-nemo": 4169,
-    "deepseek-v3": 4016
+    "deepseek-v3": 4016,
+    "gemini:gemini-3.8-flash": 4570
    },
    "roundtrip": true
   },
@@ -5030,7 +5378,8 @@
     "llama3": 3664,
     "qwen2.5": 3617,
     "mistral-nemo": 4169,
-    "deepseek-v3": 4016
+    "deepseek-v3": 4016,
+    "gemini:gemini-3.8-flash": 4570
    },
    "roundtrip": true
   },
@@ -5045,7 +5394,8 @@
     "llama3": 7198,
     "qwen2.5": 9247,
     "mistral-nemo": 9618,
-    "deepseek-v3": 7453
+    "deepseek-v3": 7453,
+    "gemini:gemini-3.8-flash": 9371
    }
   },
   {
@@ -5059,7 +5409,8 @@
     "llama3": 9207,
     "qwen2.5": 11256,
     "mistral-nemo": 11516,
-    "deepseek-v3": 9351
+    "deepseek-v3": 9351,
+    "gemini:gemini-3.8-flash": 12125
    }
   },
   {
@@ -5073,7 +5424,8 @@
     "llama3": 7923,
     "qwen2.5": 9980,
     "mistral-nemo": 10182,
-    "deepseek-v3": 8080
+    "deepseek-v3": 8080,
+    "gemini:gemini-3.8-flash": 10098
    }
   },
   {
@@ -5087,7 +5439,8 @@
     "llama3": 5994,
     "qwen2.5": 8043,
     "mistral-nemo": 8118,
-    "deepseek-v3": 6045
+    "deepseek-v3": 6045,
+    "gemini:gemini-3.8-flash": 8242
    }
   },
   {
@@ -5101,7 +5454,8 @@
     "llama3": 5604,
     "qwen2.5": 7564,
     "mistral-nemo": 7638,
-    "deepseek-v3": 5654
+    "deepseek-v3": 5654,
+    "gemini:gemini-3.8-flash": 7773
    },
    "roundtrip": true
   },
@@ -5116,7 +5470,8 @@
     "llama3": 3463,
     "qwen2.5": 4505,
     "mistral-nemo": 4557,
-    "deepseek-v3": 3492
+    "deepseek-v3": 3492,
+    "gemini:gemini-3.8-flash": 4718
    },
    "roundtrip": true
   },
@@ -5131,7 +5486,8 @@
     "llama3": 2758,
     "qwen2.5": 2928,
     "mistral-nemo": 3020,
-    "deepseek-v3": 2722
+    "deepseek-v3": 2722,
+    "gemini:gemini-3.8-flash": 2907
    },
    "roundtrip": true
   },
@@ -5146,7 +5502,8 @@
     "llama3": 5153,
     "qwen2.5": 6284,
     "mistral-nemo": 6634,
-    "deepseek-v3": 5387
+    "deepseek-v3": 5387,
+    "gemini:gemini-3.8-flash": 6330
    }
   },
   {
@@ -5160,7 +5517,8 @@
     "llama3": 3849,
     "qwen2.5": 4980,
     "mistral-nemo": 5034,
-    "deepseek-v3": 3880
+    "deepseek-v3": 3880,
+    "gemini:gemini-3.8-flash": 5183
    }
   },
   {
@@ -5174,7 +5532,8 @@
     "llama3": 1194,
     "qwen2.5": 1319,
     "mistral-nemo": 1353,
-    "deepseek-v3": 1200
+    "deepseek-v3": 1200,
+    "gemini:gemini-3.8-flash": 1424
    },
    "roundtrip": true
   },
@@ -5189,7 +5548,8 @@
     "llama3": 2826,
     "qwen2.5": 3032,
     "mistral-nemo": 3362,
-    "deepseek-v3": 3037
+    "deepseek-v3": 3037,
+    "gemini:gemini-3.8-flash": 2970
    }
   },
   {
@@ -5203,7 +5563,8 @@
     "llama3": 1543,
     "qwen2.5": 1749,
     "mistral-nemo": 1783,
-    "deepseek-v3": 1550
+    "deepseek-v3": 1550,
+    "gemini:gemini-3.8-flash": 1841
    }
   },
   {
@@ -5217,7 +5578,8 @@
     "llama3": 71863,
     "qwen2.5": 93021,
     "mistral-nemo": 96720,
-    "deepseek-v3": 74290
+    "deepseek-v3": 74290,
+    "gemini:gemini-3.8-flash": 94400
    }
   },
   {
@@ -5231,7 +5593,8 @@
     "llama3": 91872,
     "qwen2.5": 113030,
     "mistral-nemo": 115628,
-    "deepseek-v3": 93198
+    "deepseek-v3": 93198,
+    "gemini:gemini-3.8-flash": 121814
    }
   },
   {
@@ -5245,7 +5608,8 @@
     "llama3": 79048,
     "qwen2.5": 100339,
     "mistral-nemo": 102362,
-    "deepseek-v3": 80561
+    "deepseek-v3": 80561,
+    "gemini:gemini-3.8-flash": 101708
    }
   },
   {
@@ -5259,7 +5623,8 @@
     "llama3": 59743,
     "qwen2.5": 80901,
     "mistral-nemo": 81589,
-    "deepseek-v3": 60114
+    "deepseek-v3": 60114,
+    "gemini:gemini-3.8-flash": 83011
    }
   },
   {
@@ -5273,7 +5638,8 @@
     "llama3": 55573,
     "qwen2.5": 74843,
     "mistral-nemo": 75548,
-    "deepseek-v3": 55943
+    "deepseek-v3": 55943,
+    "gemini:gemini-3.8-flash": 77053
    },
    "roundtrip": true
   },
@@ -5288,7 +5654,8 @@
     "llama3": 34452,
     "qwen2.5": 45525,
     "mistral-nemo": 46052,
-    "deepseek-v3": 34641
+    "deepseek-v3": 34641,
+    "gemini:gemini-3.8-flash": 47592
    },
    "roundtrip": true
   },
@@ -5303,7 +5670,8 @@
     "llama3": 27239,
     "qwen2.5": 29761,
     "mistral-nemo": 30712,
-    "deepseek-v3": 26975
+    "deepseek-v3": 26975,
+    "gemini:gemini-3.8-flash": 29619
    },
    "roundtrip": true
   },
@@ -5318,7 +5686,8 @@
     "llama3": 51710,
     "qwen2.5": 64671,
     "mistral-nemo": 68190,
-    "deepseek-v3": 53953
+    "deepseek-v3": 53953,
+    "gemini:gemini-3.8-flash": 65133
    }
   },
   {
@@ -5332,7 +5701,8 @@
     "llama3": 38618,
     "qwen2.5": 51579,
     "mistral-nemo": 52090,
-    "deepseek-v3": 38809
+    "deepseek-v3": 38809,
+    "gemini:gemini-3.8-flash": 53546
    }
   },
   {
@@ -5346,7 +5716,8 @@
     "llama3": 11281,
     "qwen2.5": 14322,
     "mistral-nemo": 14654,
-    "deepseek-v3": 11276
+    "deepseek-v3": 11276,
+    "gemini:gemini-3.8-flash": 15278
    },
    "roundtrip": true
   },
@@ -5361,7 +5732,8 @@
     "llama3": 28285,
     "qwen2.5": 33200,
     "mistral-nemo": 36522,
-    "deepseek-v3": 30334
+    "deepseek-v3": 30334,
+    "gemini:gemini-3.8-flash": 32575
    }
   },
   {
@@ -5375,7 +5747,8 @@
     "llama3": 15419,
     "qwen2.5": 20334,
     "mistral-nemo": 20648,
-    "deepseek-v3": 15415
+    "deepseek-v3": 15415,
+    "gemini:gemini-3.8-flash": 21186
    }
   },
   {
@@ -5389,7 +5762,8 @@
     "llama3": 18805,
     "qwen2.5": 22015,
     "mistral-nemo": 23197,
-    "deepseek-v3": 20720
+    "deepseek-v3": 20720,
+    "gemini:gemini-3.8-flash": 22252
    }
   },
   {
@@ -5403,7 +5777,8 @@
     "llama3": 30821,
     "qwen2.5": 34031,
     "mistral-nemo": 34485,
-    "deepseek-v3": 32021
+    "deepseek-v3": 32021,
+    "gemini:gemini-3.8-flash": 38417
    }
   },
   {
@@ -5417,7 +5792,8 @@
     "llama3": 22284,
     "qwen2.5": 25503,
     "mistral-nemo": 25895,
-    "deepseek-v3": 23382
+    "deepseek-v3": 23382,
+    "gemini:gemini-3.8-flash": 26345
    }
   },
   {
@@ -5431,7 +5807,8 @@
     "llama3": 9862,
     "qwen2.5": 12380,
     "mistral-nemo": 12783,
-    "deepseek-v3": 10413
+    "deepseek-v3": 10413,
+    "gemini:gemini-3.8-flash": 12745
    },
    "roundtrip": true
   },
@@ -5446,7 +5823,8 @@
     "llama3": 9862,
     "qwen2.5": 12380,
     "mistral-nemo": 12783,
-    "deepseek-v3": 10413
+    "deepseek-v3": 10413,
+    "gemini:gemini-3.8-flash": 12745
    },
    "roundtrip": true
   },
@@ -5461,7 +5839,8 @@
     "llama3": 9157,
     "qwen2.5": 10807,
     "mistral-nemo": 11266,
-    "deepseek-v3": 9666
+    "deepseek-v3": 9666,
+    "gemini:gemini-3.8-flash": 10954
    },
    "roundtrip": true
   },
@@ -5476,7 +5855,8 @@
     "llama3": 188194,
     "qwen2.5": 220294,
     "mistral-nemo": 232240,
-    "deepseek-v3": 207330
+    "deepseek-v3": 207330,
+    "gemini:gemini-3.8-flash": 222899
    }
   },
   {
@@ -5490,7 +5870,8 @@
     "llama3": 308772,
     "qwen2.5": 340872,
     "mistral-nemo": 345524,
-    "deepseek-v3": 320758
+    "deepseek-v3": 320758,
+    "gemini:gemini-3.8-flash": 385075
    }
   },
   {
@@ -5504,7 +5885,8 @@
     "llama3": 223286,
     "qwen2.5": 255504,
     "mistral-nemo": 259398,
-    "deepseek-v3": 234321
+    "deepseek-v3": 234321,
+    "gemini:gemini-3.8-flash": 264030
    }
   },
   {
@@ -5518,7 +5900,8 @@
     "llama3": 99632,
     "qwen2.5": 125739,
     "mistral-nemo": 129737,
-    "deepseek-v3": 104952
+    "deepseek-v3": 104952,
+    "gemini:gemini-3.8-flash": 129619
    },
    "roundtrip": true
   },
@@ -5533,7 +5916,8 @@
     "llama3": 99632,
     "qwen2.5": 125739,
     "mistral-nemo": 129737,
-    "deepseek-v3": 104952
+    "deepseek-v3": 104952,
+    "gemini:gemini-3.8-flash": 129619
    },
    "roundtrip": true
   },
@@ -5548,7 +5932,8 @@
     "llama3": 92525,
     "qwen2.5": 110112,
     "mistral-nemo": 114532,
-    "deepseek-v3": 97373
+    "deepseek-v3": 97373,
+    "gemini:gemini-3.8-flash": 111890
    },
    "roundtrip": true
   },
@@ -5563,7 +5948,8 @@
     "llama3": 5412,
     "qwen2.5": 6056,
     "mistral-nemo": 6559,
-    "deepseek-v3": 5720
+    "deepseek-v3": 5720,
+    "gemini:gemini-3.8-flash": 5745
    }
   },
   {
@@ -5577,7 +5963,8 @@
     "llama3": 9811,
     "qwen2.5": 10455,
     "mistral-nemo": 10514,
-    "deepseek-v3": 9832
+    "deepseek-v3": 9832,
+    "gemini:gemini-3.8-flash": 12040
    }
   },
   {
@@ -5591,7 +5978,8 @@
     "llama3": 6608,
     "qwen2.5": 7278,
     "mistral-nemo": 7279,
-    "deepseek-v3": 6561
+    "deepseek-v3": 6561,
+    "gemini:gemini-3.8-flash": 7380
    }
   },
   {
@@ -5605,7 +5993,8 @@
     "llama3": 3537,
     "qwen2.5": 4178,
     "mistral-nemo": 4206,
-    "deepseek-v3": 3637
+    "deepseek-v3": 3637,
+    "gemini:gemini-3.8-flash": 3986
    },
    "roundtrip": true
   },
@@ -5620,7 +6009,8 @@
     "llama3": 3537,
     "qwen2.5": 4178,
     "mistral-nemo": 4206,
-    "deepseek-v3": 3637
+    "deepseek-v3": 3637,
+    "gemini:gemini-3.8-flash": 3986
    },
    "roundtrip": true
   },
@@ -5635,7 +6025,8 @@
     "llama3": 3537,
     "qwen2.5": 4178,
     "mistral-nemo": 4206,
-    "deepseek-v3": 3637
+    "deepseek-v3": 3637,
+    "gemini:gemini-3.8-flash": 3986
    },
    "roundtrip": true
   },
@@ -5650,7 +6041,8 @@
     "llama3": 53396,
     "qwen2.5": 60008,
     "mistral-nemo": 65072,
-    "deepseek-v3": 56537
+    "deepseek-v3": 56537,
+    "gemini:gemini-3.8-flash": 57209
    }
   },
   {
@@ -5664,7 +6056,8 @@
     "llama3": 96936,
     "qwen2.5": 103548,
     "mistral-nemo": 104183,
-    "deepseek-v3": 97233
+    "deepseek-v3": 97233,
+    "gemini:gemini-3.8-flash": 119475
    }
   },
   {
@@ -5678,7 +6071,8 @@
     "llama3": 65387,
     "qwen2.5": 72188,
     "mistral-nemo": 72422,
-    "deepseek-v3": 64910
+    "deepseek-v3": 64910,
+    "gemini:gemini-3.8-flash": 73393
    }
   },
   {
@@ -5692,7 +6086,8 @@
     "llama3": 34208,
     "qwen2.5": 40702,
     "mistral-nemo": 40937,
-    "deepseek-v3": 35311
+    "deepseek-v3": 35311,
+    "gemini:gemini-3.8-flash": 38981
    },
    "roundtrip": true
   },
@@ -5707,7 +6102,8 @@
     "llama3": 34208,
     "qwen2.5": 40702,
     "mistral-nemo": 40937,
-    "deepseek-v3": 35311
+    "deepseek-v3": 35311,
+    "gemini:gemini-3.8-flash": 38981
    },
    "roundtrip": true
   },
@@ -5722,7 +6118,8 @@
     "llama3": 34005,
     "qwen2.5": 40590,
     "mistral-nemo": 40827,
-    "deepseek-v3": 35109
+    "deepseek-v3": 35109,
+    "gemini:gemini-3.8-flash": 38870
    },
    "roundtrip": true
   },
@@ -5737,7 +6134,8 @@
     "llama3": 3898,
     "qwen2.5": 4109,
     "mistral-nemo": 4481,
-    "deepseek-v3": 4336
+    "deepseek-v3": 4336,
+    "gemini:gemini-3.8-flash": 4293
    }
   },
   {
@@ -5751,7 +6149,8 @@
     "llama3": 7578,
     "qwen2.5": 7789,
     "mistral-nemo": 7962,
-    "deepseek-v3": 7767
+    "deepseek-v3": 7767,
+    "gemini:gemini-3.8-flash": 9328
    }
   },
   {
@@ -5765,7 +6164,8 @@
     "llama3": 4806,
     "qwen2.5": 5017,
     "mistral-nemo": 5045,
-    "deepseek-v3": 4875
+    "deepseek-v3": 4875,
+    "gemini:gemini-3.8-flash": 5569
    }
   },
   {
@@ -5779,7 +6179,8 @@
     "llama3": 3178,
     "qwen2.5": 3390,
     "mistral-nemo": 3730,
-    "deepseek-v3": 3538
+    "deepseek-v3": 3538,
+    "gemini:gemini-3.8-flash": 3553
    },
    "roundtrip": true
   },
@@ -5794,7 +6195,8 @@
     "llama3": 3178,
     "qwen2.5": 3390,
     "mistral-nemo": 3730,
-    "deepseek-v3": 3538
+    "deepseek-v3": 3538,
+    "gemini:gemini-3.8-flash": 3553
    },
    "roundtrip": true
   },
@@ -5809,7 +6211,8 @@
     "llama3": 3178,
     "qwen2.5": 3390,
     "mistral-nemo": 3730,
-    "deepseek-v3": 3538
+    "deepseek-v3": 3538,
+    "gemini:gemini-3.8-flash": 3553
    },
    "roundtrip": true
   },
@@ -5824,7 +6227,8 @@
     "llama3": 39810,
     "qwen2.5": 42992,
     "mistral-nemo": 46737,
-    "deepseek-v3": 44203
+    "deepseek-v3": 44203,
+    "gemini:gemini-3.8-flash": 44835
    }
   },
   {
@@ -5838,7 +6242,8 @@
     "llama3": 76565,
     "qwen2.5": 79747,
     "mistral-nemo": 81493,
-    "deepseek-v3": 78459
+    "deepseek-v3": 78459,
+    "gemini:gemini-3.8-flash": 95095
    }
   },
   {
@@ -5852,7 +6257,8 @@
     "llama3": 48903,
     "qwen2.5": 52085,
     "mistral-nemo": 52366,
-    "deepseek-v3": 49582
+    "deepseek-v3": 49582,
+    "gemini:gemini-3.8-flash": 57586
    }
   },
   {
@@ -5866,7 +6272,8 @@
     "llama3": 32340,
     "qwen2.5": 35524,
     "mistral-nemo": 38928,
-    "deepseek-v3": 35924
+    "deepseek-v3": 35924,
+    "gemini:gemini-3.8-flash": 37121
    },
    "roundtrip": true
   },
@@ -5881,7 +6288,8 @@
     "llama3": 32340,
     "qwen2.5": 35524,
     "mistral-nemo": 38928,
-    "deepseek-v3": 35924
+    "deepseek-v3": 35924,
+    "gemini:gemini-3.8-flash": 37121
    },
    "roundtrip": true
   },
@@ -5896,7 +6304,8 @@
     "llama3": 32340,
     "qwen2.5": 35524,
     "mistral-nemo": 38928,
-    "deepseek-v3": 35924
+    "deepseek-v3": 35924,
+    "gemini:gemini-3.8-flash": 37121
    },
    "roundtrip": true
   },
@@ -5911,7 +6320,8 @@
     "llama3": 6813,
     "qwen2.5": 9072,
     "mistral-nemo": 9163,
-    "deepseek-v3": 7015
+    "deepseek-v3": 7015,
+    "gemini:gemini-3.8-flash": 8935
    }
   },
   {
@@ -5925,7 +6335,8 @@
     "llama3": 11959,
     "qwen2.5": 14218,
     "mistral-nemo": 14136,
-    "deepseek-v3": 11656
+    "deepseek-v3": 11656,
+    "gemini:gemini-3.8-flash": 15699
    }
   },
   {
@@ -5939,7 +6350,8 @@
     "llama3": 8702,
     "qwen2.5": 10961,
     "mistral-nemo": 10939,
-    "deepseek-v3": 8680
+    "deepseek-v3": 8680,
+    "gemini:gemini-3.8-flash": 11456
    }
   },
   {
@@ -5953,7 +6365,8 @@
     "llama3": 5494,
     "qwen2.5": 7556,
     "mistral-nemo": 7591,
-    "deepseek-v3": 5612
+    "deepseek-v3": 5612,
+    "gemini:gemini-3.8-flash": 7364
    },
    "roundtrip": true
   },
@@ -5968,7 +6381,8 @@
     "llama3": 5494,
     "qwen2.5": 7556,
     "mistral-nemo": 7591,
-    "deepseek-v3": 5612
+    "deepseek-v3": 5612,
+    "gemini:gemini-3.8-flash": 7364
    },
    "roundtrip": true
   },
@@ -5983,7 +6397,8 @@
     "llama3": 5494,
     "qwen2.5": 7556,
     "mistral-nemo": 7591,
-    "deepseek-v3": 5612
+    "deepseek-v3": 5612,
+    "gemini:gemini-3.8-flash": 7364
    },
    "roundtrip": true
   },
@@ -5998,7 +6413,8 @@
     "llama3": 67771,
     "qwen2.5": 90994,
     "mistral-nemo": 92048,
-    "deepseek-v3": 69844
+    "deepseek-v3": 69844,
+    "gemini:gemini-3.8-flash": 89670
    }
   },
   {
@@ -6012,7 +6428,8 @@
     "llama3": 119026,
     "qwen2.5": 142249,
     "mistral-nemo": 141541,
-    "deepseek-v3": 116073
+    "deepseek-v3": 116073,
+    "gemini:gemini-3.8-flash": 157087
    }
   },
   {
@@ -6026,7 +6443,8 @@
     "llama3": 86540,
     "qwen2.5": 109763,
     "mistral-nemo": 109543,
-    "deepseek-v3": 86320
+    "deepseek-v3": 86320,
+    "gemini:gemini-3.8-flash": 114685
    }
   },
   {
@@ -6040,7 +6458,8 @@
     "llama3": 57332,
     "qwen2.5": 80557,
     "mistral-nemo": 82063,
-    "deepseek-v3": 59547
+    "deepseek-v3": 59547,
+    "gemini:gemini-3.8-flash": 79686
    },
    "roundtrip": true
   },
@@ -6055,7 +6474,8 @@
     "llama3": 57332,
     "qwen2.5": 80557,
     "mistral-nemo": 82063,
-    "deepseek-v3": 59547
+    "deepseek-v3": 59547,
+    "gemini:gemini-3.8-flash": 79686
    },
    "roundtrip": true
   },
@@ -6070,7 +6490,8 @@
     "llama3": 57332,
     "qwen2.5": 80557,
     "mistral-nemo": 82063,
-    "deepseek-v3": 59547
+    "deepseek-v3": 59547,
+    "gemini:gemini-3.8-flash": 79686
    },
    "roundtrip": true
   }

@@ -14,6 +14,7 @@ import YAML from "yaml";
 import { encode, decode, encodeContext, decodeContext, type AONValue } from "@aon-format/aon";
 import { DATASET_NAMES, generate } from "../../../bench/datasets/generators.ts";
 import { offlineTokenizers } from "../../../bench/tokenizers/index.ts";
+import { geminiCounter } from "../../../bench/tokenizers/gemini.ts";
 import { planRefs } from "../E002-token-study/aon-sketch.ts";
 
 type J = null | boolean | number | string | J[] | { [k: string]: J };
@@ -82,6 +83,7 @@ console.error(`tokenizers: ${toks.map((t) => t.id).join(", ")}`);
 interface Row { dataset: string; n: number; format: string; bytes: number; tokens: Record<string, number>; roundtrip?: boolean }
 const rows: Row[] = [];
 const failures: string[] = [];
+const texts: string[] = []; // parallel to rows, for optional provider token counts
 
 for (const name of DATASET_NAMES) {
   for (const n of sizes) {
@@ -126,19 +128,37 @@ for (const name of DATASET_NAMES) {
     }
     for (const [format, { text, roundtrip }] of Object.entries(formats)) {
       rows.push({ dataset: name, n, format, bytes: Buffer.byteLength(text), tokens: Object.fromEntries(toks.map((t) => [t.id, t.count(text)])), ...(roundtrip === undefined ? {} : { roundtrip }) });
+      texts.push(text);
     }
     console.error(`${name} n=${n} done`);
   }
 }
 
+// Optional exact provider tokenizers (network): --gemini <model>[,<model>] uses the free countTokens API.
+const providerIds: string[] = [];
+const geminiModels = arg("gemini", "");
+if (geminiModels) {
+  for (const model of geminiModels.split(",")) {
+    const g = geminiCounter(model);
+    providerIds.push(g.id);
+    let done = 0;
+    await Promise.all(
+      rows.map(async (r, i) => {
+        r.tokens[g.id] = await g.count(texts[i]!);
+        if (++done % 100 === 0) console.error(`${g.id}: ${done}/${rows.length}`);
+      }),
+    );
+  }
+}
+
 writeFileSync(
   join(here, "results.json"),
-  JSON.stringify({ seed, sizes, tokenizers: toks.map((t) => t.id), library: "@aon-format/aon (workspace build)", node: process.version, failures, rows }, null, 1),
+  JSON.stringify({ seed, sizes, tokenizers: [...toks.map((t) => t.id), ...providerIds], library: "@aon-format/aon (workspace build)", node: process.version, failures, rows }, null, 1),
 );
 
 // ── summary (derived only from rows above) ──
 const big = Math.max(...sizes);
-const T = toks.map((t) => t.id);
+const T = [...toks.map((t) => t.id), ...providerIds];
 const get = (d: string, f: string, t: string) => rows.find((r) => r.dataset === d && r.n === big && r.format === f)?.tokens[t];
 const pct = (a?: number, b?: number) => (a === undefined || b === undefined || !Number.isFinite(b) ? "—" : `${a < b ? "" : "+"}${(((a - b) / b) * 100).toFixed(1)}%`);
 const minOf = (...xs: (number | undefined)[]) => {
