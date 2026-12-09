@@ -38,6 +38,12 @@ Registry: see doc 10 §3.
 - Sizes: 10 … 1M records. 10M only for streaming and throughput tests.
 - CI regression gate: fail if encode or decode throughput regresses > 10% vs the main baseline on the fixed corpus (median of 5, the same runner class). Mark the gate *advisory* on shared CI runners to avoid flakiness; enforce it on the dedicated runner.
 
+## 6a. Measured status (2026-12-09, `bench/perf`, interleaved rounds)
+- **Decode:** about 31–35% of `JSON.parse` [M]. Target met.
+- **Encode:** about 9–10% of `JSON.stringify` [M]. Target **not met**.
+
+Cause and next steps are in `bench/perf/README.md`. Encoder output stays byte-identical across performance changes (`bench/perf/fingerprint.ts`).
+
 ## 7. Targets [P]
 | Metric | Target |
 |---|---|

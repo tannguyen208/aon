@@ -2,6 +2,9 @@
 
 Releases after `0.1.0-alpha.0` are documented in GitHub Releases, generated from Conventional Commit messages.
 
+## Unreleased
+- Faster decoding: about 31–35% of `JSON.parse` throughput (was about 12%; `bench/perf`). Properties are assigned normally, with `defineProperty` only for `__proto__`, and datetime sequences no longer run a regex per row. Encoding is slightly faster, at about 9–10% of `JSON.stringify` (target 25%, not met yet). Encoder output is unchanged byte for byte.
+
 ## 0.1.0-alpha.2
 - Sub-tables: arrays of objects inside table cells, `items[]{sku,qty,price:decimal}` with cells like `[S1,2,10.50|S2,1,3.00]`, nestable (ADR-015). E005 at n=1000 vs compact JSON: orders-nested −47.3%, org-chart −38.8%.
 

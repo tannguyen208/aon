@@ -20,7 +20,7 @@ export interface ColumnContext {
 
 const isoFormat = (ms: number, withMs: boolean) => {
   const s = new Date(ms).toISOString();
-  return withMs ? s : s.replace(/\.\d{3}Z$/, "Z");
+  return withMs ? s : s.length === 24 ? s.slice(0, 19) + "Z" : s.replace(/\.\d{3}Z$/, "Z");
 };
 const stepText = (ms: number) => (ms % 1000 === 0 ? `${ms / 1000}s` : `${ms}ms`);
 const seqArgs = (p: [number, number, number]) => `${p[0]},${p[1]}${p[2] > 1 ? "," + p[2] : ""}`;

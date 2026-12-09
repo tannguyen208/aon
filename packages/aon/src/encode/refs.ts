@@ -28,6 +28,8 @@ export function planRefs(root: AONValue, profile: "text" | "context"): RefPlan {
     if (ids.every((x) => typeof x === "string" && UUID_RE.test(x)) && new Set(ids).size === ids.length)
       candidates.set(name, ids as string[]);
   }
+  // No table owns a unique uuid id column → nothing can be referenced; skip the foreign-key scan.
+  if (candidates.size === 0) return plan;
   const idOwner = new Map<string, string>();
   for (const [name, ids] of candidates) for (const id of ids) idOwner.set(id, name);
 

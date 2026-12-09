@@ -456,7 +456,7 @@ class Decoder {
       const f = seqFn([String(Date.parse(start!)), String(stepMs), ...(k ? [k] : [])]);
       return (i) => {
         const s = new Date(f(i)).toISOString();
-        return withMs ? s : s.replace(/\.\d{3}Z$/, "Z");
+        return withMs ? s : s.length === 24 ? s.slice(0, 19) + "Z" : s.replace(/\.\d{3}Z$/, "Z");
       };
     }
     if (fn === "seq") return seqFn(this.splitTop(inner, ","));

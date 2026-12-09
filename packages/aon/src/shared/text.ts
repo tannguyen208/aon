@@ -27,6 +27,21 @@ export const isPrimitive = (v: AONValue | undefined): v is null | boolean | numb
 
 /** Quote a string when the bare form would be ambiguous in the given position. */
 export function formatString(s: string, pos: Position, delim = ","): string {
+  const c0 = s.charCodeAt(0);
+  if ((c0 >= 97 && c0 <= 122) || (c0 >= 65 && c0 <= 90)) {
+    // Fast path (most strings): an ASCII-letter start cannot be number-like, cannot start with whitespace,
+    // a structural sigil or "- ", so only the remaining rules need checking. Same result as the full test below.
+    const needs =
+      s === "null" ||
+      s === "true" ||
+      s === "false" ||
+      /\s$/.test(s) ||
+      CONTROL_RE.test(s) ||
+      (pos === "cell" && s.includes(delim)) ||
+      (pos === "sub" && /[,|[\]{}"]/.test(s)) ||
+      (pos === "item" && KEYENTRY_RE.test(s));
+    return needs ? JSON.stringify(s) : s;
+  }
   const needsQuotes =
     s === "" ||
     /^\s|\s$/.test(s) ||
@@ -62,5 +77,9 @@ export const formatKey = (k: string): string => (BAREKEY_RE.test(k) ? k : JSON.s
 
 /** Own-property assignment that never triggers setters (prototype-pollution safe, AGENTS.md §3). */
 export function defineProp(o: Record<string, unknown>, k: string, v: unknown): void {
-  Object.defineProperty(o, k, { value: v, enumerable: true, writable: true, configurable: true });
+  // On a plain object only "__proto__" has an inherited setter (it would change the prototype). Every other key,
+  // including "constructor" and "prototype", becomes an own data property with ordinary assignment — which is
+  // several times faster than Object.defineProperty on the decode hot path.
+  if (k === "__proto__") Object.defineProperty(o, k, { value: v, enumerable: true, writable: true, configurable: true });
+  else o[k] = v;
 }

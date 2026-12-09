@@ -26,33 +26,49 @@ const indent = (d: number) => "  ".repeat(Math.max(0, d));
 /** Rejects values outside the AON data model before any output is produced. */
 function validateInput(v: unknown, maxDepth: number): void {
   const seen = new WeakSet<object>();
-  const walk = (x: unknown, depth: number, path: string): void => {
-    if (depth > maxDepth) throw new AONError("AON_E_LIMIT_DEPTH", `input nesting exceeds ${maxDepth}`, { path });
-    if (x === null || typeof x === "boolean" || typeof x === "number" || typeof x === "string") return;
-    if (typeof x !== "object") throw new AONError("AON_E_UNSUPPORTED_VALUE", `unsupported value of type ${typeof x}`, { path });
-    if (seen.has(x)) throw new AONError("AON_E_CYCLE", "circular reference", { path });
-    seen.add(x);
-    if (Array.isArray(x)) {
-      for (let i = 0; i < x.length; i++) {
-        if (!(i in x)) throw new AONError("AON_E_UNSUPPORTED_VALUE", "sparse array hole", { path: `${path}/${i}` });
-        walk(x[i], depth + 1, `${path}/${i}`);
+  // The JSON-pointer path is only built when an error is thrown (keeping a key stack is far cheaper than
+  // concatenating a path string for every value on the happy path).
+  const keys: (string | number)[] = [];
+  const fail = (code: "AON_E_LIMIT_DEPTH" | "AON_E_UNSUPPORTED_VALUE" | "AON_E_CYCLE", msg: string): never => {
+    throw new AONError(code, msg, { path: keys.length ? "/" + keys.join("/") : "" });
+  };
+  const special = new WeakMap<object, boolean>();
+  specialCache = special;
+  const walk = (x: unknown, depth: number): boolean => {
+    if (x === null) return false;
+    const t = typeof x;
+    if (t === "number") return !Number.isFinite(x as number) || Object.is(x, -0);
+    if (t === "string" || t === "boolean") return false;
+    if (depth > maxDepth) fail("AON_E_LIMIT_DEPTH", `input nesting exceeds ${maxDepth}`);
+    if (t !== "object") fail("AON_E_UNSUPPORTED_VALUE", `unsupported value of type ${t}`);
+    const o = x as object;
+    if (seen.has(o)) fail("AON_E_CYCLE", "circular reference");
+    seen.add(o);
+    let has = false;
+    if (Array.isArray(o)) {
+      for (let i = 0; i < o.length; i++) {
+        keys.push(i);
+        if (!(i in o)) fail("AON_E_UNSUPPORTED_VALUE", "sparse array hole");
+        if (walk(o[i], depth + 1)) has = true;
+        keys.pop();
       }
-    } else if (isPlainObject(x)) {
-      for (const [k, val] of Object.entries(x)) {
-        if (val === undefined)
-          throw new AONError("AON_E_UNSUPPORTED_VALUE", "undefined value (omit the key instead)", { path: `${path}/${k}` });
-        walk(val, depth + 1, `${path}/${k}`);
+    } else if (isPlainObject(o)) {
+      for (const k in o) {
+        if (!Object.prototype.hasOwnProperty.call(o, k)) continue;
+        const val = (o as Record<string, unknown>)[k];
+        keys.push(k);
+        if (val === undefined) fail("AON_E_UNSUPPORTED_VALUE", "undefined value (omit the key instead)");
+        if (walk(val, depth + 1)) has = true;
+        keys.pop();
       }
     } else {
-      throw new AONError(
-        "AON_E_UNSUPPORTED_VALUE",
-        `unsupported object (${Object.prototype.toString.call(x)}); convert it to plain data first`,
-        { path },
-      );
+      fail("AON_E_UNSUPPORTED_VALUE", `unsupported object (${Object.prototype.toString.call(o)}); convert it to plain data first`);
     }
-    seen.delete(x);
+    seen.delete(o);
+    special.set(o, has);
+    return has;
   };
-  walk(v, 0, "");
+  walk(v, 0);
 }
 
 /** Table-eligible: non-empty objects, consistent key order, not too sparse. */
@@ -81,9 +97,9 @@ function tableColumns(rows: readonly AONValue[]): string[] | null {
   for (const c of order) {
     const vals = objs.map((r) => own(r, c));
     if (
-      vals.some((v) => v !== undefined && !isPrimitive(v)) &&
-      !groupShape(vals) &&
-      vals.some((v) => v !== undefined && !isPrimitive(v) && containsSpecialNumbers(v))
+      // cheapest test first: special numbers inside nested values are rare, so groupShape seldom runs here
+      vals.some((v) => v !== undefined && !isPrimitive(v) && containsSpecialNumbers(v)) &&
+      !groupShape(vals)
     )
       return null;
   }
@@ -263,7 +279,10 @@ function emitTable(rows: AONObject[], cols: string[], head: string, rowDepth: nu
     const fk = fks?.get(c);
     if (fk) {
       specs.push(`${formatKey(c)}:ref(${fk.prefix})`);
-      cells.push((r) => (own(r, c) === undefined ? "~" : own(r, c) === null ? "null" : `${fk.prefix}${fk.index.get(own(r, c) as string)}`));
+      cells.push((r) => {
+        const v = own(r, c);
+        return v === undefined ? "~" : v === null ? "null" : `${fk.prefix}${fk.index.get(v as string)}`;
+      });
       continue;
     }
     if (vals.some((v) => v !== undefined && !isPrimitive(v))) {
@@ -280,9 +299,7 @@ function emitTable(rows: AONObject[], cols: string[], head: string, rowDepth: nu
         for (const f of g.cells) cells.push((_, i) => f(i));
       } else {
         specs.push(formatKey(c));
-        cells.push((r) =>
-          own(r, c) === undefined ? "~" : isPrimitive(own(r, c)) ? formatScalar(own(r, c)!, "cell") : JSON.stringify(own(r, c)),
-        );
+        cells.push((r) => ((v) => (v === undefined ? "~" : isPrimitive(v) ? formatScalar(v, "cell") : JSON.stringify(v)))(own(r, c)));
       }
       continue;
     }
@@ -296,7 +313,10 @@ function emitTable(rows: AONObject[], cols: string[], head: string, rowDepth: nu
     specs.push(col.spec);
     if (col.cell) {
       const f = col.cell;
-      cells.push((r) => (own(r, c) === undefined ? "~" : f(own(r, c)!)));
+      cells.push((r) => {
+        const v = own(r, c);
+        return v === undefined ? "~" : f(v);
+      });
     }
   }
   out.push(`${head}@table(${rows.length})${specs.length ? " " + specs.join(",") : ""}`);
@@ -362,11 +382,14 @@ function emitEntries(o: AONObject, d: number, st: State, parentPath: string, out
 }
 
 /** −0, NaN and ±Infinity cannot be represented inside `@json` (JSON value model). */
+// Filled by validateInput during its single pass: container → whether it holds −0/NaN/±Infinity anywhere inside.
+let specialCache: WeakMap<object, boolean> | null = null;
 function containsSpecialNumbers(v: AONValue): boolean {
   if (typeof v === "number") return !Number.isFinite(v) || Object.is(v, -0);
-  if (Array.isArray(v)) return v.some(containsSpecialNumbers);
-  if (v && typeof v === "object") return Object.values(v).some(containsSpecialNumbers);
-  return false;
+  if (v === null || typeof v !== "object") return false;
+  const cached = specialCache?.get(v);
+  if (cached !== undefined) return cached;
+  return Array.isArray(v) ? v.some(containsSpecialNumbers) : Object.values(v).some(containsSpecialNumbers);
 }
 
 function run(value: AONValue, s: Settings, maxDepth: number): { body: string[]; st: State } {
