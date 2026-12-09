@@ -37,9 +37,13 @@ Attackers: a malicious payload author, a malicious tenant in a multi-tenant serv
 - `maxArrayLength` 1M;
 - `maxTotalValues` 10M;
 - `maxStringLength` 1 Mi;
-- `maxExpandedLength` 64 Mi characters (string data produced by codecs, prefixes and references; this replaces `maxDecodedBytes` / `maxExpansionRatio`).
+- `maxExpandedLength` 64 Mi characters (string data produced by codecs, prefixes and references; this replaces `maxDecodedBytes` / `maxExpansionRatio`);
+- `maxKeyLength` 1024;
+- `maxDictEntries` 4096;
+- `maxHeaderFieldSpecs` 1024;
+- `maxAliasNamespaces` 64.
 
-The other limits below are **targets [T]**, not implemented yet. See `docs/security/REVIEW-2026-12-09.md`.
+A limit can be set to `Infinity` only together with `unsafeUnlimited: true`. The block below is the original target list; `maxDocumentBytes`, `maxDecodedBytes` and `maxExpansionRatio` are covered by the limits above.
 
 ```ts
 { maxDocumentBytes: 16_777_216, maxLineLength: 1_048_576, maxDepth: 64, maxArrayLength: 1_000_000,

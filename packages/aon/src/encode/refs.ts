@@ -1,7 +1,7 @@
 // Reference planning: which top-level tables own a unique uuid `id` column, and which columns elsewhere are
 // foreign keys into them. Text profile: an owner gets aliases only when something references it.
 import type { AONObject, AONValue } from "../types.ts";
-import { UUID_RE, isPlainObject, own } from "../shared/text.ts";
+import { isPlainObject, isUuid, own } from "../shared/text.ts";
 
 export interface Owner {
   prefix: string;
@@ -25,8 +25,7 @@ export function planRefs(root: AONValue, profile: "text" | "context"): RefPlan {
   const candidates = new Map<string, string[]>();
   for (const [name, rows] of tables) {
     const ids = rows.map((r) => own(r, "id"));
-    if (ids.every((x) => typeof x === "string" && UUID_RE.test(x)) && new Set(ids).size === ids.length)
-      candidates.set(name, ids as string[]);
+    if (ids.every((x) => typeof x === "string" && isUuid(x)) && new Set(ids).size === ids.length) candidates.set(name, ids as string[]);
   }
   // No table owns a unique uuid id column → nothing can be referenced; skip the foreign-key scan.
   if (candidates.size === 0) return plan;

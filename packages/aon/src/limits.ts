@@ -3,7 +3,7 @@ export interface DecodeLimits {
   /** Maximum document size in UTF-16 code units (≈ characters). */
   maxDocumentLength: number;
   maxLineLength: number;
-  /** Maximum nesting depth (indentation levels and JSON nesting). */
+  /** Maximum nesting depth (indentation levels and JSON nesting). Hard ceiling: 1000. */
   maxDepth: number;
   /** Maximum declared row/item count of a single table or list. */
   maxArrayLength: number;
@@ -16,7 +16,21 @@ export interface DecodeLimits {
    * such as a 100 KB `fmt` template repeated over many rows (T1). Exceeding it is AON_E_LIMIT_TOTAL_VALUES.
    */
   maxExpandedLength: number;
+  /** Maximum length of one object key (entries, table columns, keyed-table keys, JSON). AON_E_LIMIT_STRING_LENGTH. */
+  maxKeyLength: number;
+  /** Maximum entries of one `:dict(…)` column dictionary (T9). AON_E_LIMIT_ARRAY_LENGTH. */
+  maxDictEntries: number;
+  /** Maximum field specs in one table header, nested groups and sub-tables included (T9). AON_E_LIMIT_ARRAY_LENGTH. */
+  maxHeaderFieldSpecs: number;
+  /** Maximum alias namespaces (`@:P` labels) per document. AON_E_LIMIT_ARRAY_LENGTH. */
+  maxAliasNamespaces: number;
 }
+
+/** Limits as passed by callers: any subset, plus the explicit opt-in needed to disable a limit with Infinity. */
+export type DecodeLimitsInput = Partial<DecodeLimits> & {
+  /** Must be `true` to set any limit to `Infinity` (doc 14 §3). Without it, a non-finite limit is a TypeError. */
+  unsafeUnlimited?: boolean;
+};
 
 export const DEFAULT_LIMITS: Readonly<DecodeLimits> = Object.freeze({
   maxDocumentLength: 16 * 1024 * 1024,
@@ -26,6 +40,10 @@ export const DEFAULT_LIMITS: Readonly<DecodeLimits> = Object.freeze({
   maxTotalValues: 10_000_000,
   maxStringLength: 1024 * 1024,
   maxExpandedLength: 64 * 1024 * 1024,
+  maxKeyLength: 1024,
+  maxDictEntries: 4096,
+  maxHeaderFieldSpecs: 1024,
+  maxAliasNamespaces: 64,
 });
 
 /**
@@ -40,8 +58,15 @@ export function checkMaxDepth(d: number): number {
   return d;
 }
 
-export function resolveLimits(partial?: Partial<DecodeLimits>): DecodeLimits {
-  const l = { ...DEFAULT_LIMITS, ...partial };
+export function resolveLimits(partial?: DecodeLimitsInput): DecodeLimits {
+  const { unsafeUnlimited, ...given } = partial ?? {};
+  const l: DecodeLimits = { ...DEFAULT_LIMITS, ...given };
+  for (const [name, v] of Object.entries(l) as [keyof DecodeLimits, unknown][]) {
+    if (typeof v !== "number" || Number.isNaN(v) || v < 0)
+      throw new TypeError(`limits.${name} must be a non-negative number, got ${String(v)}`);
+    if (v === Infinity && unsafeUnlimited !== true)
+      throw new TypeError(`limits.${name} is Infinity; pass limits.unsafeUnlimited: true to disable a limit on purpose`);
+  }
   checkMaxDepth(l.maxDepth);
   return l;
 }

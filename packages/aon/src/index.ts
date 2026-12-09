@@ -15,7 +15,7 @@ export { encode, encodeContext } from "./encode/encode.ts";
 export { decode, decodeContext } from "./decode/decode.ts";
 export { createRegistry, verifyRegistry } from "./registry.ts";
 export { AONError, type AONErrorCode } from "./errors.ts";
-export { DEFAULT_LIMITS, type DecodeLimits } from "./limits.ts";
+export { DEFAULT_LIMITS, MAX_DEPTH_CEILING, type DecodeLimits, type DecodeLimitsInput } from "./limits.ts";
 export type {
   AONObject,
   AONValue,

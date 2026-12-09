@@ -2,6 +2,17 @@
 import type { AONValue } from "../types.ts";
 
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+/** Same as UUID_RE.test(s) (canonical lowercase uuid), without the regex engine: hot in column type detection. */
+export function isUuid(s: string): boolean {
+  if (s.length !== 36) return false;
+  for (let i = 0; i < 36; i++) {
+    const c = s.charCodeAt(i);
+    if (i === 8 || i === 13 || i === 18 || i === 23) {
+      if (c !== 45) return false;
+    } else if (!((c >= 48 && c <= 57) || (c >= 97 && c <= 102))) return false;
+  }
+  return true;
+}
 export const DECIMAL_RE = /^-?(0|[1-9][0-9]*)\.[0-9]+$/;
 export const NUMBER_RE = /^-?(0|[1-9][0-9]*)(\.[0-9]+)?([eE][+-]?[0-9]+)?$/;
 export const NUMLIKE_RE = /^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/;
@@ -36,6 +47,18 @@ export function formatString(s: string, pos: Position, delim = ","): string {
       s === "null" ||
       s === "true" ||
       s === "false" ||
+      /\s$/.test(s) ||
+      CONTROL_RE.test(s) ||
+      (pos === "cell" && s.includes(delim)) ||
+      (pos === "sub" && /[,|[\]{}"]/.test(s)) ||
+      (pos === "spec" && /[,|()[\]{}"]/.test(s)) ||
+      (pos === "item" && KEYENTRY_RE.test(s));
+    return needs ? JSON.stringify(s) : s;
+  }
+  if (c0 >= 48 && c0 <= 57) {
+    // Digit start: cannot be empty, a keyword, start with whitespace, a sigil or "-". Same result as below.
+    const needs =
+      NUMLIKE_RE.test(s) ||
       /\s$/.test(s) ||
       CONTROL_RE.test(s) ||
       (pos === "cell" && s.includes(delim)) ||

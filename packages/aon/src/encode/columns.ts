@@ -1,7 +1,7 @@
 // Column codec selection. Every codec is chosen only after EXACT verification over all values — never
 // inferred from samples (AGENTS.md prohibited pattern 3). Unverifiable columns fall back to raw cells.
 import type { AONValue } from "../types.ts";
-import { DECIMAL_RE, ISO_MS_RE, ISO_S_RE, UUID_RE, formatKey, formatScalar, isoFromMs } from "../shared/text.ts";
+import { DECIMAL_RE, ISO_MS_RE, ISO_S_RE, formatKey, formatScalar, isUuid, isoFromMs } from "../shared/text.ts";
 import { hexToBase64Url, uuidToBase58 } from "../shared/binary.ts";
 
 export interface ColumnPlan {
@@ -90,7 +90,7 @@ export function analyzeColumn(name: string, vals: readonly (AONValue | undefined
   let type = "";
   if (ctx.isOwnerId) type = "uuid";
   else if (ctx.types && allStrings) {
-    if (strs.every((v) => UUID_RE.test(v))) type = "uuid";
+    if (strs.every(isUuid)) type = "uuid";
     else if (strs.every((v) => DECIMAL_RE.test(v))) type = "decimal";
   }
 
@@ -139,8 +139,26 @@ export function analyzeColumn(name: string, vals: readonly (AONValue | undefined
   return raw;
 }
 
+/**
+ * Necessary condition for fmt, from the first two values only. The final prefix/suffix (over all values) are a
+ * prefix/suffix of the ones computed here, so the final middle of a contains this middle; if this middle is not
+ * all digits, the final one cannot be either. Lets non-numeric columns (UUIDs, names) skip the full scan.
+ */
+function fmtPossible(a: string, b: string): boolean {
+  let p = 0;
+  while (p < a.length && p < b.length && a[p] === b[p]) p++;
+  let q = 0;
+  while (q < a.length - p && q < b.length - p && a[a.length - 1 - q] === b[b.length - 1 - q]) q++;
+  for (let i = p; i < a.length - q; i++) {
+    const c = a.charCodeAt(i);
+    if (c < 48 || c > 57) return false;
+  }
+  return true;
+}
+
 /** prefix + (optionally zero-padded) integer seq + suffix, verified exactly. */
 function fmtCodec(key: string, s: readonly string[]): ColumnPlan | null {
+  if (!fmtPossible(s[0]!, s[1]!)) return null;
   let pre = s[0]!;
   let suf = s[0]!;
   for (const x of s) {

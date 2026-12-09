@@ -1,7 +1,7 @@
 // Internal helpers that must match a built-in exactly.
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { isoFromMs } from "../src/shared/text.ts";
+import { UUID_RE, isUuid, isoFromMs } from "../src/shared/text.ts";
 
 const ref = (ms: number, withMs: boolean) => {
   const s = new Date(ms).toISOString();
@@ -24,5 +24,25 @@ describe("isoFromMs ≡ Date#toISOString", () => {
     expect(isoFromMs(1.5, true)).toBe(ref(1.5, true));
     expect(() => isoFromMs(8.64e15 + 1, true)).toThrow(RangeError);
     expect(() => isoFromMs(NaN, false)).toThrow(RangeError);
+  });
+});
+
+describe("isUuid ≡ UUID_RE", () => {
+  it("random and near-miss strings", () => {
+    const hex = "0123456789abcdefABCDEF-g ";
+    const near = fc.array(fc.constantFrom(...hex.split("")), { minLength: 34, maxLength: 38 }).map((a) => a.join(""));
+    const valid = fc.uuid().map((u) => u.toLowerCase());
+    fc.assert(
+      fc.property(
+        fc.oneof(
+          near,
+          valid,
+          fc.string(),
+          valid.map((u) => u.toUpperCase()),
+        ),
+        (s) => isUuid(s) === UUID_RE.test(s),
+      ),
+      { numRuns: 20000 },
+    );
   });
 });

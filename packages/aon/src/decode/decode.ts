@@ -32,6 +32,28 @@ type Spec =
   | { kind: "cell"; key: string; type?: string; pre?: string; dict?: AONValue[]; keyed?: true };
 
 /** Cells a spec list consumes per row: codec leaves and implicit labels take none, groups flatten, sub-tables take one. */
+/**
+ * Upper bound on the field specs in a table header, nested groups and sub-tables included: commas outside quoted
+ * strings and codec argument lists, plus one. One linear pass, run before any spec is parsed (T9).
+ */
+function headerFieldCount(h: string): number {
+  let count = 1;
+  let paren = 0;
+  let q = false;
+  for (let i = 0; i < h.length; i++) {
+    const c = h.charCodeAt(i);
+    if (q) {
+      if (c === 92)
+        i++; // backslash escape
+      else if (c === 34) q = false;
+    } else if (c === 34) q = true;
+    else if (c === 40) paren++;
+    else if (c === 41) paren--;
+    else if (c === 44 && paren <= 0) count++;
+  }
+  return count;
+}
+
 function countCells(list: Spec[]): number {
   return list.reduce(
     (a, s) => a + (s.kind === "gen" || (s.kind === "label" && s.implicit) ? 0 : s.kind === "group" ? countCells(s.sub) : 1),
@@ -147,6 +169,8 @@ class Decoder {
 
   defineNamespace(prefix: string, ids: readonly string[], line: Line): void {
     if (this.namespaces.has(prefix)) this.fail("AON_E_ALIAS_REDEFINED", `alias namespace ${prefix} defined twice`, line);
+    if (this.namespaces.size >= this.limits.maxAliasNamespaces)
+      this.fail("AON_E_LIMIT_ARRAY_LENGTH", `more than maxAliasNamespaces ${this.limits.maxAliasNamespaces} alias namespaces`, line);
     this.namespaces.set(prefix, ids);
   }
 
@@ -218,7 +242,7 @@ class Decoder {
     }
     if (s.startsWith("[") || s.startsWith("{")) {
       if (pos !== "cell") this.fail("AON_E_SYNTAX_VALUE", "a value starting with [ or { must be quoted (or use @json)", line);
-      return parseStrictJSON(s, this.limits.maxDepth, line.no);
+      return parseStrictJSON(s, this.limits.maxDepth, line.no, this.limits.maxKeyLength);
     }
     if (s.startsWith("%")) return this.literal(s, line);
     if (s.startsWith("@")) this.fail("AON_E_UNKNOWN_DIRECTIVE", `unknown keyword ${excerpt(s, 24)}`, line);
@@ -373,7 +397,7 @@ class Decoder {
     } else {
       const km = /^([A-Za-z_][A-Za-z0-9_.-]*)(.*)$/.exec(raw);
       if (!km) this.fail("AON_E_SYNTAX_HEADER", `invalid column spec ${excerpt(raw, 40)}`, line);
-      key = km[1]!;
+      key = this.checkKey(km[1]!, line);
       rest = km[2]!;
     }
     const tm0 = /^\[\]\{(.*)\}$/.exec(rest);
@@ -416,7 +440,10 @@ class Decoder {
     const dm = /^:dict\((.*)\)$/.exec(rest);
     if (dm) {
       this.requireCodec("dict", line);
-      dict = this.splitTop(dm[1]!, ",").map((x) => this.scalar(x, line, "cell"));
+      const entries = this.splitTop(dm[1]!, ",");
+      if (entries.length > this.limits.maxDictEntries)
+        this.fail("AON_E_LIMIT_ARRAY_LENGTH", `dictionary has more than maxDictEntries ${this.limits.maxDictEntries} entries`, line);
+      dict = entries.map((x) => this.scalar(x, line, "cell"));
       return { kind: "cell", key, type: "dict", dict };
     }
     const tm = /^:([a-z0-9]+)(?:\(([A-Z]{1,3})\))?(.*)$/.exec(rest);
@@ -567,20 +594,34 @@ class Decoder {
 
   key(raw: string, line: Line): string {
     if (raw.startsWith('"')) {
+      let k: unknown;
       try {
-        return JSON.parse(raw) as string;
+        k = JSON.parse(raw);
       } catch {
-        return this.fail("AON_E_SYNTAX_HEADER", `invalid quoted key ${excerpt(raw, 40)}`, line);
+        // reported below
       }
+      if (typeof k !== "string") return this.fail("AON_E_SYNTAX_HEADER", `invalid quoted key ${excerpt(raw, 40)}`, line);
+      return this.checkKey(k, line);
     }
     if (!/^[A-Za-z_][A-Za-z0-9_.-]*$/.test(raw)) this.fail("AON_E_SYNTAX_HEADER", `invalid key ${excerpt(raw, 40)}`, line);
-    return raw;
+    return this.checkKey(raw, line);
+  }
+  checkKey(k: string, line: Line | number): string {
+    if (k.length > this.limits.maxKeyLength)
+      this.fail("AON_E_LIMIT_STRING_LENGTH", `key longer than maxKeyLength ${this.limits.maxKeyLength}`, line);
+    return k;
   }
 
   table(head: string, rowDepth: number, line: Line): AONValue {
     const m = /^@table\((\d+)\)(?: (.*))?$/.exec(head);
     if (!m) this.fail("AON_E_SYNTAX_HEADER", "expected `@table(N) spec,…`", line);
     const n = this.count(m[1]!, line);
+    if (m[2] && headerFieldCount(m[2]) > this.limits.maxHeaderFieldSpecs)
+      this.fail(
+        "AON_E_LIMIT_ARRAY_LENGTH",
+        `table header has more than maxHeaderFieldSpecs ${this.limits.maxHeaderFieldSpecs} fields`,
+        line,
+      );
     const specs = m[2] ? this.splitTop(m[2], ",").map((s) => this.spec(s, n, line)) : [];
     const keyedGen = specs[0]?.kind === "gen" && /^@key(?![A-Za-z0-9_.-])/.test(m[2]!) ? specs[0] : undefined;
     const keyed = (specs[0]?.kind === "cell" && specs[0].keyed) || keyedGen !== undefined;
@@ -683,7 +724,7 @@ class Decoder {
     if (keyed) {
       const obj: Record<string, unknown> = {};
       rows.forEach((r, i) => {
-        const k = rowKeys[i]!;
+        const k = this.checkKey(rowKeys[i]!, line);
         if (Object.prototype.hasOwnProperty.call(obj, k)) this.fail("AON_E_DUPLICATE_KEY", `duplicate @key ${excerpt(k, 40)}`, line);
         defineProp(obj, k, r);
       });
@@ -865,7 +906,7 @@ class Decoder {
     if (rest === "{}") return {};
     if (rest.startsWith("@table(")) return this.table(rest, d, l);
     if (rest.startsWith("@list(")) return this.list(rest, d, l);
-    if (rest.startsWith("@json ")) return parseStrictJSON(rest.slice(6), this.limits.maxDepth, l.no);
+    if (rest.startsWith("@json ")) return parseStrictJSON(rest.slice(6), this.limits.maxDepth, l.no, this.limits.maxKeyLength);
     return this.scalar(rest, l, "value");
   }
 
@@ -882,7 +923,7 @@ class Decoder {
       v = rest === "{}" ? {} : this.scalar(rest, f, "value");
     } else if (f.text.startsWith("@json ")) {
       this.i++;
-      v = parseStrictJSON(f.text.slice(6), this.limits.maxDepth, f.no);
+      v = parseStrictJSON(f.text.slice(6), this.limits.maxDepth, f.no, this.limits.maxKeyLength);
     } else if (f.text.startsWith("@table(")) {
       this.i++;
       v = this.table(f.text, 0, f);

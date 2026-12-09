@@ -3,6 +3,10 @@
 Releases after `0.1.0-alpha.0` are documented in GitHub Releases, generated from Conventional Commit messages.
 
 ## Unreleased
+- **New decoder limits** (doc 14 T3/T9): `maxKeyLength` (1024), `maxDictEntries` (4096), `maxHeaderFieldSpecs` (1024), `maxAliasNamespaces` (64). Exceeding them is `AON_E_LIMIT_STRING_LENGTH` (keys) or `AON_E_LIMIT_ARRAY_LENGTH`.
+- **Limit validation:** setting a limit to `Infinity` now requires `limits.unsafeUnlimited: true`; `NaN` or negative limits throw `TypeError`.
+- **Faster encoding:** about 16–17% of `JSON.stringify` (was 15–16%). Changes: column values are collected during table analysis, `fmt` is rejected early from the first two values, UUIDs are checked without a regex, and digit-leading cells take a quoting fast path. Encoder output is unchanged byte for byte.
+- **CLI:** `@aon-format/cli` is versioned in lockstep with the library and published by the release workflow (after its first manual publish).
 
 ## 0.1.0-alpha.5
 - **Security (T1), fixed:** a small document could expand to gigabytes of string data through long `fmt` templates, constants, `cycle` values or `prefix=`. A new decoder limit `maxExpandedLength` (default 64 Mi characters) bounds it; exceeding it is `AON_E_LIMIT_TOTAL_VALUES`.

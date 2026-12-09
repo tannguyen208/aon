@@ -1,4 +1,4 @@
-import type { DecodeLimits } from "./limits.ts";
+import type { DecodeLimitsInput } from "./limits.ts";
 
 /** Values AON can encode losslessly in v0.1: the JSON data model plus IEEE-754 specials (−0, NaN, ±Infinity). */
 export type AONValue = null | boolean | number | string | AONValue[] | { [key: string]: AONValue };
@@ -50,7 +50,7 @@ export interface ContextEncodeResult {
 }
 
 export interface DecodeOptions {
-  limits?: Partial<DecodeLimits>;
+  limits?: DecodeLimitsInput;
 }
 
 export interface ContextDecodeOptions extends DecodeOptions {

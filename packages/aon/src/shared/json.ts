@@ -4,7 +4,7 @@ import { AONError } from "../errors.ts";
 import type { AONValue } from "../types.ts";
 import { defineProp } from "./text.ts";
 
-export function parseStrictJSON(text: string, maxDepth: number, line?: number): AONValue {
+export function parseStrictJSON(text: string, maxDepth: number, line?: number, maxKeyLength = Infinity): AONValue {
   let i = 0;
   const fail = (msg: string): never => {
     throw new AONError("AON_E_SYNTAX_VALUE", `invalid JSON: ${msg}`, line !== undefined ? { line, column: i + 1 } : {});
@@ -45,6 +45,12 @@ export function parseStrictJSON(text: string, maxDepth: number, line?: number): 
         ws();
         if (text[i] !== '"') fail("expected object key");
         const k = str();
+        if (k.length > maxKeyLength)
+          throw new AONError(
+            "AON_E_LIMIT_STRING_LENGTH",
+            `JSON key longer than maxKeyLength ${maxKeyLength}`,
+            line !== undefined ? { line } : {},
+          );
         if (seen.has(k))
           throw new AONError(
             "AON_E_DUPLICATE_KEY",

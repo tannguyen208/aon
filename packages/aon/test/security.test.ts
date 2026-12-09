@@ -33,6 +33,41 @@ describe("decoder limits", () => {
     // ordinary documents stay far below the default
     expect(decode(`t: @table(${rows}) c="${"x".repeat(100)}"`)).toBeTruthy();
   });
+  it("T3 key length is bounded everywhere keys appear (maxKeyLength)", () => {
+    const long = "k".repeat(2000);
+    const docs = [
+      `${long}: 1`,
+      `"${long}": 1`,
+      `t: @table(1) ${long}\n1`,
+      `j: @json {"${long}":1}`,
+      `m: @table(2) @key,v\n${long},1\nb,2`,
+      `t: @table(1) g{${long}}\n1`,
+    ];
+    for (const d of docs) expect(code(() => decode(d))).toBe("AON_E_LIMIT_STRING_LENGTH");
+    expect(decode(`${long}: 1`, { limits: { maxKeyLength: 5000 } })).toEqual({ [long]: 1 });
+  });
+  it("T9 dictionaries, header field specs and alias namespaces are bounded", () => {
+    const dict = Array.from({ length: 5000 }, (_, i) => `v${i}`).join(",");
+    expect(code(() => decode(`@aon 0.1 codecs=dict\nt: @table(1) c:dict(${dict})\n0`))).toBe("AON_E_LIMIT_ARRAY_LENGTH");
+    const fields = Array.from({ length: 1100 }, (_, i) => `f${i}`).join(",");
+    expect(code(() => decode(`t: @table(1) ${fields}\n${"1,".repeat(1099)}1`))).toBe("AON_E_LIMIT_ARRAY_LENGTH");
+    const nested = `t: @table(1) g{${Array.from({ length: 1100 }, (_, i) => `f${i}`).join(",")}}\n${"1,".repeat(1099)}1`;
+    expect(code(() => decode(nested))).toBe("AON_E_LIMIT_ARRAY_LENGTH");
+    // commas inside codec arguments and quoted strings do not count as fields
+    expect(
+      decode(`t: @table(4) c=cycle(${Array.from({ length: 2 }, (_, i) => `"a,b${i}"`).join(",")})`, { limits: { maxHeaderFieldSpecs: 1 } }),
+    ).toBeTruthy();
+    const uuid = (i: number) => `6f1e2d3c-0000-4000-8000-${String(i).padStart(12, "0")}`;
+    const ns = Array.from({ length: 3 }, (_, t) => `t${t}: @table(1) @:${"ABC"[t]},id:uuid\n${"ABC"[t]}1,${uuid(t)}`).join("\n");
+    expect(code(() => decode(ns, { limits: { maxAliasNamespaces: 2 } }))).toBe("AON_E_LIMIT_ARRAY_LENGTH");
+    expect(decode(ns)).toBeTruthy();
+  });
+  it("disabling a limit with Infinity needs unsafeUnlimited; invalid limits are rejected", () => {
+    expect(() => decode("a: 1", { limits: { maxArrayLength: Infinity } })).toThrow(/unsafeUnlimited/);
+    expect(decode("a: 1", { limits: { maxArrayLength: Infinity, unsafeUnlimited: true } })).toEqual({ a: 1 });
+    expect(() => decode("a: 1", { limits: { maxStringLength: NaN } })).toThrow(TypeError);
+    expect(() => decode("a: 1", { limits: { maxStringLength: -1 } })).toThrow(TypeError);
+  });
   it("T2 deep nesting is bounded (indentation and JSON)", () => {
     const deep = Array.from({ length: 70 }, (_, i) => `${"  ".repeat(i)}k:`).join("\n") + `\n${"  ".repeat(70)}v: 1`;
     expect(code(() => decode(deep))).toBe("AON_E_LIMIT_DEPTH");

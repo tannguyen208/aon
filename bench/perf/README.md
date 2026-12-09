@@ -18,7 +18,7 @@ node --cpu-prof --cpu-prof-dir=prof bench/perf/profile.ts orders-nested 1000 enc
 - **Decode: about 37–41% of `JSON.parse`** (target ≥ 25%: met). Was about 12% before this work. The main gains came from:
   - plain property assignment, with `defineProperty` kept for keys that exist on `Object.prototype`;
   - a fast ISO formatter for datetime sequences (`toISOString` runs once per UTC day).
-- **Encode: about 15–16% of `JSON.stringify`** (target ≥ 25%: **not met**). Was about 8% before this work. The main gains came from:
+- **Encode: about 16–17% of `JSON.stringify`** (target ≥ 25%: **not met**). Was about 8% before this work. The main gains came from:
   - **Skipping `JSON.stringify` for `@json`:** the `@json` alternative is no longer stringified when a lower bound on its length, computed during input validation, already shows it cannot be shorter.
   - **Lazy checks:** sequence, `fmt` and foreign-key checks stop at the first mismatch.
   - **Fewer passes:** single-pass table analysis and reuse of formatted cells.

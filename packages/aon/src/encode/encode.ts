@@ -90,7 +90,13 @@ function validateInput(v: unknown, maxDepth: number): void {
 }
 
 /** Table-eligible: non-empty objects, consistent key order, not too sparse. */
-function tableColumns(rows: readonly AONValue[]): string[] | null {
+type ColumnValues = Map<string, (AONValue | undefined)[]>;
+
+/**
+ * Table-eligible column order, or null. When `colVals` is given, it is filled with each column's value per row
+ * (undefined = absent) during the same pass, so emitTable does not look every cell up again.
+ */
+function tableColumns(rows: readonly AONValue[], colVals?: ColumnValues): string[] | null {
   const n = rows.length;
   if (n === 0) return null;
   // One pass: Object.keys once per row. A key's position is fixed when first seen (it is the largest so far),
@@ -106,6 +112,7 @@ function tableColumns(rows: readonly AONValue[]): string[] | null {
   const objs = rows as AONObject[];
   const order: string[] = [];
   const pos = new Map<string, number>();
+  const arrs: (AONValue | undefined)[][] = []; // column values by position (only when colVals is requested)
   const nestedCols = new Set<string>();
   let present = 0;
   for (let i = 0; i < n; i++) {
@@ -119,18 +126,21 @@ function tableColumns(rows: readonly AONValue[]): string[] | null {
         p = order.length;
         pos.set(k, p);
         order.push(k);
+        if (colVals) arrs.push(new Array<AONValue | undefined>(n).fill(undefined));
       }
       if (p < last) return null;
       last = p;
-      const v = r[k];
+      const v = r[k]!; // own key from Object.keys, so this is the own value
+      if (colVals) arrs[p]![i] = v;
       if (v !== null && typeof v === "object") nestedCols.add(k);
     }
   }
   if (present < 0.3 * n * order.length) return null;
+  if (colVals) for (let j = 0; j < order.length; j++) colVals.set(order[j]!, arrs[j]!);
   // JSON cells use the JSON value model: a nested value holding −0/NaN/±Infinity cannot go into one.
   // Only columns that contain objects or arrays can hold such nested values.
   for (const c of nestedCols) {
-    const vals = objs.map((r) => own(r, c));
+    const vals = colVals?.get(c) ?? objs.map((r) => own(r, c));
     if (
       // cheapest test first: special numbers inside nested values are rare, so groupShape seldom runs here
       vals.some((v) => v !== undefined && !isPrimitive(v) && containsSpecialNumbers(v)) &&
@@ -305,7 +315,16 @@ function subtableCell(v: AONValue | undefined, shape: SubShape): string {
   return `[${rows.join("|")}]`;
 }
 
-function emitTable(rows: AONObject[], cols: string[], head: string, rowDepth: number, st: State, tablePath: string, out: string[]): void {
+function emitTable(
+  rows: AONObject[],
+  cols: string[],
+  head: string,
+  rowDepth: number,
+  st: State,
+  tablePath: string,
+  out: string[],
+  colVals?: ColumnValues,
+): void {
   const { s, plan } = st;
   const owner = s.refs && rows.length > 0 ? plan.owners.get(tablePath) : undefined;
   const fks = s.refs ? plan.fk.get(tablePath) : undefined;
@@ -324,7 +343,7 @@ function emitTable(rows: AONObject[], cols: string[], head: string, rowDepth: nu
   if (owner && s.profile === "context") st.registry[owner.prefix] = rows.map((r) => own(r, owner.idKey) as string);
 
   for (const c of cols) {
-    const vals = rows.map((r) => own(r, c));
+    const vals = colVals?.get(c) ?? rows.map((r) => own(r, c));
     if (owner && s.profile === "context" && c === owner.idKey) {
       specs.push(`${formatKey(c)}@:${owner.prefix}`);
       cells.push((_, i) => `${owner.prefix}${i + 1}`);
@@ -393,8 +412,9 @@ function emitTable(rows: AONObject[], cols: string[], head: string, rowDepth: nu
 }
 
 function emitArray(arr: AONValue[], head: string, depth: number, st: State, path: string, out: string[], rowDepth: number): void {
-  const cols = tableColumns(arr);
-  if (cols) return emitTable(arr as AONObject[], cols, head, rowDepth, st, path, out);
+  const colVals: ColumnValues = new Map();
+  const cols = tableColumns(arr, colVals);
+  if (cols) return emitTable(arr as AONObject[], cols, head, rowDepth, st, path, out, colVals);
   if (arr.every((v) => isPrimitive(v))) {
     out.push(`${head}@list(${arr.length})${arr.length ? " " + arr.map((v) => formatScalar(v, "cell")).join(",") : ""}`);
     return;
