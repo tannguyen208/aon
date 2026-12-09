@@ -1,6 +1,6 @@
 {
   "name": "@aon-format/cli",
-  "version": "0.1.0-alpha.0",
+  "version": "0.1.0-alpha.5",
   "description": "Command-line tool for AON (Adaptive Object Notation): convert JSON ⇄ AON, validate, compare sizes",
   "license": "MIT",
   "type": "module",
@@ -47,6 +47,7 @@
   },
   "scripts": {
     "build": "tsdown",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm test"
   }
 }

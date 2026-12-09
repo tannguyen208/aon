@@ -1,9 +1,10 @@
 name: Release
 
-# Push a tag like v0.1.0-alpha.0 (matching packages/aon/package.json "version") to publish.
-# npm authentication uses Trusted Publishing (OIDC): configure the trusted publisher for
-# @aon-format/aon on npmjs.com (repository + this workflow file). No NPM_TOKEN secret is needed,
-# and the published package gets a provenance attestation.
+# Push a tag like v0.1.0-alpha.0 to publish. @aon-format/aon and @aon-format/cli are versioned in lockstep:
+# both package.json "version" fields, and the CLI's exact dependency on the library, must equal the tag.
+# npm authentication uses Trusted Publishing (OIDC): configure the trusted publisher for each package on
+# npmjs.com (repository + this workflow file). No NPM_TOKEN secret is needed, and the published packages get a
+# provenance attestation.
 on:
   push:
     tags: ["v*"]
@@ -35,10 +36,14 @@ jobs:
           cache: npm
       - run: npm ci
 
-      - name: Tag must match package version
+      - name: Tag must match both package versions (lockstep)
         run: |
-          PKG=$(node -p "require('./packages/aon/package.json').version")
-          [ "v$PKG" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME != package v$PKG"; exit 1; }
+          LIB=$(node -p "require('./packages/aon/package.json').version")
+          CLI=$(node -p "require('./packages/cli/package.json').version")
+          DEP=$(node -p "require('./packages/cli/package.json').dependencies['@aon-format/aon']")
+          for v in "$LIB" "$CLI" "$DEP"; do
+            [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME != v$v (aon $LIB, cli $CLI, cli→aon $DEP)"; exit 1; }
+          done
 
       - name: Verify
         run: |
@@ -55,6 +60,8 @@ jobs:
           TAG=latest
           case "$GITHUB_REF_NAME" in v0.*) ;; *-*) TAG=next ;; esac
           npm publish --workspace @aon-format/aon --access public --provenance --tag "$TAG"
+          # the CLI depends on the exact library version just published
+          npm publish --workspace @aon-format/cli --access public --provenance --tag "$TAG"
 
       - name: GitHub release with changelog from Conventional Commits
         run: npx --yes changelogithub@15
