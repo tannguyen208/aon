@@ -60,8 +60,14 @@ jobs:
           TAG=latest
           case "$GITHUB_REF_NAME" in v0.*) ;; *-*) TAG=next ;; esac
           npm publish --workspace @aon-format/aon --access public --provenance --tag "$TAG"
-          # the CLI depends on the exact library version just published
-          npm publish --workspace @aon-format/cli --access public --provenance --tag "$TAG"
+          # The CLI depends on the exact library version just published. Trusted Publishing works only for a
+          # package that already exists on npm, so until @aon-format/cli has had its first (manual) publish and its
+          # trusted publisher is configured, this step is skipped with a warning instead of failing the release.
+          if npm view @aon-format/cli name >/dev/null 2>&1; then
+            npm publish --workspace @aon-format/cli --access public --provenance --tag "$TAG"
+          else
+            echo "::warning::@aon-format/cli is not on npm yet; skipped (first publish must be manual, see release.yml)"
+          fi
 
       - name: GitHub release with changelog from Conventional Commits
         run: npx --yes changelogithub@15
