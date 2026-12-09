@@ -14,7 +14,7 @@ import { encode as aonEncode } from "@aon-format/aon";
 import { planRefs } from "../../research/experiments/E002-token-study/aon-sketch.ts";
 import { generateQuestions, EVAL_DATASETS, type Question } from "./questions.ts";
 import { grade, type Outcome } from "./grade.ts";
-import { anthropicProvider, anthropicCountTokens, mockProvider, type Provider } from "./providers.ts";
+import { anthropicProvider, anthropicCountTokens, geminiProvider, geminiCountTokens, mockProvider, type Provider } from "./providers.ts";
 import { wilson, mcnemarExact, pairedBootstrapCI, cpca } from "./stats.ts";
 
 type J = null | boolean | number | string | J[] | { [k: string]: J };
@@ -181,11 +181,12 @@ if (flag("estimate")) {
   for (const j of unique.values()) {
     approx += o200k.encode(j.system + j.user + j.question).length * trials;
     if (flag("exact") && providerId === "anthropic") exact += (await anthropicCountTokens(model, j.system, j.user, j.question)) * trials;
+    if (flag("exact") && providerId === "gemini") exact += (await geminiCountTokens(model, j.system, j.user, j.question)) * trials;
   }
   const inTok = exact || approx;
   const outGuess = jobs.length * 400; // assumption: ~400 output tokens incl. adaptive thinking; replace after a pilot
   console.log(
-    `input tokens: ${inTok.toLocaleString()} (${exact ? "exact, Claude count_tokens" : "APPROXIMATE, o200k — Claude counts are typically higher"})`,
+    `input tokens: ${inTok.toLocaleString()} (${exact ? `exact, ${providerId} token counting API` : "APPROXIMATE, o200k — Claude and Gemini counts are typically higher"})`,
   );
   console.log(`output tokens (assumed 400/call): ${outGuess.toLocaleString()}`);
   if (priceIn || priceOut)
@@ -199,11 +200,13 @@ if (flag("estimate")) {
 const provider: Provider =
   providerId === "anthropic"
     ? anthropicProvider(model, effort)
-    : providerId === "mock"
-      ? mockProvider(Number(arg("mock-accuracy", "0.9")))
-      : (() => {
-          throw new Error(`unknown provider ${providerId}`);
-        })();
+    : providerId === "gemini"
+      ? geminiProvider(model)
+      : providerId === "mock"
+        ? mockProvider(Number(arg("mock-accuracy", "0.9")))
+        : (() => {
+            throw new Error(`unknown provider ${providerId}`);
+          })();
 mkdirSync(outDir, { recursive: true });
 const rawPath = join(outDir, "raw.jsonl");
 writeFileSync(rawPath, "");

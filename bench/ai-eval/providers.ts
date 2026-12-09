@@ -2,6 +2,7 @@
 // provider-reported token usage. Benchmark rule: never silently switch models (no automatic fallbacks),
 // because answers from another model would contaminate the per-model results.
 import Anthropic from "@anthropic-ai/sdk";
+import { GoogleGenAI } from "@google/genai";
 import type { Question } from "./questions.ts";
 
 /** `user` = data prefix (identical across questions for one dataset×format, so it is cacheable) + `question`. */
@@ -91,6 +92,83 @@ export async function anthropicCountTokens(model: string, system: string, user: 
     ],
   });
   return r.input_tokens;
+}
+
+/**
+ * Gemini via the official @google/genai SDK (Gemini Developer API; key from bench/.env, never logged).
+ * Thinking stays at the model default and thinking tokens are counted as output (they are billed as output).
+ * Gemini applies implicit prompt caching automatically; cached prompt tokens are reported separately.
+ */
+export function geminiProvider(model: string): Provider {
+  try {
+    process.loadEnvFile(new URL("../.env", import.meta.url));
+  } catch {
+    /* variable may come from the environment */
+  }
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) throw new Error("GEMINI_API_KEY is not set (bench/.env)");
+  const ai = new GoogleGenAI({ apiKey });
+  return {
+    id: "gemini",
+    model,
+    async complete(req) {
+      const t0 = performance.now();
+      const call = () =>
+        ai.models.generateContent({
+          model,
+          contents: [{ role: "user", parts: [{ text: req.user }, { text: req.question }] }],
+          config: { systemInstruction: req.system, maxOutputTokens: req.maxTokens },
+        });
+      // Retry rate limits and transient server errors so they are not recorded as wrong answers.
+      let res: Awaited<ReturnType<typeof call>>;
+      for (let attempt = 0; ; attempt++) {
+        try {
+          res = await call();
+          break;
+        } catch (e) {
+          const msg = String((e as Error).message ?? e).replace(apiKey, "***");
+          if (!/429|RESOURCE_EXHAUSTED|500|503|UNAVAILABLE|INTERNAL|fetch failed|ECONNRESET/i.test(msg) || attempt >= 6)
+            throw new Error(msg.slice(0, 300));
+          await new Promise((r) => setTimeout(r, 2000 * 2 ** attempt));
+        }
+      }
+      const u = res.usageMetadata ?? {};
+      const cached = u.cachedContentTokenCount ?? 0;
+      const finish = res.candidates?.[0]?.finishReason ?? "";
+      return {
+        text: res.text ?? "",
+        inputTokens: Math.max(0, (u.promptTokenCount ?? 0) - cached),
+        cacheReadTokens: cached,
+        cacheWriteTokens: 0,
+        outputTokens: (u.candidatesTokenCount ?? 0) + (u.thoughtsTokenCount ?? 0),
+        latencyMs: performance.now() - t0,
+        stop:
+          finish === "STOP"
+            ? "end"
+            : finish === "MAX_TOKENS"
+              ? "max_tokens"
+              : /SAFETY|PROHIBITED|BLOCKLIST/.test(finish)
+                ? "refusal"
+                : "other",
+        model,
+      };
+    },
+  };
+}
+
+/** Exact Gemini input tokens for the pre-run estimate (free countTokens call). */
+export async function geminiCountTokens(model: string, system: string, user: string, question: string): Promise<number> {
+  try {
+    process.loadEnvFile(new URL("../.env", import.meta.url));
+  } catch {
+    /* variable may come from the environment */
+  }
+  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  const r = await ai.models.countTokens({
+    model,
+    contents: [{ role: "user", parts: [{ text: system }, { text: user }, { text: question }] }],
+  });
+  return r.totalTokens ?? 0;
 }
 
 /** Offline mock for dry runs: answers correctly with probability `accuracy` (seeded per question id). */
