@@ -25,7 +25,9 @@ const indent = (d: number) => "  ".repeat(Math.max(0, d));
 
 /** Rejects values outside the AON data model before any output is produced. */
 function validateInput(v: unknown, maxDepth: number): void {
-  const seen = new WeakSet<object>();
+  // Ancestors of the current value: a cycle can only point back to one of them, and depth is bounded by maxDepth,
+  // so a linear scan of this short stack is cheaper than WeakSet add/has/delete for every container.
+  const stack: object[] = [];
   // The JSON-pointer path is only built when an error is thrown (keeping a key stack is far cheaper than
   // concatenating a path string for every value on the happy path).
   const keys: (string | number)[] = [];
@@ -42,8 +44,8 @@ function validateInput(v: unknown, maxDepth: number): void {
     if (depth > maxDepth) fail("AON_E_LIMIT_DEPTH", `input nesting exceeds ${maxDepth}`);
     if (t !== "object") fail("AON_E_UNSUPPORTED_VALUE", `unsupported value of type ${t}`);
     const o = x as object;
-    if (seen.has(o)) fail("AON_E_CYCLE", "circular reference");
-    seen.add(o);
+    for (let i = 0; i < stack.length; i++) if (stack[i] === o) fail("AON_E_CYCLE", "circular reference");
+    stack.push(o);
     let has = false;
     if (Array.isArray(o)) {
       for (let i = 0; i < o.length; i++) {
@@ -64,7 +66,7 @@ function validateInput(v: unknown, maxDepth: number): void {
     } else {
       fail("AON_E_UNSUPPORTED_VALUE", `unsupported object (${Object.prototype.toString.call(o)}); convert it to plain data first`);
     }
-    seen.delete(o);
+    stack.pop();
     special.set(o, has);
     return has;
   };
@@ -73,28 +75,45 @@ function validateInput(v: unknown, maxDepth: number): void {
 
 /** Table-eligible: non-empty objects, consistent key order, not too sparse. */
 function tableColumns(rows: readonly AONValue[]): string[] | null {
-  if (rows.length === 0 || !rows.every((r) => isPlainObject(r) && Object.keys(r).length > 0)) return null;
+  const n = rows.length;
+  if (n === 0) return null;
+  // One pass: Object.keys once per row. A key's position is fixed when first seen (it is the largest so far),
+  // so checking "positions increase within each row" here is equivalent to checking against the final order.
+  const keyLists: string[][] = new Array(n);
+  for (let i = 0; i < n; i++) {
+    const r = rows[i];
+    if (!isPlainObject(r)) return null;
+    const ks = Object.keys(r);
+    if (ks.length === 0) return null;
+    keyLists[i] = ks;
+  }
   const objs = rows as AONObject[];
   const order: string[] = [];
   const pos = new Map<string, number>();
-  for (const r of objs)
-    for (const k of Object.keys(r))
-      if (!pos.has(k)) {
-        pos.set(k, order.length);
+  const nestedCols = new Set<string>();
+  let present = 0;
+  for (let i = 0; i < n; i++) {
+    const ks = keyLists[i]!;
+    const r = objs[i]!;
+    present += ks.length;
+    let last = -1;
+    for (const k of ks) {
+      let p = pos.get(k);
+      if (p === undefined) {
+        p = order.length;
+        pos.set(k, p);
         order.push(k);
       }
-  for (const r of objs) {
-    let last = -1;
-    for (const k of Object.keys(r)) {
-      const i = pos.get(k)!;
-      if (i < last) return null;
-      last = i;
+      if (p < last) return null;
+      last = p;
+      const v = r[k];
+      if (v !== null && typeof v === "object") nestedCols.add(k);
     }
   }
-  const present = objs.reduce((a, r) => a + Object.keys(r).length, 0);
-  if (present < 0.3 * objs.length * order.length) return null;
+  if (present < 0.3 * n * order.length) return null;
   // JSON cells use the JSON value model: a nested value holding −0/NaN/±Infinity cannot go into one.
-  for (const c of order) {
+  // Only columns that contain objects or arrays can hold such nested values.
+  for (const c of nestedCols) {
     const vals = objs.map((r) => own(r, c));
     if (
       // cheapest test first: special numbers inside nested values are rare, so groupShape seldom runs here
@@ -171,7 +190,10 @@ function emitGroup(
     const col = analyzeColumn(entry.key, child, { codecs: st.s.codecs, types: st.s.types, machine: st.s.machine, isOwnerId: false });
     if (col.nonCore) st.nonCore.add(col.nonCore);
     parts.push(col.spec);
-    if (col.cell) {
+    if (col.cellsAt) {
+      const a = col.cellsAt;
+      cells.push((i) => a[i]!);
+    } else if (col.cell) {
       const f = col.cell;
       cells.push((i) => f(child[i]!));
     }
@@ -327,7 +349,10 @@ function emitTable(rows: AONObject[], cols: string[], head: string, rowDepth: nu
     });
     if (col.nonCore) st.nonCore.add(col.nonCore);
     specs.push(col.spec);
-    if (col.cell) {
+    if (col.cellsAt) {
+      const a = col.cellsAt;
+      cells.push((_, i) => a[i]!);
+    } else if (col.cell) {
       const f = col.cell;
       cells.push((r) => {
         const v = own(r, c);

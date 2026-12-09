@@ -10,6 +10,8 @@ export interface ColumnPlan {
   cell?: (v: AONValue) => string;
   /** non-core feature names that must appear in the header `codecs=` list */
   nonCore?: string;
+  /** precomputed cell text per row (every value present); used instead of `cell` to avoid formatting twice */
+  cellsAt?: readonly string[];
 }
 export interface ColumnContext {
   codecs: boolean;
@@ -126,8 +128,10 @@ export function analyzeColumn(name: string, vals: readonly (AONValue | undefined
     for (const x of strs) while (!x.startsWith(pre)) pre = pre.slice(0, -1);
     if (pre.length >= 4 && strs.every((x) => x.length > pre.length)) {
       const cells = strs.map((x) => formatScalar(x.slice(pre.length), "cell"));
-      if (cellsLength(cells) + pre.length + 12 < cellsLength(strs.map((x) => formatScalar(x, "cell"))))
-        return { spec: `${key} prefix=${JSON.stringify(pre)}`, cell: (v) => formatScalar((v as string).slice(pre.length), "cell") };
+      const plain = strs.map((x) => formatScalar(x, "cell"));
+      if (cellsLength(cells) + pre.length + 12 < cellsLength(plain))
+        return { spec: `${key} prefix=${JSON.stringify(pre)}`, cellsAt: cells };
+      return { spec: key, cellsAt: plain }; // raw, reusing the cells already formatted for the comparison
     }
   }
   return raw;

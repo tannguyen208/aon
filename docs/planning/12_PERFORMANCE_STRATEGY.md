@@ -40,7 +40,7 @@ Registry: see doc 10 §3.
 
 ## 6a. Measured status (2026-12-09, `bench/perf`, interleaved rounds)
 - **Decode:** about 31–35% of `JSON.parse` [M]. Target met.
-- **Encode:** about 9–10% of `JSON.stringify` [M]. Target **not met**.
+- **Encode:** about 10–11% of `JSON.stringify` [M]. Target **not met**.
 
 Cause and next steps are in `bench/perf/README.md`. Encoder output stays byte-identical across performance changes (`bench/perf/fingerprint.ts`).
 

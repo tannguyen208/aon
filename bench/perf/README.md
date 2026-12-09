@@ -18,7 +18,7 @@ node --cpu-prof --cpu-prof-dir=prof bench/perf/profile.ts orders-nested 1000 enc
 - **Decode: about 31–35% of `JSON.parse`** (target ≥ 25%: met). The main gains came from:
   - assigning properties normally, with `defineProperty` only for `__proto__`;
   - removing a regex from the per-row datetime sequence.
-- **Encode: about 9–10% of `JSON.stringify`** (target ≥ 25%: **not met**). The time is spread over:
+- **Encode: about 10–11% of `JSON.stringify`** (target ≥ 25%: **not met**). The time is spread over:
   - table eligibility checks (`tableColumns`, called again for groups and sub-tables);
   - input validation;
   - codec detection per column (`fmt`, `cycle`, `prefix`);
